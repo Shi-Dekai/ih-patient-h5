@@ -1,0 +1,12 @@
+{
+    "extends": "@tsconfig/node18/tsconfig.json",
+    "compilerOptions": {
+        "composite": true,
+        "module": "ESNext",
+        // 解决版本升级后 vite config 报错问题
+        "moduleResolution": "Node",
+        "types": ["node"],
+        "newLine": "lf"
+    },
+    "include": ["vite.config.*", "vitest.config.*", "cypress.config.*", "playwright.config.*", "config/**/*.ts", "./types/env.d.ts"]
+}

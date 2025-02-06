@@ -1,0 +1,52 @@
+@import './reset.css';
+@import './vantOverride';
+
+html {
+    font-size: 4px; // 方便 unocss 换算，1rem = 4px unocss 是以 0.25rem 为单位
+}
+
+body {
+    font-size: $fontSizeContent;
+}
+
+.app {
+    font-size: $fontSizeContent;
+    color: $colorText1;
+
+    [class*='-avatar'] {
+        > img {
+            width: 100%;
+        }
+    }
+
+    .normalFlexWithTabs,
+    .normalFlexWrapper {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .normalFlexWithTabs > .van-tabs {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+
+        .van-tabs__content {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+
+            .van-tab__panel,
+            .van-tab__panel-wrapper {
+                display: flex;
+                flex: 1;
+                flex-direction: column;
+            }
+        }
+    }
+
+    .customEmpty .van-empty__image {
+        width: 132px;
+        height: auto;
+    }
+}

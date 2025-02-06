@@ -1,0 +1,4 @@
+[submodule "packages/standard-mobile"]
+	path = packages/standard-mobile
+	url = git@codeup.aliyun.com:gupo/rd-frontend/dev/dev-standard-mobile.git
+	branch = master

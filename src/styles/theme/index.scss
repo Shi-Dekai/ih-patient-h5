@@ -1,0 +1,137 @@
+:root:root {
+    --color-master: #1e92f0;
+    --color-master-light1: #e7ebfa;
+    --color-page: #f7f7f7;
+    --color-danger: #ff4466;
+    --color-success: #07c160;
+    --color-warning: #ff9727;
+    --color-text-1: #1c1c1c;
+    --color-text-2: #666;
+    --color-text-3: #878791;
+    --color-text-4: #ccc;
+    --color-link: #1890ff;
+    --color-border: #ebedf0;
+    --font-size-footnote: 10px;
+    --font-size-tips: 12px;
+    --font-size-content: 14px;
+    --font-size-subtitle: 16px;
+    --font-size-title: 18px;
+    --font-size-headline: 20px;
+    --base-space: 4px;
+    --box-shadow: 0px 4px 10px 0px rgba(69, 69, 69, 0.16);
+
+    // --------- vant start ---------
+
+    // Color Palette
+    --van-black: #000;
+    --van-white: #fff;
+    --van-gray-1: #f7f8fa;
+    --van-gray-2: #f2f3f5;
+    --van-gray-3: #ebedf0;
+    --van-gray-4: #dcdee0;
+    --van-gray-5: #c8c9cc;
+    --van-gray-6: #969799;
+    --van-gray-7: #646566;
+    --van-gray-8: #323233;
+    --van-red: var(--color-error);
+    --van-blue: var(--color-master);
+    --van-orange: #ff976a;
+    --van-orange-dark: #ed6a0c;
+    --van-orange-light: #fffbe8;
+    --van-green: var(--color-success);
+
+    // Gradient Colors
+    --van-gradient-red: linear-gradient(to right, #ff6034, #ee0a24);
+    --van-gradient-orange: linear-gradient(to right, #ffd01e, #ff8917);
+
+    // Component Colors
+    --van-primary-color: var(--van-blue);
+    --van-success-color: var(--van-green);
+    --van-danger-color: var(--van-red);
+    --van-warning-color: var(--van-orange);
+    --van-text-color: var(--van-gray-8);
+    --van-text-color-2: var(--van-gray-6);
+    --van-text-color-3: var(--van-gray-5);
+    --van-active-color: var(--van-gray-2);
+    --van-active-opacity: 0.6;
+    --van-disabled-opacity: 0.5;
+    --van-background: var(--van-gray-1);
+    --van-background-2: var(--van-white);
+
+    // Padding
+    --van-padding-base: var(--base-space);
+    --van-padding-xs: calc(var(--base-space) * 2);
+    --van-padding-sm: calc(var(--base-space) * 3);
+    --van-padding-md: calc(var(--base-space) * 4);
+    --van-padding-lg: calc(var(--base-space) * 6);
+    --van-padding-xl: calc(var(--base-space) * 8);
+
+    // Font
+    --van-font-size-xs: var(--font-size-footnote);
+    --van-font-size-sm: var(--font-size-tips);
+    --van-font-size-md: var(--font-size-content);
+    --van-font-size-lg: var(--font-size-subtitle);
+    --van-font-bold: 600;
+    --van-line-height-xs: 14px;
+    --van-line-height-sm: 18px;
+    --van-line-height-md: 20px;
+    --van-line-height-lg: 22px;
+    --van-base-font: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, Roboto,
+        'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei', sans-serif;
+    --van-price-font: Avenir-Heavy, PingFang SC, Helvetica Neue, Arial, sans-serif;
+
+    // Animation
+    --van-duration-base: 0.3s;
+    --van-duration-fast: 0.2s;
+    --van-ease-out: ease-out;
+    --van-ease-in: ease-in;
+
+    // Border
+    --van-border-color: var(--van-gray-3);
+    --van-border-width: 1px;
+    --van-radius-sm: 2px;
+    --van-radius-md: 4px;
+    --van-radius-lg: 8px;
+    --van-radius-max: 999px;
+
+    // --------- vant end ---------
+}
+
+$colorMaster: var(--color-master);
+$colorMasterLight1: var(--color-master-light1);
+$colorPage: var(--color-page);
+$colorDanger: var(--color-danger);
+$colorSuccess: var(--color-success);
+$colorWarning: var(--color-warning);
+$colorText1: var(--color-text-1);
+$colorText2: var(--color-text-2);
+$colorText3: var(--color-text-3);
+$colorText4: var(--color-text-4);
+$colorBorder: var(--color-border);
+
+$fontSizeFootnote: var(--font-size-footnote);
+$fontSizeTips: var(--font-size-tips);
+$fontSizeContent: var(--font-size-content);
+$fontSizeSubtitle: var(--font-size-subtitle);
+$fontSizeTitle: var(--font-size-title);
+$fontSizeHeadline: var(--font-size-headline);
+
+// 页面间距需遵循以 4 为最小单位原则，元素之间间距、元素高度为 4 的倍数
+$space1: var(--base-space);
+$space2: calc($space1 * 2);
+$space3: calc($space1 * 3);
+$space4: calc($space1 * 4);
+$space5: calc($space1 * 5);
+$space6: calc($space1 * 6);
+$space7: calc($space1 * 7);
+$space8: calc($space1 * 8);
+$space9: calc($space1 * 9);
+$space10: calc($space1 * 10);
+$space11: calc($space1 * 11);
+$space12: calc($space1 * 12);
+
+$boxShadow: var(--box-shadow);
+
+:export {
+    colorMaster: $colorMaster;
+}

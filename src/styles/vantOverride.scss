@@ -1,0 +1,57 @@
+.van-dialog {
+    padding: 0 $space4;
+}
+
+.van-dialog__header,
+.van-dialog__message {
+    color: #1c1c1c;
+    text-align: left;
+}
+
+.van-dialog__cancel {
+    color: #878791;
+}
+
+.van-dialog__confirm:first-child {
+    margin-bottom: $space3;
+    color: #fff;
+    background-color: $colorMaster;
+    border-radius: 10px;
+
+    .van-button__text {
+        color: inherit;
+    }
+}
+
+.van-dialog__header {
+    position: relative;
+    padding: $space4 0;
+
+    &::after {
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        bottom: -50%;
+        left: -50%;
+        box-sizing: border-box;
+        pointer-events: none;
+        content: ' ';
+        border: 0 solid #ebedf0;
+        border-bottom-width: 1px;
+        transform: scale(0.5);
+    }
+}
+
+.van-dialog__message {
+    padding: $space4 0 $space6;
+}
+
+.van-popup__close-icon.van-popup__close-icon--top-right {
+    top: 13px;
+    font-size: 16px;
+}
+
+.van-tabs__line {
+    width: 1.7em;
+    height: 4px;
+}

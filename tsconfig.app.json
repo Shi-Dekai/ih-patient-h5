@@ -1,0 +1,33 @@
+{
+    "extends": "@vue/tsconfig/tsconfig.dom.json",
+    "compilerOptions": {
+        "composite": true,
+        "target": "esnext",
+        "jsx": "preserve",
+        "jsxImportSource": "vue",
+        "lib": ["esnext", "dom"],
+        "useDefineForClassFields": true,
+        "baseUrl": ".",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "paths": {
+            "@src/*": ["src/*"],
+            "@/*": ["src/*"],
+            "@gupo-mobile/ui": ["packages/standard-mobile/packages/ui/src/_legacy"]
+        },
+        "resolveJsonModule": true,
+        "types": ["vite/client"],
+        "strict": true,
+        "noImplicitThis": true,
+        "newLine": "lf",
+        "sourceMap": true,
+        "allowSyntheticDefaultImports": true,
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "isolatedModules": true,
+        "verbatimModuleSyntax": true,
+        "skipLibCheck": true
+    },
+    "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue", "types/**/*.d.ts", "**/*.ts", "**/*.md", "config/**.*.ts"],
+    "exclude": ["node_modules", "dist", "**/*.js", "src/**/__tests__/*"]
+}
