@@ -1,33 +1,59 @@
+import type { User } from '@/store/types/user.ts'
+import { useStoreConfig } from '@/store/modules/config.ts'
+import { clearPending } from '@/utils/request'
+import { getUser, loginByIdentify, loginByPassword, loginByWechatCode, loginByWechatOpenid } from '@src/api/modules/auth.ts'
+import { GENDER } from '@src/utils/dict.ts'
 import { useLocalStorage } from '@src/utils/storage'
 import { defineStore } from 'pinia'
+import { ref } from 'vue'
 
 export const useStoreUser = defineStore('user', () => {
-    const auth = useLocalStorage('auth', {
-        token: '',
-        org_id: '',
-        system_code: '',
-    })
-    const setAuth = (query: any) => {
-        const { token, system_code, org_id } = query
-        if (token && token !== auth.value.token)
-            auth.value.token = token
-        if (org_id && org_id !== auth.value.org_id)
-            auth.value.org_id = org_id
-        if (system_code && system_code !== auth.value.system_code)
-            auth.value.system_code = system_code
-    }
+    const user = useLocalStorage<Partial<User>>('user', {})
+    const token = useLocalStorage<string>('token', '')
 
-    const clearAuth = () => {
-        auth.value = {
-            token: '',
-            org_id: '',
-            system_code: '',
+    const userGet = async () => {
+        const { data } = await getUser()
+        if (Number(data.is_auth) === 1) {
+            user.value = {
+                ...data,
+                display_gender: GENDER.label[data.gender],
+                phone: atob(data.phone),
+                account_id: atob(data.account_id),
+                name: decodeURIComponent(atob(data.name)),
+            }
         }
+        return data
     }
-
+    const userFamilySelector = ref<Record<any, any>>({})
+    const tokenGetApiMap = {
+        password: loginByPassword,
+        cdkCode: loginByIdentify,
+        wechatCode: loginByWechatCode,
+        wechatOpenid: loginByWechatOpenid,
+    }
+    const tokenGet = async <T extends keyof typeof tokenGetApiMap>(by: T, formData: Parameters<(typeof tokenGetApiMap)[T]>[0]) => {
+        const storeConfig = useStoreConfig()
+        const { data } = await tokenGetApiMap[by](formData as any)
+        // @ts-expect-error optional chain
+        token.value = data.member_id || data.token
+        await Promise.all([userGet(), storeConfig.configsGet()])
+        return data
+    }
+    const userClear = () => {
+        user.value = {}
+        token.value = ''
+    }
+    const logout = () => {
+        clearPending()
+        userClear()
+    }
     return {
-        auth,
-        setAuth,
-        clearAuth,
+        user,
+        token,
+        userFamilySelector,
+        userGet,
+        tokenGet,
+        userClear,
+        logout,
     }
 })

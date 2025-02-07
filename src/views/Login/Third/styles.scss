@@ -1,0 +1,20 @@
+.loginThird {
+    .errorContent {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        padding: 40% 5% 0;
+        min-height: 100vh;
+        background-color: #fff;
+
+        svg {
+            font-size: 80px;
+            fill: #c03;
+        }
+
+        p {
+            font-size: $fontSizeTitle;
+            margin: 40px;
+        }
+    }
+}

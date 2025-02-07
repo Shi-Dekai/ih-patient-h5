@@ -1,0 +1,38 @@
+.healthRemind {
+    min-height: 100vh;
+    padding-bottom: $space3;
+    background-color: $colorPage;
+
+    &-warningItem {
+        margin-top: $space6;
+        text-align: center;
+
+        em {
+            position: relative;
+            font-size: $fontSizeTitle;
+            font-weight: bold;
+            line-height: 1.6;
+            color: #1076fb;
+
+            .trend {
+                position: absolute;
+                top: 0.4em;
+                font-size: 10px;
+            }
+
+            .unit {
+                position: absolute;
+                bottom: 0;
+                left: calc(100% + 1em);
+                font-size: $fontSizeTips;
+                font-weight: normal;
+                color: $colorText3;
+            }
+        }
+
+        p {
+            font-size: $fontSizeContent;
+            color: #000;
+        }
+    }
+}

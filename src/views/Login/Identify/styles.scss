@@ -1,0 +1,99 @@
+.loginIdentify {
+    min-height: 100vh;
+    background: #fff;
+
+    .page-nav {
+        text-align: center;
+
+        > svg {
+            display: none;
+        }
+    }
+
+    .header {
+        display: flex;
+        height: 75px;
+        padding: 0 14px;
+        font-size: $fontSizeContent;
+        line-height: 1.6;
+        background-size: cover;
+        align-items: center;
+    }
+
+    .content {
+        .van-form {
+            .van-cell {
+                flex-direction: column;
+                padding: 0 14px;
+                margin-top: 30px;
+
+                &::before,
+                &::after {
+                    display: none;
+                }
+            }
+
+            .van-field__label {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: $space2;
+                font-size: $fontSizeContent;
+                line-height: 1.2;
+                color: $colorText3;
+            }
+
+            .van-field__body input {
+                padding: 0 14px;
+                line-height: 38px;
+                background: $colorPage;
+                border-radius: 10px;
+            }
+        }
+
+        &-operate {
+            padding: 0 14px;
+
+            .van-button {
+                width: 100%;
+                height: 44px;
+                margin-top: 50px;
+                font-size: $fontSizeContent;
+                border-radius: 10px;
+            }
+
+            .van-checkbox {
+                margin: $space3 $space4;
+
+                .van-checkbox__label {
+                    font-size: calc($fontSizeFootnote + 1px);
+                    color: #878791;
+                }
+            }
+        }
+    }
+
+    .relation {
+        padding: 14px;
+        font-size: $fontSizeContent;
+        border-top: 10px solid $colorPage;
+
+        &-art {
+            position: relative;
+            margin-top: $space3;
+
+            .text {
+                position: absolute;
+                top: 50%;
+                left: 1.2em;
+                font-size: 30px;
+                color: #fff;
+                transform: translateY(-50%);
+
+                p {
+                    margin-top: $space2;
+                    font-size: $fontSizeSubtitle;
+                }
+            }
+        }
+    }
+}

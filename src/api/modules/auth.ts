@@ -1,8 +1,51 @@
+import type { User } from '@/store/types/user.ts'
 import { request } from '@src/utils/request'
 
+const baseURL = import.meta.env.VITE_APP_API_URL_STANDARD
+
+export interface LoginResult { token: string }
+
 export const getUser = () =>
-    request<{ name: string, age: number }>({
-        url: '/admin/getmemberinfo',
+    request<User>({
+        baseURL,
+        url: '/api/member/get-member-info',
         method: 'post',
-        multiple: false,
+    })
+
+export const loginByPassword = (data: { phone: string, password: string }) =>
+    request<LoginResult>({
+        baseURL,
+        url: '/api/login/pwd-login',
+        method: 'post',
+        data,
+    })
+
+export const loginByIdentify = (data: { cdk: string, code: string }) =>
+    request<LoginResult>({
+        baseURL,
+        url: '/api/login/password-login',
+        method: 'post',
+        data,
+    })
+
+export const loginByWechatCode = (data: { code: string }) =>
+    request<LoginResult & { openid: string }>({
+        baseURL,
+        url: '/api/wechat/login',
+        method: 'post',
+        data,
+    })
+
+export const loginByWechatOpenid = (data: { openid: string, phone: string, name: string, account_id: string, sms_code: string }) =>
+    request<User>({
+        baseURL,
+        url: '/api/wechat/login',
+        method: 'post',
+        data,
+    })
+
+export const commonRequest = (options: any) =>
+    request<any>({
+        baseURL,
+        ...options,
     })

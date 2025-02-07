@@ -1,0 +1,65 @@
+.remindCard {
+    position: relative;
+    padding: $space4 $space5;
+    margin: calc($space4 - 2px);
+    background-color: #fff;
+    border-radius: 10px;
+
+    .finishedTag {
+        position: absolute;
+        top: 32px;
+        right: 21px;
+        font-size: 75px;
+    }
+
+    &-header {
+        display: flex;
+        font-size: $fontSizeTips;
+        align-items: center;
+        justify-content: space-between;
+
+        em {
+            display: inline-block;
+            padding: 0.2em 0.3em;
+            margin-left: 0.7em;
+            font-size: $fontSizeFootnote;
+            color: #fff;
+            background-color: #f97400;
+            border-radius: 2px;
+        }
+
+        span {
+            color: $colorText3;
+        }
+    }
+
+    &-content {
+        padding: $space7 0;
+        text-align: center;
+
+        &-title {
+            font-size: $fontSizeSubtitle;
+            font-weight: bold;
+        }
+
+        &-subtitle {
+            margin-top: $space2;
+            font-size: $fontSizeTips;
+            line-height: 1.4;
+            color: $colorText2;
+        }
+    }
+
+    &-footer {
+        display: flex;
+        padding-top: $space3;
+        font-size: $fontSizeTips;
+        border-top: 1px solid $colorBorder;
+        align-items: center;
+        justify-content: space-between;
+
+        .gupoIcons {
+            color: $colorText2;
+        }
+    }
+}

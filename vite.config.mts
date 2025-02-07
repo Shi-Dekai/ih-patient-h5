@@ -14,13 +14,14 @@ export default (configEnv: ConfigEnv): UserConfig => {
         plugins: createVitePlugins(configEnv, viteEnv),
         resolve: {
             alias: {
+                '@': srcDir,
                 '@src': srcDir,
                 '@gupo-mobile/ui/lib': uiDirDev,
                 '@gupo-mobile/ui': uiDirDev,
             },
         },
         esbuild: {
-            drop: [isEnvTrue(VITE_DROP_DEBUG) && 'debugger'].filter(Boolean) as string[],
+            drop: [isEnvTrue(VITE_DROP_DEBUG) && 'debugger'].filter(Boolean) as ('console' | 'debugger')[],
             pure: [isEnvTrue(VITE_DROP_CONSOLE) && 'console.log'].filter(Boolean) as string[],
             exclude: ['node_modules/gupo-icons-vue3/*'],
         },
@@ -60,7 +61,6 @@ export default (configEnv: ConfigEnv): UserConfig => {
             preprocessorOptions: {
                 scss: {
                     api: 'modern-compiler', // or "modern"
-                    javascriptEnabled: true,
                     additionalData: `@import '@src/styles/theme/index.scss';`,
                 },
             },
