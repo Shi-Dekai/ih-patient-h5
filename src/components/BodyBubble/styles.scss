@@ -1,0 +1,125 @@
+.bodyWrapper {
+    position: relative;
+    padding: 1px;
+    margin-bottom: 0;
+
+    &-imageWrapper {
+        position: relative;
+        display: flex;
+        margin-top: 54px;
+        overflow: hidden;
+        align-items: center;
+        justify-content: center;
+
+        svg {
+            position: relative;
+            z-index: 1;
+            font-size: 94vw;
+            pointer-events: none;
+        }
+    }
+
+    &-bubbleList {
+        &-item {
+            position: absolute;
+            z-index: 1;
+            display: flex;
+            max-width: 8.5em;
+            padding: 10px;
+            font-size: $fontSizeContent;
+            color: $colorMaster;
+            background-color: $colorMasterLight1;
+            border-radius: 20px;
+
+            p {
+                position: relative;
+                display: flex;
+
+                span {
+                    display: -webkit-box; /* 必须结合的属性 ，将对象作为弹性伸缩盒子模型显示 。 */
+                    overflow: hidden; /* 必须结合的属性,当内容溢出元素框时发生的事情 */
+                    text-overflow: ellipsis; /* 可以用来多行文本的情况下，用省略号“…”隐藏超出范围的文本 。 */
+                    word-break: break-all;
+                    -webkit-box-orient: vertical; /* 必须结合的属性 ，设置或检索伸缩盒对象的子元素的排列方式 。 */
+                    -webkit-line-clamp: 2; /* 用来限制在一个块元素显示的文本的行数。 */
+                }
+
+                &::before {
+                    position: absolute;
+                    top: 50%;
+                    border: 3px solid;
+                    border-color: transparent transparent $colorMasterLight1 $colorMasterLight1;
+                    content: '';
+                    transform: translateY(-50%) rotate(-135deg);
+                }
+            }
+
+            &:nth-child(odd) p {
+                &::before {
+                    right: -12px;
+                }
+            }
+
+            &:nth-child(even) p {
+                &::before {
+                    left: -12px;
+                    transform: translateY(-50%) rotate(45deg);
+                }
+            }
+
+            &.item1 {
+                top: 13px;
+                //left: 45px;
+                right: 200px;
+            }
+
+            &.item2 {
+                top: 50px;
+                //right: 60px;
+                left: 200px;
+            }
+
+            &.item3 {
+                top: 90px;
+                //left: 13px;
+                right: 220px;
+            }
+
+            &.item4 {
+                top: 104px;
+                //right: 22px;
+                left: 220px;
+            }
+
+            &.item5 {
+                top: 276px;
+                //left: 25px;
+                right: 206px;
+            }
+
+            &.item6 {
+                top: 316px;
+                //right: 22px;
+                left: 200px;
+            }
+
+            &.item7 {
+                top: 360px;
+                //left: 40px;
+                right: 194px;
+            }
+
+            &.item8 {
+                top: 380px;
+                //right: 40px;
+                left: 206px;
+            }
+        }
+    }
+
+    &-tips {
+        margin-top: 33px;
+        font-size: $fontSizeContent;
+        text-align: center;
+    }
+}

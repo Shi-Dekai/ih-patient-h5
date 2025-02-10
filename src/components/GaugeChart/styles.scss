@@ -1,0 +1,65 @@
+.myGaugeChart {
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+
+    &.loading,
+    &.empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &.empty {
+        position: relative;
+        padding: 0 35px;
+        font-size: $fontSizeContent;
+        line-height: 1.5;
+        color: #909399;
+        text-align: center;
+    }
+}
+
+.myGaugeChartTips {
+    display: flex;
+    font-size: $fontSizeTips;
+
+    &.text {
+        padding: 0 5px;
+        font-size: $fontSizeContent;
+        line-height: 1.5;
+        color: #878791;
+    }
+
+    &-item {
+        flex: 1;
+        padding: 5px 0;
+
+        &:last-child {
+            padding-left: $space3;
+            border-left: 1px solid $colorBorder;
+        }
+    }
+
+    p {
+        padding: 5px $space5;
+    }
+
+    label {
+        position: relative;
+        margin-right: 14px;
+        color: #909399;
+
+        &::before {
+            position: absolute;
+            top: 50%;
+            left: -1em;
+            width: 6px;
+            height: 6px;
+            background-color: $colorMaster;
+            border-radius: 50%;
+            content: '';
+            transform: translateY(-50%);
+        }
+    }
+}

@@ -1,0 +1,54 @@
+.bubbleTips {
+    position: relative;
+    padding: $space3 $space4;
+    margin: 14px $space4 10px;
+    font-size: $fontSizeContent;
+    background-color: $colorMasterLight1;
+    border: 1px solid $colorMaster;
+    border-radius: 10px;
+
+    &.item0::before {
+        left: 26px;
+    }
+
+    &.item1::before {
+        left: 106px;
+    }
+
+    &.item2::before {
+        left: 167px;
+    }
+
+    &.item3::before {
+        left: 171px;
+    }
+
+    &.item4::before {
+        left: 225px;
+    }
+
+    &.item5::before {
+        left: 305px;
+    }
+
+    &::before {
+        position: absolute;
+        top: -6px;
+        width: 10px;
+        height: 10px;
+        background-color: $colorMasterLight1;
+        border: 1px solid $colorMaster;
+        border-bottom: none;
+        border-left: none;
+        content: '';
+        transform: rotate(-55deg) skew(-20deg);
+    }
+
+    .gupoIcons {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        font-size: 24px;
+        color: #fff;
+    }
+}

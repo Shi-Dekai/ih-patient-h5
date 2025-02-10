@@ -1,17 +1,37 @@
+import { createNamespace } from '@/utils/create'
 import { getImageUrl } from '@src/utils'
 import { Empty, type EmptyProps } from 'vant'
-import { defineComponent, type ExtractPropTypes } from 'vue'
+import { defineComponent, type ExtractPropTypes, type ExtractPublicPropTypes } from 'vue'
+import './styles.scss'
 
-type Props = Partial<EmptyProps> & { customImg?: string, imgExt?: string }
+const componentProps = {
+    customImg: String,
+    imgExt: String,
+    title: String,
+    description: String,
+} as const
+
+type ComponentProps = ExtractPublicPropTypes<typeof componentProps> & Partial<EmptyProps>
+
+const [name, bem] = createNamespace('gpmEmpty')
 
 export const GlobalEmpty = defineComponent(
-    (props: Props, { attrs, slots }) => {
-        const allProps: ExtractPropTypes<typeof Empty> = { ...props, ...attrs }
+    (props: ComponentProps, { attrs, slots }) => {
+        const _allProps: ExtractPropTypes<typeof Empty> = { ...props, ...attrs }
         if (props.customImg) {
-            allProps.image = getImageUrl(`empty/${props.customImg}.${props.imgExt || 'svg'}`)
-            allProps.class = 'customEmpty'
+            _allProps.image = getImageUrl(`empty/${props.customImg}.${props.imgExt || 'svg'}`)
+            _allProps.class = 'customEmpty'
         }
-        return () => <Empty {...allProps}>{slots}</Empty>
+        const { description, ...allProps } = _allProps
+        return () => (
+            <Empty class={bem()} {...allProps}>
+                {!!props.title && <p class={bem('title')}>{ props.title }</p>}
+                {!!props.description && <p class={bem('description')}>{ props.description }</p>}
+                <div class={bem('extra')}>
+                    { slots.default?.() }
+                </div>
+            </Empty>
+        )
     },
-    { name: 'GupoEmpty', props: ['customImg', 'imgExt'] },
+    { name, props: componentProps },
 )

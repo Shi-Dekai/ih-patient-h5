@@ -1,0 +1,56 @@
+.healthProfileWrapper-header {
+    padding: $space4;
+    margin-bottom: -20px;
+    font-size: $fontSizeContent;
+    background-image: url('../../../../assets/healthyProfile/header_bg.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 0 0 20px 20px;
+
+    &-card {
+        padding: $space5 $space4;
+        font-weight: 500;
+        color: #1c1c1c;
+        background: rgba(255, 255, 255, 0.4);
+        border-radius: 10px 10px 0 0;
+        box-shadow: 0 2px 5px 0 rgba(69, 69, 69, 0.16);
+
+        .card-header {
+            display: flex;
+            margin-bottom: $space4;
+            align-items: flex-end;
+
+            &-name {
+                font-size: 24px;
+                font-weight: 600;
+            }
+
+            &-tag {
+                padding: calc($space1 + 1px) calc($space2 + 2px);
+                margin-left: 10px;
+                font-size: $fontSizeTips;
+                color: #00c7b7;
+                background: #fff;
+                border-radius: 4px;
+            }
+
+            > span {
+                &:not(:first-child) {
+                    margin-left: 12px;
+                }
+            }
+        }
+
+        .card-info {
+            display: flex;
+
+            &:not(:first-child) {
+                margin-top: calc($space2 + 2px);
+            }
+
+            &-label {
+                min-width: 7em;
+            }
+        }
+    }
+}

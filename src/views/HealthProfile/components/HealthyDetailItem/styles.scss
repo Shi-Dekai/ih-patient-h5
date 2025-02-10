@@ -1,0 +1,63 @@
+.healthyDetailItem {
+    display: flex;
+    padding: $space4;
+    font-size: $fontSizeTips;
+    color: #999;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: $boxShadow;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    > p {
+        margin-top: 5px;
+    }
+
+    &-title {
+        display: flex;
+        align-items: center;
+        margin-right: $space1;
+
+        > .gupoIcons {
+            font-size: 20px;
+            background-color: transparent;
+            padding: 0;
+        }
+
+        em {
+            margin: 0 8px 0 4px;
+            font-size: $fontSizeContent;
+            font-style: normal;
+            line-height: 1;
+            color: $colorText1;
+            flex-shrink: 0;
+        }
+
+        span {
+            padding: 0.2em 0.6em;
+            font-size: $fontSizeTips;
+            color: $colorMaster;
+            background-color: $colorMasterLight1;
+            border-radius: 2px;
+        }
+    }
+
+    &-value {
+        display: flex;
+        margin-bottom: $space2;
+        align-items: center;
+        justify-content: flex-end;
+
+        > b {
+            display: flex;
+            margin-right: 4px;
+            font-size: calc($fontSizeSubtitle - 1px);
+            font-weight: bold;
+            color: $colorText1;
+        }
+    }
+
+    &-empty {
+        font-size: $fontSizeSubtitle;
+    }
+}

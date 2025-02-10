@@ -1,4 +1,5 @@
 <script lang="tsx">
+import { GpmEmpty } from '@/components/UI'
 import { GpmDemoButtonTsx, useGpmDataList } from '@gupo-mobile/ui'
 import GlobalTabbar from '@src/components/GlobalTabbar'
 import { usePopup } from '@src/hooks/usePopup'
@@ -20,6 +21,7 @@ export default defineComponent(
         }
         return () => (
             <section class="home">
+                <GpmEmpty title="我是标题" description="我是描述">sdfsdf</GpmEmpty>
                 <GpmDataList<number> request={request} listItem={({ item }) => <div>{item}</div>} />
                 <GpmDemoButtonTsx />
                 <IconCustom icon="calendar" color="red" size="50" />

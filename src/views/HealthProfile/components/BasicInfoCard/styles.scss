@@ -1,0 +1,92 @@
+.basicInfoCard {
+    padding: 0 $space4 $space4;
+
+    &-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-top: $space6;
+
+        &-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        &-bottom {
+            display: flex;
+            justify-content: flex-end;
+
+            &-item {
+                display: flex;
+                align-items: center;
+                margin-top: $space2;
+
+                &:not(:first-child) {
+                    margin-left: $space1;
+                }
+
+                .right-value,
+                .right-unit {
+                    font-size: $fontSizeTips;
+                    color: #878791;
+                }
+            }
+        }
+
+        &-left {
+            display: flex;
+            align-items: center;
+
+            &-icon {
+                font-size: 20px;
+                color: #fff;
+            }
+
+            &-label {
+                margin-left: calc($space3 + 1px);
+                font-size: $fontSizeContent;
+                line-height: 20px;
+            }
+
+            &-tag {
+                padding: calc($space1 - 1px) $space2;
+                margin-left: calc($space2 - 2px);
+                font-size: $fontSizeTips;
+                color: #00c7b7;
+                background: rgba(0, 199, 183, 0.1);
+            }
+        }
+
+        &-right {
+            display: flex;
+            align-items: center;
+
+            &-current {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                font-size: $fontSizeTips;
+                color: #878791;
+
+                .right-value {
+                    margin-right: calc($space1 + 1px);
+                    font-size: $fontSizeSubtitle;
+                    color: #1c1c1c;
+                }
+
+                .right-unit {
+                    margin-bottom: -0.1em;
+                }
+
+                .van-icon {
+                    margin-right: $space1;
+                }
+
+                & + & {
+                    margin-left: $space1;
+                }
+            }
+        }
+    }
+}

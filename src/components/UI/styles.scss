@@ -1,0 +1,21 @@
+.gpmEmpty {
+    &__title {
+        padding: 0 2em;
+        margin-bottom: 1em;
+        font-size: $fontSizeSubtitle;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    &__description {
+        padding: 0 2em;
+        font-size: $fontSizeContent;
+        color: $colorText3;
+        text-align: center;
+    }
+
+    &__extra {
+        margin-top: $space3;
+        text-align: center;
+    }
+}

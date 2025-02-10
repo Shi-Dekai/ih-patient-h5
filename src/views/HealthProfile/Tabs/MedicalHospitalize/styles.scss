@@ -1,0 +1,258 @@
+.healthProfileMedicalHospital {
+    .customCard {
+        margin: 10px $space4;
+    }
+
+    &-timer {
+        display: flex;
+        font-size: $fontSizeTips;
+        color: #666;
+        align-items: center;
+
+        svg {
+            margin-left: 6px;
+            font-size: 8px;
+            color: #999;
+        }
+    }
+
+    &-wrapper {
+        padding: $space3 $space4;
+    }
+
+    &-medicalCostItem {
+        display: flex;
+        font-size: $fontSizeContent;
+        color: $colorText1;
+        align-items: center;
+        justify-content: space-between;
+
+        &:not(:last-child) {
+            margin-bottom: $space3;
+        }
+
+        span {
+            i {
+                font-size: $fontSizeTips;
+                font-style: normal;
+                color: $colorText2;
+            }
+        }
+    }
+
+    &-subtitle {
+        padding: $space3 $space4 0;
+        font-size: $fontSizeContent;
+        font-weight: 500;
+        border-top: 1px solid $colorBorder;
+    }
+
+    &-detailItem {
+        display: flex;
+        padding: $space3 10px;
+        font-size: $fontSizeTips;
+        background-color: #f6f6f6;
+        border-radius: 10px;
+        align-items: center;
+
+        &:not(:last-child) {
+            margin-bottom: 10px;
+        }
+
+        p {
+            width: 20%;
+        }
+
+        p:nth-child(2) {
+            width: 14%;
+        }
+
+        p:nth-child(3) {
+            width: 26%;
+        }
+
+        p:first-child {
+            position: relative;
+            padding-left: 1em;
+
+            &::before {
+                position: absolute;
+                top: 50%;
+                left: 0;
+                width: 6px;
+                height: 6px;
+                background-color: $colorMaster;
+                border-radius: 50%;
+                content: '';
+                transform: translateY(-50%);
+                box-shadow: $boxShadow;
+            }
+        }
+
+        p:last-child {
+            text-align: right;
+        }
+    }
+}
+
+.medicalRecord {
+    padding: 2px 0;
+
+    &-item {
+        margin: 10px $space4;
+        font-size: $fontSizeContent;
+        background-color: #f6f6f6;
+        border-radius: 10px;
+
+        &-header {
+            display: flex;
+            padding: $space3 $space4;
+            font-size: $fontSizeContent;
+            color: $colorMaster;
+            align-items: flex-end;
+            justify-content: space-between;
+
+            em {
+                font-weight: 600;
+            }
+
+            span {
+                font-size: $fontSizeTips;
+                color: $colorText3;
+            }
+        }
+
+        &-main {
+            padding: $space3 $space4 $space1;
+            border-radius: 13px;
+
+            &-item {
+                display: flex;
+                padding-bottom: $space2;
+                line-height: 1.2;
+
+                label {
+                    width: 5.5em;
+                    color: $colorText3;
+                    flex-shrink: 0;
+                }
+            }
+        }
+
+        &-footer {
+            display: flex;
+            padding: $space3 $space4;
+            border-top: 1px solid $colorBorder;
+            justify-content: space-between;
+
+            label {
+                color: $colorText3;
+            }
+        }
+    }
+
+    &-loadMore {
+        margin-top: 15px;
+        font-size: $fontSizeTips;
+        color: #999;
+        text-align: center;
+
+        svg {
+            animation: slide-bottom 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+        }
+
+        @keyframes slide-bottom {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(50%);
+            }
+        }
+    }
+}
+
+.costDetailPopup {
+    &-header {
+        display: flex;
+        padding: 12px;
+        line-height: 1;
+        border-bottom: 1px solid #eaeaea;
+        align-items: center;
+        justify-content: space-between;
+
+        span {
+            font-size: $fontSizeTips;
+            color: #666;
+        }
+
+        b {
+            font-size: $fontSizeContent;
+            color: $colorText1;
+        }
+
+        svg {
+            font-size: 20px;
+            color: #c8c9cc;
+        }
+    }
+
+    &-main {
+        margin: 10px 16px;
+
+        > div {
+            display: flex;
+            font-size: $fontSizeContent;
+            color: $colorText1;
+            align-items: center;
+            justify-content: space-between;
+
+            > * {
+                text-align: center;
+                flex: 1;
+            }
+        }
+
+        &-title {
+            p {
+                font-size: $fontSizeTips;
+                color: #666;
+
+                &:not(:first-child) {
+                    color: #28c9c4;
+                }
+            }
+        }
+
+        &-item {
+            padding: 0.4em 0;
+            margin: 6px 0;
+            background-color: #f8f8f8;
+            border-radius: 8px;
+
+            p {
+                display: -webkit-box;
+                overflow: hidden;
+                text-overflow: ellipsis;
+
+                /*! autoprefixer: off */
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 2;
+            }
+        }
+
+        &-total {
+            padding: 4px 0;
+            margin: 10px 0;
+            border-top: 1px solid #eaeaea;
+        }
+    }
+
+    &-tips {
+        margin: 11px 0;
+        font-size: calc($fontSizeTips - 1px);
+        color: #666;
+        text-align: center;
+    }
+}

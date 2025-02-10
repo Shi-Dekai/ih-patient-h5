@@ -1,0 +1,33 @@
+.healthProfileAnalysis {
+    .customCard {
+        margin: 10px $space4;
+    }
+
+    &-todoItem {
+        display: flex;
+        padding: $space3 $space4;
+        font-size: $fontSizeContent;
+        border-bottom: 1px solid $colorBorder;
+        align-items: center;
+
+        &-content {
+            > p {
+                margin-bottom: $space2;
+                font-weight: 500;
+            }
+
+            > span {
+                font-size: calc($fontSizeContent - 1px);
+                color: $colorText3;
+            }
+        }
+
+        &-button {
+            margin-left: auto;
+
+            button {
+                height: 25px;
+            }
+        }
+    }
+}

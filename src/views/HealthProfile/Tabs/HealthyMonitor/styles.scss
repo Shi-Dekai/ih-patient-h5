@@ -1,0 +1,15 @@
+.healthProfileHealthyMonitor {
+    padding-bottom: $space6;
+
+    &-card {
+        padding: 18px 12px;
+        margin: 10px $space4;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: $boxShadow;
+    }
+
+    .healthyDetailItem {
+        margin: 10px $space4;
+    }
+}

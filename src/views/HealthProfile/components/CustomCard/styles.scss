@@ -1,0 +1,31 @@
+.customCard {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: $boxShadow;
+
+    &-header {
+        display: flex;
+        padding: $space3 $space4;
+        color: $colorText1;
+        border-bottom: 1px solid $colorBorder;
+        justify-content: space-between;
+        align-items: center;
+
+        &-title {
+            font-size: calc($fontSizeSubtitle - 1px);
+            font-weight: 600;
+        }
+
+        &-right {
+            display: flex;
+            align-items: center;
+
+            &-contrast {
+                margin-right: $space5;
+                font-size: $fontSizeContent;
+            }
+        }
+    }
+}

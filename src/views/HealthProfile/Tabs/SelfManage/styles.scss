@@ -1,0 +1,74 @@
+.healthProfileSelfManage {
+    min-height: 100vh;
+
+    .customCard {
+        margin: 10px $space4;
+    }
+
+    .updateTime {
+        margin-bottom: $space4;
+        font-size: $fontSizeTips;
+        color: #878791;
+        text-align: center;
+    }
+
+    &-charts {
+        .customCard {
+            padding: $space4 10px;
+        }
+    }
+
+    &-cardHead {
+        display: flex;
+        font-size: $fontSizeTips;
+        color: #333;
+        align-items: center;
+        justify-content: space-between;
+
+        > p {
+            display: flex;
+            font-weight: 600;
+            align-items: center;
+
+            span {
+                margin-left: 0.4em;
+                font-weight: normal;
+                color: $colorText3;
+            }
+        }
+
+        > em {
+            font-size: $fontSizeTips;
+            color: $colorText3;
+
+            span {
+                position: relative;
+
+                &.warn::before {
+                    background-color: #ff9727;
+                }
+
+                &.error::before {
+                    background-color: #f46;
+                }
+
+                &::before {
+                    position: absolute;
+                    top: 50%;
+                    left: -1em;
+                    width: 6px;
+                    height: 6px;
+                    background-color: $colorMaster;
+                    border-radius: 50%;
+                    content: '';
+                    transform: translateY(-50%);
+                    box-shadow: $boxShadow;
+                }
+
+                &:not(:last-child) {
+                    margin-right: 2.5em;
+                }
+            }
+        }
+    }
+}

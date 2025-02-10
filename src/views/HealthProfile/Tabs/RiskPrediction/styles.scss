@@ -1,0 +1,49 @@
+.healthProfileRiskPrediction {
+    .customCard {
+        margin: 10px $space4;
+    }
+
+    &-headerExtra {
+        font-size: $fontSizeTips;
+
+        em {
+            color: #ff9727;
+        }
+    }
+
+    &-wrapper {
+        padding: $space3 $space4;
+    }
+
+    &-item {
+        font-size: $fontSizeContent;
+
+        &:not(:last-child) {
+            margin-bottom: $space3;
+        }
+
+        &-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: $space2;
+
+            > em {
+                font-weight: 500;
+            }
+
+            > span {
+                padding: 0.2em 0.7em;
+                margin-left: 6px;
+                font-size: $fontSizeTips;
+                color: $colorMaster;
+                background-color: $colorMasterLight1;
+            }
+        }
+
+        &-content {
+            line-height: 1.5;
+            color: $colorText3;
+            border-radius: 2px;
+        }
+    }
+}
