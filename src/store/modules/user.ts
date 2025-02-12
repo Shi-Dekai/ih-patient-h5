@@ -31,7 +31,7 @@ export const useStoreUser = defineStore('user', () => {
         wechatCode: loginByWechatCode,
         wechatOpenid: loginByWechatOpenid,
     }
-    const tokenGet = async <T extends keyof typeof tokenGetApiMap>(by: T, formData: Parameters<(typeof tokenGetApiMap)[T]>[0]) => {
+    const tokenGet = async <T extends keyof typeof tokenGetApiMap>(by: T, formData: Parameters<(typeof tokenGetApiMap)[T]>[0]): Promise<Awaited<ReturnType<(typeof tokenGetApiMap)[T]>>['data']> => {
         const storeConfig = useStoreConfig()
         const { data } = await tokenGetApiMap[by](formData as any)
         // @ts-expect-error optional chain

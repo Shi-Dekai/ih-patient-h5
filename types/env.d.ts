@@ -18,6 +18,7 @@ interface ImportMetaEnv {
     readonly VITE_APP_API_URL: string
     readonly VITE_APP_API_URL_STANDARD: string
     readonly VITE_LISTEN_HTTPS: string
+    readonly VITE_APP_WECHAT_APPID: string
 }
 
 interface ImportMeta {
