@@ -1,0 +1,35 @@
+.loginUserInfo {
+    min-height: 100vh;
+    padding: 0 $space4;
+    background-color: $colorPage;
+
+    &__title {
+        padding: $space5 0;
+        font-size: 19px;
+        font-weight: 600;
+    }
+
+    &__main {
+        padding-left: -4px;
+        overflow: hidden;
+        border-radius: 10px;
+
+        .gpmButtonCaptcha {
+            height: 1.3em;
+            padding: 0 0.5em;
+            border: none;
+        }
+
+        &__tips {
+            padding: 6px 16px;
+            font-size: $fontSizeTips;
+            color: #fe9e30;
+            background-color: #fff;
+        }
+    }
+
+    &-footer {
+        padding: 10px $space4;
+        font-size: 12px;
+    }
+}
