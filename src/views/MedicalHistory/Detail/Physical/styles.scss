@@ -1,0 +1,154 @@
+.medicalHistoryPhysical {
+    padding-bottom: 14px;
+
+    &-pdf {
+        position: fixed;
+        right: 0;
+        bottom: 100px;
+        width: 50px;
+    }
+
+    &-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding: 12px 26px;
+        background-color: #fff;
+        background-image: url('../../../../assets/medicalHistory/physical_bg.png');
+        background-repeat: no-repeat;
+        background-size: contain;
+        box-shadow: 0 3px 6px rgba(153, 165, 168, 0.1);
+
+        &-top {
+            display: flex;
+            font-size: $fontSizeTitle;
+            font-weight: bold;
+            align-items: center;
+
+            img {
+                width: 40px;
+                margin-right: $space5;
+            }
+        }
+
+        &-bottom {
+            padding-top: $space2;
+            margin-top: $space3;
+            border-top: 1px solid $colorBorder;
+
+            em {
+                font-size: 17px;
+                font-weight: bold;
+            }
+
+            p {
+                margin-top: 8px;
+                font-size: $fontSizeTips;
+
+                &:nth-child(2) {
+                    margin-top: 12px;
+                }
+            }
+
+            svg {
+                margin-right: 1em;
+            }
+        }
+    }
+
+    &-detail {
+        margin-top: 10px;
+        background-image: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0) 105px);
+        border-radius: 10px 10px 0 0;
+
+        &-title {
+            padding: 14px 30px;
+            font-size: $fontSizeSubtitle;
+            font-weight: bold;
+            color: #000;
+        }
+
+        &-content {
+            padding: 14px 16px;
+            margin: 0 14px;
+            font-size: $fontSizeTips;
+            background-color: #fff;
+            border-radius: 13px;
+
+            > p {
+                display: flex;
+                padding-bottom: $space3;
+                color: $colorText2;
+                border-bottom: 1px solid $colorBorder;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            > pre {
+                padding-top: $space3;
+                line-height: 1.6;
+                white-space: pre-wrap;
+            }
+        }
+    }
+
+    &-items {
+        > div {
+            &:not(:last-child) {
+                padding-bottom: 14px;
+                margin-bottom: 14px;
+                border-bottom: 1px solid $colorBorder;
+            }
+        }
+
+        &-item {
+            display: flex;
+
+            > img {
+                width: 36px;
+                height: 36px;
+                flex-shrink: 0;
+                margin-top: $space1;
+            }
+
+            &-info {
+                flex: 1;
+                padding: 0 12px;
+                overflow: hidden;
+
+                em {
+                    font-size: 17px;
+                    color: #000;
+                }
+
+                p {
+                    display: flex;
+                    margin-top: 8px;
+                    font-size: $fontSizeTips;
+                    justify-content: space-between;
+
+                    span {
+                        flex-shrink: 0;
+                    }
+
+                    b {
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                    }
+                }
+
+                > .van-row {
+                    margin: $space2 0;
+                }
+            }
+
+            > svg {
+                font-size: $fontSizeContent;
+                color: #969799;
+                flex-shrink: 0;
+                align-self: center;
+            }
+        }
+    }
+}

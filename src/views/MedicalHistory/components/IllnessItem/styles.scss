@@ -1,0 +1,53 @@
+.illnessItem {
+    &-card {
+        margin: 10px $space4;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px 0 rgba(69, 69, 69, 0.16);
+
+        &-header {
+            display: flex;
+            padding: calc($space4 - 2px) $space4;
+            font-size: calc($fontSizeSubtitle - 1px);
+            font-weight: 500;
+            border-bottom: 1px solid $colorBorder;
+            align-items: center;
+            justify-content: space-between;
+
+            .icon {
+                font-size: 10px;
+            }
+        }
+
+        &-middle {
+            padding: calc($space4 - 2px) $space4;
+            overflow: hidden;
+            font-size: $fontSizeContent;
+
+            .middleItem {
+                display: flex;
+                word-break: break-all;
+
+                label {
+                    color: #878791;
+                    flex-shrink: 0;
+
+                    em {
+                        display: inline-block;
+                        width: 4.2em;
+                        text-align: justify;
+                        text-align-last: justify;
+                    }
+                }
+
+                &:not(:last-child) {
+                    margin-bottom: calc($space2 + 2px);
+                }
+
+                .errorText {
+                    color: #f56161;
+                }
+            }
+        }
+    }
+}

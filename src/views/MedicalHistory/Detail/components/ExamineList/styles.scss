@@ -1,0 +1,50 @@
+.examineList {
+    padding: $space4;
+    background-color: #fff;
+
+    &-header {
+        > p {
+            margin-bottom: 10px;
+            font-size: $fontSizeContent;
+
+            label {
+                color: $colorText3;
+            }
+        }
+    }
+
+    &-detail {
+        &-header {
+            display: flex;
+            padding: 0.3em 0.7em;
+            font-size: $fontSizeContent;
+            color: $colorMaster;
+            background-color: $colorMasterLight1;
+            border-radius: 2px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        &-main {
+            /deep/.van-cell {
+                padding: 10px 0.7em;
+                font-size: $fontSizeContent;
+            }
+
+            .textMain {
+                font-size: $fontSizeContent;
+                color: $colorText1;
+
+                &-icon {
+                    font-size: 10px;
+                    vertical-align: 0;
+                }
+            }
+
+            .textDes {
+                font-size: $fontSizeFootnote;
+                color: $colorText3;
+            }
+        }
+    }
+}

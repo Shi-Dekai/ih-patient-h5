@@ -1,0 +1,36 @@
+.medicalHistoryInpatient {
+    .discharge {
+        padding: 0 15px;
+        overflow: auto;
+        font-size: $fontSizeContent;
+        color: $colorText1;
+    }
+
+    .no-data {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: flex;
+        width: 100%;
+        transform: translate(-50%, -50%);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        img {
+            display: block;
+            max-width: 80%;
+        }
+
+        p {
+            color: $colorText3;
+        }
+    }
+
+    .article {
+        > * {
+            margin: $space3 0;
+            line-height: 1.4;
+        }
+    }
+}

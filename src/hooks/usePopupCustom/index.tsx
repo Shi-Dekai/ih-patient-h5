@@ -6,10 +6,10 @@ let instance: ComponentInstance | undefined
 let unmount: ReturnType<typeof mountComponent>['unmount']
 
 type GpmPopupProps = ExtractPublicPropTypes<typeof gpmPopupProps>
-type CustomPopupOptions = { component: () => ReturnType<typeof defineComponent>, componentProps?: any, destroyAfterClose?: boolean } & GpmPopupProps
+type CustomPopupOptions = { component: () => ReturnType<typeof defineComponent>, componentProps?: any, delay?: boolean, destroyAfterClose?: boolean } & GpmPopupProps
 
 export const usePopupCustom = (options: CustomPopupOptions) => {
-    const { component, componentProps, destroyAfterClose, ...props } = options
+    const { component, componentProps, delay, destroyAfterClose, ...props } = options
 
     if (!instance) {
         ({ instance, unmount } = mountComponent(
@@ -31,7 +31,7 @@ export const usePopupCustom = (options: CustomPopupOptions) => {
                 const popupProps = shallowRef<GpmPopupProps>()
                 useExpose({
                     open: (renderComponent: CustomPopupOptions['component'], props: GpmPopupProps) => {
-                        toggle(true)
+                        if (!delay) toggle(true)
                         if (MyComponent.value === renderComponent)
                             return
                         MyComponent.value = renderComponent
@@ -41,7 +41,7 @@ export const usePopupCustom = (options: CustomPopupOptions) => {
                 })
                 return () => (
                     <GpmPopup position="bottom" show={visible.value} onUpdate:show={toggle} {...popupProps.value}>
-                        {MyComponent.value && <MyComponent.value {...componentProps} />}
+                        {MyComponent.value && <MyComponent.value onUpdatePopup={(value: boolean) => visible.value = value} {...componentProps} />}
                     </GpmPopup>
                 )
             }),

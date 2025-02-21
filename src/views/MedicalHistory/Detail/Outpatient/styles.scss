@@ -1,0 +1,43 @@
+.medicalHistoryOutpatient {
+    min-height: 100vh;
+    background-color: #fff;
+    .records-row {
+        padding: 15px;
+        font-size: $fontSizeTips;
+        color: $colorText1;
+
+        &.gray-row {
+            background-color: $colorPage;
+        }
+
+        .records-col {
+            text-align: center;
+            word-break: break-all;
+
+            &.records-col-first {
+                text-align: left;
+            }
+
+            &.records-col-last {
+                text-align: right;
+            }
+        }
+    }
+
+    .no-data {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 100%;
+        text-align: center;
+        transform: translate(-50%, -50%);
+
+        img {
+            max-width: 80%;
+        }
+
+        p {
+            color: $colorText3;
+        }
+    }
+}

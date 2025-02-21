@@ -22,6 +22,21 @@ export const DATE_SHORTCUT = (() => {
     ].map((item, index) => ({ ...item, value: index }))
 })()
 
+export const MEDICAL_TYPE = {
+    OUTPATIENT: 'outpatient',
+    INPATIENT: 'inpatient',
+    EXAMINE: 'examine',
+    CHECK: 'check',
+    PHYSICAL: 'physical',
+    label: {
+        outpatient: { label: '门诊记录', url: '/emr/outpatient' },
+        inpatient: { label: '历史住院', url: '/emr/inpatient' },
+        examine: { label: '检验报告', url: '/emr/examine' },
+        check: { label: '医学影像', url: '/emr/check' },
+        physical: { label: '体检报告', url: '/emr/physical' },
+    },
+}
+
 export const OPACITY = [
     '00',
     '03',
