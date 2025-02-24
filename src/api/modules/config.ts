@@ -1,5 +1,5 @@
-import type { ConfigCard } from '@/store/types/config'
-import { request } from '@/utils/request'
+import type { ConfigCard } from '@src/store/types/config'
+import { request } from '@src/utils/request'
 
 const baseURL = import.meta.env.VITE_APP_API_URL_STANDARD
 

@@ -1,5 +1,5 @@
 import type { ExtractPublicPropTypes } from 'vue'
-import { usePopupCustom } from '@/hooks/usePopupCustom'
+import { usePopupCustom } from '@src/hooks/usePopupCustom'
 import { createNamespace } from '@src/utils/create.ts'
 import { IconCustom } from 'gupo-icons-vue3'
 import { defineComponent } from 'vue'

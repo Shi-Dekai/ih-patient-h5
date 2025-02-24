@@ -1,6 +1,6 @@
 import type { ExtractPublicPropTypes } from 'vue'
-import { GpmCol, GpmEmpty, GpmLoading, GpmRow, GpmSticky } from '@/components/UI'
 import outpatientEmptyImage from '@src/assets/medicalHistory/outpatient_empty.png'
+import { GpmCol, GpmEmpty, GpmLoading, GpmRow, GpmSticky } from '@src/components/UI'
 import { createNamespace } from '@src/utils/create.ts'
 import { defineComponent } from 'vue'
 import './styles.scss'

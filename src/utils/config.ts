@@ -1,6 +1,6 @@
-import { router } from '@/router'
-import { useStoreConfig } from '@/store/modules/config.ts'
-import { showDialog } from '@/utils/dialog.ts'
+import { router } from '@src/router'
+import { useStoreConfig } from '@src/store/modules/config.ts'
+import { showDialog } from '@src/utils/dialog.ts'
 
 export const getContents = (data: Record<any, any>, params: Record<any, any>) =>
     new Function(

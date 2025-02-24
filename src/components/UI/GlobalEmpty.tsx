@@ -1,5 +1,5 @@
-import { createNamespace } from '@/utils/create'
 import { getImageUrl } from '@src/utils'
+import { createNamespace } from '@src/utils/create'
 import { Empty, type EmptyProps } from 'vant'
 import { defineComponent, type ExtractPropTypes, type ExtractPublicPropTypes } from 'vue'
 import './styles.scss'

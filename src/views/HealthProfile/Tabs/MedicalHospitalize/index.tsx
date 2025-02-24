@@ -3,20 +3,20 @@ import type {
     MedicalCostCostDetail,
     MedicalCostDetail,
     MedicalHospitalizeList,
-} from '@/views/HealthProfile/server'
+} from '@src/views/HealthProfile/server'
 import type { ExtractPublicPropTypes } from 'vue'
-import imageMedicalHospitalize from '@/assets/empty/medicalHospitalize.svg'
-import { GpmEmpty, GpmPicker, GpmPopup, GpmSkeleton } from '@/components/UI'
-import { DATE_SHORTCUT } from '@/utils/dict'
-import { closeToast, showLoadingToast } from '@/utils/toast'
-import { BubbleTips } from '@/views/HealthProfile/components/BubbleTips'
-import { CustomCard } from '@/views/HealthProfile/components/CustomCard'
+import imageMedicalHospitalize from '@src/assets/empty/medicalHospitalize.svg'
+import { GpmEmpty, GpmPicker, GpmPopup, GpmSkeleton } from '@src/components/UI'
+import { DATE_SHORTCUT } from '@src/utils/dict'
+import { closeToast, showLoadingToast } from '@src/utils/toast'
+import { BubbleTips } from '@src/views/HealthProfile/components/BubbleTips'
+import { CustomCard } from '@src/views/HealthProfile/components/CustomCard'
 import {
     getMedicalCost,
     getMedicalCostDetail,
     getMedicalHospitalize,
     getMedicalHospitalizeDetail,
-} from '@/views/HealthProfile/server'
+} from '@src/views/HealthProfile/server'
 import { IconCustom } from 'gupo-icons-vue3'
 import { defineComponent, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'

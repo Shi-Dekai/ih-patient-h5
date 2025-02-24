@@ -1,6 +1,6 @@
-import { GpmCol, GpmImage, GpmLoading, GpmRow } from '@/components/UI'
-import { getMedicalHistoryData } from '@/views/MedicalHistory/server.ts'
+import { GpmCol, GpmImage, GpmLoading, GpmRow } from '@src/components/UI'
 import { createNamespace } from '@src/utils/create.ts'
+import { getMedicalHistoryData } from '@src/views/MedicalHistory/server.ts'
 import { type ExtractPublicPropTypes, onMounted, type PropType } from 'vue'
 import { defineComponent, ref } from 'vue'
 

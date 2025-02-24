@@ -1,5 +1,5 @@
 import type { ExtractPublicPropTypes, PropType } from 'vue'
-import { GpmSwitch } from '@/components/UI'
+import { GpmSwitch } from '@src/components/UI'
 import { computed, defineComponent } from 'vue'
 import './styles.scss'
 

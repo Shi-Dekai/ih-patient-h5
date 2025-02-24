@@ -1,7 +1,7 @@
 import type { ExtractPublicPropTypes } from 'vue'
-import { BodyBubble } from '@/components/BodyBubble'
-import BubbleTips from '@/views/HealthProfile/components/BubbleTips'
-import HealthyDetailItem from '@/views/HealthProfile/components/HealthyDetailItem'
+import { BodyBubble } from '@src/components/BodyBubble'
+import BubbleTips from '@src/views/HealthProfile/components/BubbleTips'
+import HealthyDetailItem from '@src/views/HealthProfile/components/HealthyDetailItem'
 import { defineComponent } from 'vue'
 import './styles.scss'
 

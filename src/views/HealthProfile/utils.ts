@@ -1,5 +1,5 @@
-import type { SelfManageChartItem } from '@/views/HealthProfile/server.ts'
-import { showDialog } from '@/utils/dialog.ts'
+import type { SelfManageChartItem } from '@src/views/HealthProfile/server.ts'
+import { showDialog } from '@src/utils/dialog.ts'
 
 export const calculateTrend = (last: string, current: string) =>
     current === '--' || current === '-' || last === '--' || last === '-' || (Number(current) === 0 && Number(last) === 0)

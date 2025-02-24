@@ -1,6 +1,6 @@
-import type { ConfigCard } from '@/store/types/config'
-import { useLocalStorage } from '@/utils/storage'
+import type { ConfigCard } from '@src/store/types/config'
 import { getConfigs } from '@src/api/modules/config'
+import { useLocalStorage } from '@src/utils/storage'
 import { defineStore } from 'pinia'
 
 export const useStoreConfig = defineStore('config', () => {

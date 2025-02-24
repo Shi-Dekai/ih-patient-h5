@@ -1,6 +1,6 @@
 import type { ExtractPublicPropTypes } from 'vue'
-// import { useStoreFamilyDoctor } from '@/store/modules/familyDoctor.tsx'
-import { useStoreUser } from '@/store/modules/user.ts'
+// import { useStoreFamilyDoctor } from '@src/store/modules/familyDoctor.tsx'
+import { useStoreUser } from '@src/store/modules/user.ts'
 import { defineComponent, onMounted, ref } from 'vue'
 import './styles.scss'
 

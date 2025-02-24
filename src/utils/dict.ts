@@ -1,5 +1,5 @@
 import type { Dayjs } from 'dayjs'
-import { dayjs } from '@/utils/time.ts'
+import { dayjs } from '@src/utils/time.ts'
 
 export const GENDER = {
     UNKNOWN: '0',

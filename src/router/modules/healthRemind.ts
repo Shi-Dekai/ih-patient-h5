@@ -4,7 +4,7 @@ export default [
     {
         path: '/healthRemind',
         name: 'HealthRemind',
-        component: () => import('@/views/HealthRemind'),
+        component: () => import('@src/views/HealthRemind'),
         meta: { title: '健康提醒' },
     },
 ] as RouteRecordRaw[]

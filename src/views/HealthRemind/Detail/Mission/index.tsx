@@ -1,6 +1,6 @@
 import type { ExtractPublicPropTypes } from 'vue'
-import { closeToast, showOverlayLoadingToast } from '@/utils/toast.ts'
-import { getHealthyRemindDetailMission } from '@/views/HealthRemind/server.ts'
+import { closeToast, showOverlayLoadingToast } from '@src/utils/toast.ts'
+import { getHealthyRemindDetailMission } from '@src/views/HealthRemind/server.ts'
 import { computed, defineComponent, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import './styles.scss'

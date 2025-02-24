@@ -12,7 +12,6 @@
         "moduleResolution": "bundler",
         "paths": {
             "@src/*": ["src/*"],
-            "@/*": ["src/*"],
             "@gupo-mobile/ui": ["packages/standard-mobile/packages/ui/src/_legacy"]
         },
         "resolveJsonModule": true,

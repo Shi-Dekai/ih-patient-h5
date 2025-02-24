@@ -1,5 +1,5 @@
 import type { ExtractPublicPropTypes, PropType } from 'vue'
-import { calculateTrend } from '@/views/HealthProfile/utils.ts'
+import { calculateTrend } from '@src/views/HealthProfile/utils.ts'
 import { IconCustom } from 'gupo-icons-vue3'
 import { defineComponent } from 'vue'
 import './styles.scss'

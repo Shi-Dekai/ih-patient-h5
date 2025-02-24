@@ -1,9 +1,9 @@
-import HealthyAnalysis from '@/views/HealthProfile/Tabs/HealthyAnalysis'
-import HealthyMonitor from '@/views/HealthProfile/Tabs/HealthyMonitor'
-import LifeHabit from '@/views/HealthProfile/Tabs/LifeHabit'
-import MedicalHospitalize from '@/views/HealthProfile/Tabs/MedicalHospitalize'
-import RiskPrediction from '@/views/HealthProfile/Tabs/RiskPrediction'
-import SelfManage from '@/views/HealthProfile/Tabs/SelfManage'
+import HealthyAnalysis from '@src/views/HealthProfile/Tabs/HealthyAnalysis'
+import HealthyMonitor from '@src/views/HealthProfile/Tabs/HealthyMonitor'
+import LifeHabit from '@src/views/HealthProfile/Tabs/LifeHabit'
+import MedicalHospitalize from '@src/views/HealthProfile/Tabs/MedicalHospitalize'
+import RiskPrediction from '@src/views/HealthProfile/Tabs/RiskPrediction'
+import SelfManage from '@src/views/HealthProfile/Tabs/SelfManage'
 
 export const menuMap = [
     { icon: 'healthyMonitor', title: '健康监测', component: HealthyMonitor },

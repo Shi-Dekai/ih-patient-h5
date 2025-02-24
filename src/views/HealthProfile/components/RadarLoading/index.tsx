@@ -1,6 +1,6 @@
 import type { ExtractPublicPropTypes } from 'vue'
-import { closeToast, showLoadingToast } from '@/utils/toast.ts'
-import { getNeedScan } from '@/views/HealthProfile/server.ts'
+import { closeToast, showLoadingToast } from '@src/utils/toast.ts'
+import { getNeedScan } from '@src/views/HealthProfile/server.ts'
 import { defineComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import './styles.scss'
 

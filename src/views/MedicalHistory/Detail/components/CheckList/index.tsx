@@ -1,5 +1,5 @@
-import { GpmCell, GpmCellGroup, GpmCol, GpmImage, GpmLoading, GpmRow } from '@/components/UI'
-import { router } from '@/router'
+import { GpmCell, GpmCellGroup, GpmCol, GpmImage, GpmLoading, GpmRow } from '@src/components/UI'
+import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
 import { computed, type ExtractPublicPropTypes } from 'vue'
 import { defineComponent } from 'vue'

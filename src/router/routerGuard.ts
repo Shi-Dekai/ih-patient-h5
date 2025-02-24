@@ -1,6 +1,6 @@
-import { loginWechat } from '@/utils/wechat'
 import { router } from '@src/router'
 import { useStoreUser } from '@src/store/modules/user'
+import { loginWechat } from '@src/utils/wechat'
 import { initCrypto } from 'gupo-gm-crypto'
 import { getBrowsers, getURLParams } from 'gupo-utils'
 import { isNavigationFailure } from 'vue-router'

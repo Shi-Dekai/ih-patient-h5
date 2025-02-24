@@ -1,4 +1,4 @@
-import type { User } from '@/store/types/user.ts'
+import type { User } from '@src/store/types/user.ts'
 import { request } from '@src/utils/request'
 
 const baseURL = import.meta.env.VITE_APP_API_URL_STANDARD

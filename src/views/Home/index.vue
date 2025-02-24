@@ -1,7 +1,7 @@
 <script lang="tsx">
-import { GpmEmpty } from '@/components/UI'
 import { GpmDemoButtonTsx, useGpmDataList } from '@gupo-mobile/ui'
 import GlobalTabbar from '@src/components/GlobalTabbar'
+import { GpmEmpty } from '@src/components/UI'
 import { usePopup } from '@src/hooks/usePopup'
 import { IconCustom, IconLoadingOutlined } from 'gupo-icons-vue3'
 import { defineComponent } from 'vue'

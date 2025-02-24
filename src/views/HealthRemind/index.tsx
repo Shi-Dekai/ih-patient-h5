@@ -1,9 +1,9 @@
 import type { ExtractPublicPropTypes } from 'vue'
-import { commonRequest } from '@/api/modules/auth'
-import { getRealData, handleButtonClick } from '@/utils/config'
-import RemindCard from '@/views/HealthRemind/components/RemindCard'
-import { getHealthyRemindList } from '@/views/HealthRemind/server'
 import { GpmDataList } from '@gupo-mobile/ui'
+import { commonRequest } from '@src/api/modules/auth'
+import { getRealData, handleButtonClick } from '@src/utils/config'
+import RemindCard from '@src/views/HealthRemind/components/RemindCard'
+import { getHealthyRemindList } from '@src/views/HealthRemind/server'
 import { defineComponent } from 'vue'
 import './styles.scss'
 

@@ -14,7 +14,6 @@ export default (configEnv: ConfigEnv): UserConfig => {
         plugins: createVitePlugins(configEnv, viteEnv),
         resolve: {
             alias: {
-                '@': srcDir,
                 '@src': srcDir,
                 '@gupo-mobile/ui/lib': uiDirDev,
                 '@gupo-mobile/ui': uiDirDev,
