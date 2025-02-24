@@ -1,13 +1,12 @@
-import { useStoreUser } from '@src/store/modules/user'
 import type { InternalAxiosRequestConfig } from 'axios'
+import { useStoreUser } from '@src/store/modules/user'
 
 export const interceptorsAuth = {
     request: {
         onFulfilled: (config: InternalAxiosRequestConfig) => {
-            const { token, ...restParams } = useStoreUser().auth
+            const { token } = useStoreUser()
             if (token) {
-                config.headers.Authorization = `Bearer ${token}`
-                config.params = { ...restParams, ...config.params }
+                config.headers.Authorization = token
             }
             return config
         },
