@@ -39,9 +39,6 @@ export default defineComponent(
                     sticky
                     line-width="1.4em"
                     v-model={activeIndex.value}
-                    color="#1de1bc"
-                    title-inactive-color="#878791"
-                    title-active-color="#1C1C1C"
                 >
                     {menuMap.map((item, index) => (
                         <GpmTab key={item.title} title={item.title} name={item.icon}>

@@ -79,7 +79,7 @@ export const ChartLine = defineComponent({
                     axisTick: {
                         show: false,
                     },
-                    position: 'right',
+                    position: 'left',
                     type: 'value',
                     splitLine: {
                         // 网格线
@@ -95,6 +95,7 @@ export const ChartLine = defineComponent({
                     axisLabel: {
                         fontSize: '2.66667vw',
                         color: '#999',
+                        margin: '14',
                     },
                 },
             }

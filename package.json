@@ -46,7 +46,7 @@
         "echarts": "5.5.1",
         "eruda": "3.4.1",
         "gupo-gm-crypto": "0.5.6",
-        "gupo-icons-vue3": "1.9.0",
+        "gupo-icons-vue3": "1.10.0",
         "gupo-utils": "0.3.31",
         "gupo-vue3-persistedstate": "1.1.0",
         "pinia": "2.3.0",

@@ -37,7 +37,7 @@ export const BodyBubble = defineComponent(
         return () => (
             <div class="bodyWrapper">
                 <div class="bodyWrapper-imageWrapper">
-                    <IconCustom icon="healthyProfile-body" />
+                    <IconCustom icon="healthyProfile/body" />
                 </div>
                 <ul class="bodyWrapper-bubbleList">
                     {bubbleList.value.map((item, index) => (

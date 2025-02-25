@@ -32,22 +32,22 @@ export default defineComponent(
         const info = computed(() => {
             const { current, last } = selfManageBase.value
             return [
-                { label: '身高', icon: 'healthyProfile-height', currentValue: current?.hgt, lastValue: last?.hgt, unit: 'cm' },
-                { label: '体重', icon: 'healthyProfile-weight', currentValue: current?.wgt, lastValue: last?.wgt, unit: 'kg' },
-                { label: 'BMI指数', icon: 'healthyProfile-bmi', currentValue: current?.bmi, lastValue: last?.bmi },
-                { label: '腰围', icon: 'healthyProfile-waist', currentValue: current?.wstl, lastValue: last?.wstl, unit: 'cm' },
+                { label: '身高', icon: 'healthyProfile/height', currentValue: current?.hgt, lastValue: last?.hgt, unit: 'cm' },
+                { label: '体重', icon: 'healthyProfile/weight', currentValue: current?.wgt, lastValue: last?.wgt, unit: 'kg' },
+                { label: 'BMI指数', icon: 'healthyProfile/bmi', currentValue: current?.bmi, lastValue: last?.bmi },
+                { label: '腰围', icon: 'healthyProfile/waist', currentValue: current?.wstl, lastValue: last?.wstl, unit: 'cm' },
                 {
                     label: '血压',
-                    icon: 'healthyProfile-bloodPressure',
+                    icon: 'healthyProfile/bloodPressure',
                     hideComparedIcon: true as boolean,
                     tag: current?.dtlc_tag,
                     currentValue: `${current?.stlc_prs || '-'}/${current?.dtlc_prs || '-'}`,
                     lastValue: `${last?.stlc_prs || '-'}/${last?.dtlc_prs || '-'}`,
                     unit: 'mmHg',
                 },
-                { label: '心率', icon: 'healthyProfile-heart', currentValue: current?.hrt_rate, lastValue: last?.hrt_rate, unit: '次/分' },
-                { label: '血糖', icon: 'healthyProfile-bloodSugar', currentValue: current?.fbg, lastValue: last?.fbg, unit: 'mmol/L', tag: current?.fbg_tag },
-                { label: '糖化血红蛋白', icon: 'healthyProfile-sugarBlood', currentValue: current?.hgb, lastValue: last?.hgb, unit: 'mmol/L' },
+                { label: '心率', icon: 'healthyProfile/heart', currentValue: current?.hrt_rate, lastValue: last?.hrt_rate, unit: '次/分' },
+                { label: '血糖', icon: 'healthyProfile/bloodSugar', currentValue: current?.fbg, lastValue: last?.fbg, unit: 'mmol/L', tag: current?.fbg_tag },
+                { label: '糖化血红蛋白', icon: 'healthyProfile/sugarBlood', currentValue: current?.hgb, lastValue: last?.hgb, unit: 'mmol/L' },
             ]
         })
 

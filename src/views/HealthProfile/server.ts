@@ -19,11 +19,12 @@ export interface Bubble {
     uptime: number
 }
 
-export const getBubble = (data: { year?: number }) =>
+export const getBubble = (params: { year?: number }) =>
     request<Bubble>({
-        url: '/api/health/bubble',
-        method: 'post',
-        data,
+        baseURL,
+        url: '/api/health-portrait/bubble',
+        method: 'get',
+        params,
     })
 
 export interface SelfManageBaseItem {

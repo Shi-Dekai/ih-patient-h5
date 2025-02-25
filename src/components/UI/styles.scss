@@ -1,4 +1,8 @@
 .gpmEmpty {
+    .van-empty__image {
+        width: 130px;
+        height: auto;
+    }
     &__title {
         padding: 0 2em;
         margin-bottom: 1em;

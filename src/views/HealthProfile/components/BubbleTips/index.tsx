@@ -24,7 +24,7 @@ export const BubbleTips = defineComponent(
             ? (
                     <div class={`bubbleTips item${props.typeIndex}`}>
                         {props.text}
-                        <IconCustom icon="close_circle" onClick={() => (visible.value = false)} />
+                        <IconCustom icon="close-circle" onClick={() => (visible.value = false)} />
                     </div>
                 ) : <div />
     },

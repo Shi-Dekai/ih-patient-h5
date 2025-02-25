@@ -1,6 +1,6 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import { BodyBubble } from '@src/components/BodyBubble'
-import BubbleTips from '@src/views/HealthProfile/components/BubbleTips'
+import { BubbleTips } from '@src/views/HealthProfile/components/BubbleTips'
 import HealthyDetailItem from '@src/views/HealthProfile/components/HealthyDetailItem'
 import { defineComponent } from 'vue'
 import './styles.scss'
@@ -27,7 +27,7 @@ export default defineComponent(
                 </div>
                 <div class="healthProfileHealthyMonitor-detail">
                     { ['bld_prs', 'fbg'].map(item => (
-                        <HealthyDetailItem key={item} type={item} />
+                        <HealthyDetailItem key={item} type={item as any} />
                     )) }
                 </div>
             </section>

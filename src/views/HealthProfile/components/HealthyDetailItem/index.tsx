@@ -75,7 +75,7 @@ export default defineComponent(
         return () => (
             <div class="healthyDetailItem" onClick={() => router.push({ name: 'ScenesDefend', query: { tab: item.value.routeTabName } })}>
                 <div class="healthyDetailItem-title">
-                    <IconCustom icon={`healthyProfile-${item.value.icon}`} />
+                    <IconCustom icon={`healthyProfile/${item.value.icon}`} />
                     <em>{item.value.title}</em>
                     {item.value.tag && <span>{item.value.tag}</span>}
                 </div>

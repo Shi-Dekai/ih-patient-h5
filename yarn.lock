@@ -5488,10 +5488,10 @@ gupo-icons-base@1.1.0:
   resolved "https://packages.aliyun.com/5eb3e37038076f00011bcd4a/npm/npm-registry/gupo-icons-base/-/gupo-icons-base-1.1.0.tgz#3a4586f969525300684cb3f6463b2d855db6dc76"
   integrity sha512-yrmR24RMNPq5106acO28YmU8gEyZqqj1WXggXBl8HketlVHcDhTVAAmhNXMOYsCxUYGjYpB/AonH1zvzUicGmg==
 
-gupo-icons-vue3@1.9.0:
-  version "1.9.0"
-  resolved "https://packages.aliyun.com/5eb3e37038076f00011bcd4a/npm/npm-registry/gupo-icons-vue3/-/gupo-icons-vue3-1.9.0.tgz#926246309277d2cb10471bda4a268da61f219e02"
-  integrity sha512-rzrPeZ3bCUB2PrCs5mIk1VYoHrPydl1E1MW1yzeCc2gI5+v+k2aU06cAWBMAyoO5UdNdExFTpx6obJj7WvjqJA==
+gupo-icons-vue3@1.10.0:
+  version "1.10.0"
+  resolved "https://packages.aliyun.com/5eb3e37038076f00011bcd4a/npm/npm-registry/gupo-icons-vue3/-/gupo-icons-vue3-1.10.0.tgz#1b2c01a285bf1823b479999b4d94f030ba484815"
+  integrity sha512-jWURcGUoAqZWogF33SvJoxMnakzT9PgGw6O/99Bw5blMDYBlajJ4fWIMCfUfot8IGUAmSkNQKibX5bJspqDeBA==
   dependencies:
     "@ctrl/tinycolor" "3.4.1"
     "@rgrove/parse-xml" "3.0.0"

@@ -61,7 +61,7 @@ export default defineComponent(
                             <>
                                 个人健康指数
                                 {' '}
-                                <IconCustom onClick={showGaugeChartTips} icon="question_outlined" />
+                                <IconCustom onClick={showGaugeChartTips} icon="question-outlined" />
                             </>
                         ),
                     }}

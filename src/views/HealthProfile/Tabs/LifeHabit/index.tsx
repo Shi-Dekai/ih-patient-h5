@@ -29,11 +29,11 @@ export default defineComponent(
             const { smoking, drinking, running, salt, oil } = lifeHabit.value
             if (smoking) {
                 return [
-                    { label: '日吸烟量', icon: 'healthyProfile-smk', currentValue: smoking?.current, lastValue: smoking?.last, unit: '支' },
-                    { label: '日饮酒量', icon: 'healthyProfile-drnk', currentValue: drinking?.current, lastValue: drinking?.last, unit: '两' },
-                    { label: '运动', icon: 'healthyProfile-exrc_frq', currentValue: running?.current, lastValue: running?.last, unit: '分钟/次', hideComparedIcon: true },
-                    { label: '食盐摄入', icon: 'healthyProfile-intk_slt', currentValue: salt?.current, lastValue: salt?.last },
-                    { label: '食用油摄入', icon: 'healthyProfile-intk_oil', currentValue: oil?.current, lastValue: oil?.last },
+                    { label: '日吸烟量', icon: 'healthyProfile/smk', currentValue: smoking?.current, lastValue: smoking?.last, unit: '支' },
+                    { label: '日饮酒量', icon: 'healthyProfile/drnk', currentValue: drinking?.current, lastValue: drinking?.last, unit: '两' },
+                    { label: '运动', icon: 'healthyProfile/exrc_frq', currentValue: running?.current, lastValue: running?.last, unit: '分钟/次', hideComparedIcon: true },
+                    { label: '食盐摄入', icon: 'healthyProfile/intk_slt', currentValue: salt?.current, lastValue: salt?.last },
+                    { label: '食用油摄入', icon: 'healthyProfile/intk_oil', currentValue: oil?.current, lastValue: oil?.last },
                 ]
             } else {
                 return []
