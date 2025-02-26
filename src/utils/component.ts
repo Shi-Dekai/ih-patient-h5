@@ -1,5 +1,5 @@
-import { createApp, getCurrentInstance } from 'vue'
 import type { defineComponent } from 'vue'
+import { createApp, getCurrentInstance } from 'vue'
 
 export const mountComponent = (RootComponent: ReturnType<typeof defineComponent>) => {
     const app = createApp(RootComponent)

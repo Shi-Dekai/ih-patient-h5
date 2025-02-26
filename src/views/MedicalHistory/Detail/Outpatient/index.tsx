@@ -42,17 +42,17 @@ export const MedicalHistoryOutpatient = defineComponent(
         return () => (
             <div class={bem()}>
                 <OutpatientList loading={loading.value} list={illnessInfo.value} />
-                <GpmTabs animated sticky swipeable background="transparent">
-                    <GpmTab title="门诊处方">
-                        <OutpatientList loading={loading.value} list={illnessInfo.value} />
-                    </GpmTab>
-                    <GpmTab title="检验报告">
-                        <ExamineList list={illnessInfo.value} hasMore={false} />
-                    </GpmTab>
-                    <GpmTab title="医学影像">
-                        <OutpatientList loading={loading.value} list={illnessInfo.value} />
-                    </GpmTab>
-                </GpmTabs>
+                {/* <GpmTabs animated sticky swipeable background="transparent"> */}
+                {/*    <GpmTab title="门诊处方"> */}
+                {/*        <OutpatientList loading={loading.value} list={illnessInfo.value} /> */}
+                {/*    </GpmTab> */}
+                {/*    <GpmTab title="检验报告"> */}
+                {/*        <ExamineList list={illnessInfo.value} hasMore={false} /> */}
+                {/*    </GpmTab> */}
+                {/*    <GpmTab title="医学影像"> */}
+                {/*        <OutpatientList loading={loading.value} list={illnessInfo.value} /> */}
+                {/*    </GpmTab> */}
+                {/* </GpmTabs> */}
             </div>
         )
     },

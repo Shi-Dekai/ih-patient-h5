@@ -35,7 +35,7 @@ export const MEDICAL_TYPE = {
         check: { label: '医学影像', url: '/emr/check' },
         physical: { label: '体检报告', url: '/emr/physical' },
     },
-}
+} as const
 
 export const OPACITY = [
     '00',

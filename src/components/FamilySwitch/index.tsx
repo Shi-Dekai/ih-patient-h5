@@ -1,6 +1,7 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import { usePopupCustom } from '@src/hooks/usePopupCustom'
 import { createNamespace } from '@src/utils/create.ts'
+import { FamilyListPopup } from '@src/views/Family/components/FamilyListPopup'
 import { IconCustom } from 'gupo-icons-vue3'
 import { defineComponent } from 'vue'
 import './styles.scss'
@@ -33,9 +34,15 @@ export const FamilySwitch = defineComponent(
                 onConfirm: props.onConfirm,
             },
             delay: true,
+            destroyAfterClose: true,
         })
         return () => (
-            <button class={bem({ simple: props.simple })} onClick={showPopup}>
+            <button
+                class={bem({ simple: props.simple })}
+                onClick={() => {
+                    showPopup()
+                }}
+            >
                 {props.simple ? <IconCustom icon="family/switch" /> : (
                     <>
                         <span>{props.text || '切换家人'}</span>

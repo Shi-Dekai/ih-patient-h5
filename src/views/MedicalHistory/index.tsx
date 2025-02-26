@@ -5,13 +5,13 @@ import { useStoreUser } from '@src/store/modules/user'
 import { createNamespace } from '@src/utils/create.ts'
 import { DATE_SHORTCUT, GENDER, MEDICAL_TYPE } from '@src/utils/dict'
 import { closeToast, showOverlayLoadingToast } from '@src/utils/toast.ts'
-import IllnessItem from '@src/views/MedicalHistory/components/IllnessItem'
+import { IllnessItem } from '@src/views/MedicalHistory/components/IllnessItem'
 import { getHospitalList, getMedicalHistoryData } from '@src/views/MedicalHistory/server.ts'
 import { type ExtractPublicPropTypes, onActivated } from 'vue'
 import { computed, defineComponent, ref } from 'vue'
 import './styles.scss'
 
-const [name, bem] = createNamespace('medicalHistory')
+const [name, bem] = createNamespace('MedicalHistory')
 
 const componentProps = {} as const
 
@@ -22,13 +22,14 @@ export const MedicalHistory = defineComponent(
     (props: ComponentProps) => {
         const storeUser = useStoreUser()
         const currentFamily = ref({})
+        const pageKey = ref(0)
         const hospitalList = ref([...initHospitalList])
         const currentHospital = ref(0)
         const currentType = ref(0)
         const currentDate = ref(0)
         const typeList = ref([
             { text: '全部', value: 0 },
-            ...Object.keys(MEDICAL_TYPE.label).map(key => ({
+            ...(Object.keys(MEDICAL_TYPE.label) as Array<keyof typeof MEDICAL_TYPE.label>).map(key => ({
                 text: MEDICAL_TYPE.label[key].label,
                 value: key,
                 url: MEDICAL_TYPE.label[key].url,

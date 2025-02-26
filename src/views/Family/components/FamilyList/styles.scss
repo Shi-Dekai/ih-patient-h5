@@ -1,0 +1,48 @@
+.familyList {
+    .van-notice-bar {
+        position: sticky;
+        top: 0;
+        color: #ff9727;
+        background-color: #fff;
+        box-shadow: 0 2px 5px 0 rgba(69, 69, 69, 0.16);
+    }
+
+    &-main {
+        padding: 0 $space4;
+
+        .familyItem {
+            &.active {
+                .van-checkbox__icon .van-icon {
+                    color: #fff;
+                    background-color: $colorMaster;
+                    border-color: $colorMaster;
+                }
+            }
+
+            &.disable {
+                cursor: not-allowed;
+
+                .van-checkbox__icon {
+                    cursor: not-allowed;
+                }
+
+                .van-checkbox__icon .van-icon {
+                    color: #c8c9cc;
+                    background-color: #ebedf0;
+                    border-color: #c8c9cc;
+                }
+            }
+
+            &.defaultItem {
+                position: relative;
+                pointer-events: none;
+
+                .van-checkbox__icon .van-icon {
+                    color: #c8c9cc;
+                    background-color: #ebedf0;
+                    border-color: #c8c9cc;
+                }
+            }
+        }
+    }
+}

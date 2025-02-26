@@ -26,7 +26,7 @@
         }
 
         &-main {
-            /deep/.van-cell {
+            .van-cell {
                 padding: 10px 0.7em;
                 font-size: $fontSizeContent;
             }

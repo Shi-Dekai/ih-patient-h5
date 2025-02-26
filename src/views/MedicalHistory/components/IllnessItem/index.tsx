@@ -87,7 +87,7 @@ export const IllnessItem = defineComponent(
                                     <em>诊断结果</em>
                                     ：
                                 </label>
-                                {props.item.diagnosis?.map(v => v.name).join('，')}
+                                {props.item.diagnosis?.map(v => v.name).join('，') || '-'}
                             </div>
                         </div>
                     )}
@@ -121,7 +121,7 @@ export const IllnessItem = defineComponent(
                                     <em>诊断结果</em>
                                     ：
                                 </label>
-                                {props.item.in_diag_name?.map(v => v.name).join('，')}
+                                {props.item.in_diag_name?.map(v => v.name).join('，') || '-'}
                             </div>
                         </div>
                     )}

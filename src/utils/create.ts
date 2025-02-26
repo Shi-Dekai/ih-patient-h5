@@ -47,10 +47,9 @@ export function createBEM(name: string) {
 export type BEM = ReturnType<typeof createBEM>
 
 export function createNamespace(name: string) {
-    const prefixedName = name
     return [
-        prefixedName,
-        createBEM(prefixedName),
+        name.replace(name[0], name[0].toUpperCase()),
+        createBEM(name.replace(name[0], name[0].toLowerCase())),
     ] as const
 }
 

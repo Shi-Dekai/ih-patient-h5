@@ -32,21 +32,30 @@ export const OutpatientList = defineComponent(
                         </GpmRow>
                     </div>
                 </GpmSticky>
-                <GpmLoading size="24px" vertical v-if={props.loading} style="margin-top: 20px;">加载中...</GpmLoading>
-                <div v-else>
-                    <GpmEmpty v-if={props.list!.length === 0} image={outpatientEmptyImage} description="暂无处方记录" />
-                    {props.list!.map((item, index) => (
-                        <div class="van-hairline--bottom records-item" key={item.id}>
-                            <GpmRow gutter="8" class={`records-row ${index % 2 === 0 ? 'gray-row' : ''}`}>
-                                <GpmCol span="7" class="records-col records-col-first">{item.name}</GpmCol>
-                                <GpmCol span="5" class="records-col">{item.spec}</GpmCol>
-                                <GpmCol span="4" class="records-col">{item.supply}</GpmCol>
-                                <GpmCol span="4" class="records-col">{item.freq}</GpmCol>
-                                <GpmCol span="4" class="records-col records-col-last">{item.dose}</GpmCol>
-                            </GpmRow>
-                        </div>
-                    ))}
-                </div>
+                {
+                    props.loading
+                        ? <GpmLoading size="24px" vertical style="margin-top: 20px;">加载中...</GpmLoading>
+                        : (
+                                <div>
+                                    {
+                                        props.list!.length === 0
+                                            ? <GpmEmpty image={outpatientEmptyImage} description="暂无处方记录" />
+                                            : props.list!.map((item, index) => (
+                                                    <div class="van-hairline--bottom records-item" key={item.id}>
+                                                        <GpmRow gutter="8" class={`records-row ${index % 2 === 0 ? 'gray-row' : ''}`}>
+                                                            <GpmCol span="7" class="records-col records-col-first">{item.name}</GpmCol>
+                                                            <GpmCol span="5" class="records-col">{item.spec}</GpmCol>
+                                                            <GpmCol span="4" class="records-col">{item.supply}</GpmCol>
+                                                            <GpmCol span="4" class="records-col">{item.freq}</GpmCol>
+                                                            <GpmCol span="4" class="records-col records-col-last">{item.dose}</GpmCol>
+                                                        </GpmRow>
+                                                    </div>
+                                                ))
+                                    }
+                                </div>
+                            )
+                }
+
             </div>
         )
     },
