@@ -44,6 +44,25 @@ export const loginByWechatOpenid = (data: { openid: string, phone: string, name:
         data,
     })
 
+export interface JstokenData {
+    jsapiToken: string
+    refreshToken: string
+    expireIn: string
+}
+
+export const getJstoken = () =>
+    request<JstokenData>({
+        url: '/api/login/ykb/get-jstoken',
+        method: 'post',
+    })
+
+export const loginByYkb = (data: { authCode: string }) =>
+    request<LoginResult>({
+        url: '/api/login/ykb/login',
+        method: 'post',
+        data,
+    })
+
 export const commonRequest = (options: any) =>
     request<any>({
         baseURL,

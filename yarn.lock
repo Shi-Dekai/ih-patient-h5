@@ -5497,6 +5497,11 @@ gupo-icons-vue3@1.10.0:
     "@rgrove/parse-xml" "3.0.0"
     gupo-icons-base "1.1.0"
 
+gupo-sdk-ykb@0.0.15:
+  version "0.0.15"
+  resolved "https://packages.aliyun.com/5eb3e37038076f00011bcd4a/npm/npm-registry/gupo-sdk-ykb/-/gupo-sdk-ykb-0.0.15.tgz#994772ab22b8afb4e0df85b6a57229c93cec3fdd"
+  integrity sha512-MSdBFw/8hRlNEfFIUJCVvSI8sJCyMqpOMPBvtY/0JWrzOYzI60HP+NvcNyIvvLLpvdZIXeFs7mvoQ7/RaN7aiQ==
+
 gupo-utils@0.3.31:
   version "0.3.31"
   resolved "https://packages.aliyun.com/5eb3e37038076f00011bcd4a/npm/npm-registry/gupo-utils/-/gupo-utils-0.3.31.tgz#016c3a5954a15526552a484b47b61625197061e3"

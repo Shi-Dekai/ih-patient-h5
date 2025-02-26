@@ -1,9 +1,10 @@
 import type { User } from '@src/store/types/user.ts'
-import { getUser, loginByIdentify, loginByPassword, loginByWechatCode, loginByWechatOpenid } from '@src/api/modules/auth.ts'
+import { getUser, loginByIdentify, loginByPassword, loginByWechatCode, loginByWechatOpenid, loginByYkb } from '@src/api/modules/auth.ts'
 import { useStoreConfig } from '@src/store/modules/config.ts'
 import { GENDER } from '@src/utils/dict.ts'
 import { clearPending } from '@src/utils/request'
 import { useLocalStorage } from '@src/utils/storage'
+import { getAuthCode } from '@src/utils/ykb.ts'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
@@ -30,6 +31,7 @@ export const useStoreUser = defineStore('user', () => {
         cdkCode: loginByIdentify,
         wechatCode: loginByWechatCode,
         wechatOpenid: loginByWechatOpenid,
+        ykb: async () => loginByYkb({ authCode: await getAuthCode() }),
     }
     const tokenGet = async <T extends keyof typeof tokenGetApiMap>(by: T, formData: Parameters<(typeof tokenGetApiMap)[T]>[0]): Promise<Awaited<ReturnType<(typeof tokenGetApiMap)[T]>>['data']> => {
         const storeConfig = useStoreConfig()
