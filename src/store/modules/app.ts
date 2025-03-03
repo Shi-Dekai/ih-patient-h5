@@ -1,11 +1,15 @@
 import { useLocalStorage } from '@src/utils/storage.ts'
 import { defineStore } from 'pinia'
+import { watchEffect } from 'vue'
 
 export const useStoreApp = defineStore('app', () => {
-    const elderMode = useLocalStorage('elderMode', false)
+    const elderMode = useLocalStorage('elderMode', true)
     const elderModeSet = async (value: boolean) => {
         elderMode.value = value
     }
+    watchEffect(() => {
+        document.documentElement.dataset.theme = elderMode.value ? 'elder' : ''
+    })
     return {
         elderMode,
         elderModeSet,

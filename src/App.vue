@@ -3,11 +3,11 @@ import { routes } from '@src/router'
 import { useStoreApp } from '@src/store/modules/app.ts'
 import { RouterView } from 'vue-router'
 
-const storeApp = useStoreApp()
+useStoreApp()
 </script>
 
 <template>
-    <main class="app" :class="{ elder: storeApp.elderMode }">
+    <main class="app">
         <RouterView v-slot="{ Component }">
             <Transition>
                 <KeepAlive :include="routes.filter(v => v.meta?.keepAlive && v.name).map(v => v.name as string)">
