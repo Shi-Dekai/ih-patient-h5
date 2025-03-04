@@ -1,7 +1,7 @@
 import checkImage from '@src/assets/medicalHistory/check.png'
-import exmineImage from '@src/assets/medicalHistory/exmine.png'
+import examineImage from '@src/assets/medicalHistory/examine.png'
 import physicalImage from '@src/assets/medicalHistory/physical.png'
-import physialDownloadImage from '@src/assets/medicalHistory/physicalDownload.png'
+import physicalDownloadImage from '@src/assets/medicalHistory/physicalDownload.png'
 import { GpmLoading } from '@src/components/UI'
 import { usePopupCustom } from '@src/hooks/usePopupCustom'
 import { router } from '@src/router'
@@ -172,7 +172,7 @@ export const MedicalHistoryPhysical = defineComponent(
                                                     <div class="medicalHistoryPhysical-items-item" key={item.xm_id}>
                                                         {item.illnessType === MEDICAL_TYPE.PHYSICAL && (
                                                             <div class="medicalHistoryPhysical-items-item" onClick={() => viewItemDetail(item)}>
-                                                                <img src={exmineImage} alt="" />
+                                                                <img src={examineImage} alt="" />
                                                                 <div class="medicalHistoryPhysical-items-item-info">
                                                                     <em>{item.dept_name}</em>
                                                                     <p>
@@ -226,7 +226,7 @@ export const MedicalHistoryPhysical = defineComponent(
                                 </div>
                             )
                 }
-                <img class="medicalHistoryPhysical-pdf" onClick={downloadPDF} src={physialDownloadImage} alt="" />
+                <img class="medicalHistoryPhysical-pdf" onClick={downloadPDF} src={physicalDownloadImage} alt="" />
             </section>
         )
     },
