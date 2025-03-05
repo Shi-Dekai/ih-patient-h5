@@ -1,7 +1,7 @@
 import { GpmTabbar } from '@gupo-mobile/ui'
 import { defineComponent } from 'vue'
 
-export default defineComponent({
+export const GlobalTabbar = defineComponent({
     name: 'GlobalTabbar',
     setup() {
         return () => (
@@ -15,3 +15,5 @@ export default defineComponent({
         )
     },
 })
+
+export default GlobalTabbar

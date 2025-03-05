@@ -1,0 +1,46 @@
+.homeHeader {
+    display: flex;
+    background-image: url('../../../../assets/home/bg.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: $space7 $space4 61px;
+    margin-bottom: calc(-32px - 10px);
+    align-items: center;
+    &__info {
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        margin-left: $space4;
+        em {
+            font-size: $fontSizeSubtitle;
+            font-weight: 500;
+            display: flex;
+            .tag {
+                border-radius: 30px;
+                background: rgba(255, 255, 255, 0.6);
+                font-size: $fontSizeTips;
+                padding: 0.2em 0.7em;
+                color: $colorText3;
+                margin: 0 1em;
+            }
+        }
+        p {
+            margin-top: $space2;
+            font-size: $fontSizeContent;
+        }
+    }
+    &__options {
+        margin-left: auto;
+        font-size: $fontSizeTips;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        align-self: flex-start;
+        .gupoIcons {
+            font-size: 0.6em;
+            margin-left: 0.3em;
+        }
+    }
+}

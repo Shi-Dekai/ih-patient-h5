@@ -1,0 +1,7 @@
+.globalAvatar {
+    display: flex;
+    .van-image__error,
+    .van-image__loading {
+        background-color: transparent;
+    }
+}
