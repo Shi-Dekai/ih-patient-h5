@@ -1,4 +1,9 @@
-export const getImageUrl = (path: string) => new URL(`../assets/${path}`, import.meta.url).href
+// why use import.meta.glob? see: https://github.com/vitejs/vite/issues/19156#issuecomment-2575264491
+export const getImageUrl = (path: string) => import.meta.glob('@src/assets/**/*', {
+    query: '?url',
+    eager: true,
+    import: 'default',
+})[`/src/assets/${path}`]
 
 export const getEnv = (): string => import.meta.env.MODE
 
