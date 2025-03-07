@@ -1,0 +1,61 @@
+.globalDoctorItem {
+    display: flex;
+    &__avatar {
+        flex-shrink: 0;
+    }
+    &__info {
+        margin-left: $space3;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex: 1;
+        > em {
+            font-size: $fontSizeSubtitle;
+            display: flex;
+            align-items: center;
+            .tag {
+                font-size: $fontSizeTips;
+                padding: 0.2em 0.7em;
+                background-color: $colorPage;
+                margin: 0 1em;
+                border-radius: 2px;
+            }
+            button {
+                flex-shrink: 0;
+                height: 24px;
+                padding: 0 0.7em;
+                margin-left: auto;
+            }
+        }
+        > p {
+            color: $colorText3;
+            margin-top: $space1;
+            font-size: $fontSizeTips;
+        }
+        &-benefits {
+            display: flex;
+            flex-wrap: wrap;
+            font-size: $fontSizeTips;
+            label {
+                display: flex;
+                line-height: 1;
+                align-items: center;
+                justify-content: center;
+                width: 1.7em;
+                height: 1.7em;
+                border-radius: 50%;
+                font-size: 0.6em;
+                background-color: $colorMaster;
+                color: #fff;
+                margin-right: 0.5em;
+                margin-top: 0.3em;
+            }
+            > p {
+                margin-top: 0.3em;
+                display: flex;
+                align-items: center;
+                width: 50%;
+            }
+        }
+    }
+}

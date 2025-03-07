@@ -1,11 +1,12 @@
+import type { CustomAxiosResponseData, CustomResponseData } from '@src/utils/request/types'
+import type { AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios'
 import { router } from '@src/router'
 import { useStoreUser } from '@src/store/modules/user'
 import { interceptorsAuth } from '@src/utils/request/interceptors/auth'
 import { clearPending, interceptorsAutoCancel, removePending } from '@src/utils/request/interceptors/autoCancel'
 import { generateCustomRequestKey } from '@src/utils/request/utils'
 import { closeToast, showFailToast } from '@src/utils/toast'
-import axios, { type AxiosRequestConfig, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
-import type { CustomAxiosResponseData, CustomResponseData } from '@src/utils/request/types'
+import axios from 'axios'
 
 const _request = axios.create({
     baseURL: import.meta.env.VITE_APP_API_URL,
@@ -44,11 +45,11 @@ _request.interceptors.response.use(
         const data = response.data
         if (data.code === 200) {
             return data
-        } else if (data.code === 400401) {
+        } else if (data.code === 403) {
             closeToast()
-            storeUser.clearAuth()
-            router.replace({ name: 'Error', query: { type: '403' } })
-            return data
+            storeUser.userClear()
+            router.push({ name: 'LoginIdentify' })
+            throw new Error(data.message)
         } else {
             console.error('😭😭😭', response)
             if (!response.config.hideErrorToast)
