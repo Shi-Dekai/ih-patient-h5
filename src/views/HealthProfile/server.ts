@@ -4,8 +4,9 @@ const baseURL = import.meta.env.VITE_APP_API_URL_STANDARD
 
 export const getNeedScan = () =>
     request<{ need_scan: number }>({
-        url: '/api/portrait/scan',
-        method: 'post',
+        baseURL,
+        url: '/api/health-portrait/scan',
+        method: 'get',
     })
 
 export interface BubbleList {
@@ -197,6 +198,11 @@ export const getHealthyAnalysisTodos = () =>
 export interface HealthyGuide {
     title: string
     detail: string
+    risk_name: string
+    risk_level: string
+    self_score: number
+    ideal_score: number
+    propose: string
 }
 
 export const getHealthyGuide = () =>

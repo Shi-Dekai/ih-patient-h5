@@ -36,9 +36,9 @@ export default defineComponent(
 
         const handleTodoItemClick = (item: HealthyAnalysisTodos) => {
             if (item.type === 'bld_prs') {
-                router.push({ name: 'ScenesDefend', query: { tab: 'bloodPressure' } })
+                router.push({ name: 'HealthMonitor', query: { tab: 'bloodPressure' } })
             } else if (item.type === 'fbg') {
-                router.push({ name: 'ScenesDefend', query: { tab: 'bloodSugar' } })
+                router.push({ name: 'HealthMonitor', query: { tab: 'bloodSugar' } })
             } else if (item.type === 'prpgd_edu') {
                 router.push({ name: 'Community' })
             }
