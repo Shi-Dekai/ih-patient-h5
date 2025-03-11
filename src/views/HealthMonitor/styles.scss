@@ -1,0 +1,150 @@
+.healthMonitor {
+    position: relative;
+    min-height: 100vh;
+    background-color: $colorPage;
+
+    .van-tabs__nav {
+        background-color: transparent;
+    }
+
+    .van-tabs {
+        background-image: linear-gradient(to bottom, #fff 0%, $colorPage 100px);
+    }
+
+    & &-chartWrapper {
+        padding: $space4 0;
+        margin: $space4;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: $boxShadow;
+
+        &-head {
+            padding: 0 10px;
+            display: flex;
+            font-size: $fontSizeTips;
+            color: #333;
+            align-items: center;
+            justify-content: space-between;
+
+            > p {
+                display: flex;
+                font-weight: 600;
+                align-items: center;
+
+                span {
+                    margin-left: 0.4em;
+                    font-weight: normal;
+                    color: $colorText3;
+                }
+            }
+
+            > em {
+                font-size: $fontSizeTips;
+                color: $colorText3;
+
+                span {
+                    position: relative;
+
+                    &.warn::before {
+                        background-color: #ff9727;
+                    }
+
+                    &.error::before {
+                        background-color: #f46;
+                    }
+
+                    &::before {
+                        position: absolute;
+                        top: 50%;
+                        left: -1em;
+                        width: 6px;
+                        height: 6px;
+                        background-color: $colorMasterLight1;
+                        border-radius: 50%;
+                        content: '';
+                        transform: translateY(-50%);
+                        box-shadow: $boxShadow;
+                    }
+
+                    &:not(:last-child) {
+                        margin-right: 2.5em;
+                    }
+                }
+            }
+        }
+    }
+
+    & &-updateTime {
+        display: flex;
+        font-size: $fontSizeTips;
+        color: $colorText3;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &-recordPopup {
+        &-rulerItem {
+            margin-top: 6px;
+            padding: $space4;
+
+            &-top {
+                display: flex;
+                padding: 9px 0;
+                font-size: $fontSizeContent;
+                color: #3a3a3a;
+                align-items: center;
+                justify-content: center;
+
+                &-input {
+                    width: 43px;
+                    margin: 0 12px;
+                    font-size: $fontSizeTitle;
+                    font-weight: bold;
+                    text-align: center;
+                    border-bottom: 0.3px solid #999;
+
+                    input {
+                        text-align: center;
+                    }
+                }
+            }
+        }
+
+        &-listItem {
+            margin-top: 6px;
+
+            &-top {
+                padding: 9px 0;
+                font-size: $fontSizeContent;
+                color: #3a3a3a;
+                text-align: center;
+            }
+
+            &-bottom {
+                display: flex;
+                width: calc(70vw + 34px);
+                margin: 0 auto;
+                line-height: 1;
+                align-items: center;
+                flex-wrap: wrap;
+                justify-content: space-between;
+
+                &-item {
+                    width: 68px;
+                    padding: 0.54em 0;
+                    margin-top: 8px;
+                    font-size: $fontSizeTips;
+                    color: #ccc;
+                    text-align: center;
+                    border: 0.3px solid #ccc;
+                    border-radius: 4px;
+
+                    &.active {
+                        color: $colorMaster;
+                        border-color: $colorMaster;
+                    }
+                }
+            }
+        }
+    }
+}

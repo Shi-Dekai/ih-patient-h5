@@ -1,0 +1,38 @@
+.healthMonitorRecordPopup {
+    .van-cell {
+        padding: 0;
+    }
+
+    &-title {
+        display: flex;
+        padding: 24px 0 6px;
+        font-size: $fontSizeContent;
+        align-items: center;
+        justify-content: center;
+
+        svg {
+            margin-right: 8px;
+            font-size: $fontSizeSubtitle;
+            fill: rgb(255, 62, 62);
+        }
+    }
+
+    &-footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 0;
+
+        &-button {
+            width: 38%;
+            height: 40px;
+            font-size: calc($fontSizeTitle - 1px);
+            line-height: 40px;
+            border-radius: 40px;
+        }
+
+        &-cancelButton {
+            margin-right: 18px;
+        }
+    }
+}
