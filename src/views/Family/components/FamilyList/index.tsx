@@ -112,5 +112,3 @@ export const FamilyList = defineComponent(
     },
     { name, props: componentProps },
 )
-
-export default FamilyList

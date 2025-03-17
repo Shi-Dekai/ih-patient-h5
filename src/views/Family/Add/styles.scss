@@ -1,0 +1,90 @@
+.familyAdd {
+    min-height: 100vh;
+    padding: $space4;
+    background-color: $colorPage;
+
+    &__title {
+        font-size: $fontSizeHeadline;
+        font-weight: 500;
+    }
+
+    &__des {
+        margin-top: $space2;
+        font-size: $fontSizeContent;
+        line-height: 1.4;
+    }
+
+    &__card {
+        &.globalCard {
+            margin-left: 0;
+            margin-right: 0;
+        }
+        &.globalCard .globalCard__content {
+            padding: 0 0 $space2 0;
+        }
+
+        .van-field__label {
+            width: 5.2em;
+        }
+
+        .relationRadio {
+            .van-radio__icon {
+                display: none;
+            }
+
+            .van-radio--horizontal {
+                margin-right: 0;
+
+                &:not(:last-child) {
+                    margin-right: $space2;
+                }
+            }
+
+            .van-radio__label {
+                padding: 0.2em 0.68em;
+                margin-bottom: $space2;
+                margin-left: 0;
+                font-size: calc($fontSizeContent - 1px);
+                color: $colorText3;
+                background-color: #fff;
+                border: 1px solid $colorText3;
+                border-radius: 5px;
+                transition: all 0.25s;
+            }
+
+            .van-radio__icon--checked + .van-radio__label {
+                color: #fff;
+                background-color: $colorMaster;
+                border-color: $colorMaster;
+            }
+        }
+    }
+
+    &__footer {
+        padding: $space4 0;
+
+        button {
+            height: 40px;
+            font-size: $fontSizeSubtitle;
+        }
+    }
+
+    .uploaderDefault {
+        width: 80px;
+        height: 80px;
+        padding: 10px;
+        font-size: $fontSizeTips;
+        color: $colorText3;
+        text-align: center;
+        border: 1px dashed $colorBorder;
+        align-self: flex-start;
+
+        img {
+            width: 100%;
+        }
+    }
+
+    .van-field__control--custom {
+        flex-wrap: wrap;
+    }
+}
