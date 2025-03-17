@@ -1,18 +1,30 @@
 .globalCard {
     margin: 10px $space4;
-    padding: $space3 $space4 $space4;
     background-color: #fff;
     border-radius: 10px;
     box-shadow: $boxShadow;
+    &--border &__title {
+        border-bottom: 1px solid $colorBorder;
+    }
+    &--border &__content {
+        padding-top: $space3;
+    }
     &__title {
         display: flex;
         align-items: flex-end;
+        padding: $space3 $space4;
+        .gpm-title {
+            align-self: center;
+        }
         &-extra {
             margin-left: auto;
             font-size: $fontSizeTips;
         }
     }
     &__content {
-        margin-top: $space3;
+        padding: 0 $space4 $space4;
+        &--noHeader {
+            padding-top: $space4;
+        }
     }
 }
