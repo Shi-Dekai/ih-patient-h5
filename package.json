@@ -20,7 +20,7 @@
         "imagemin": "npx --yes gupo-imagemin",
         "preview": "npm run build && vite preview",
         "deploy": "gupo-deploy -m staging -p -e ./env",
-        "deploy:prod": "gupo-deploy -m production -p -e ./env -n",
+        "deploy:prod": "gupo-deploy -m production -p -e ./env",
         "deploy:all": "npm run deploy && npm run deploy:prod && npm run deploy:prod -r",
         "clean:vite": "rimraf node_modules/.vite",
         "clean:all": "npx --yes rimraf --glob **/node_modules",
