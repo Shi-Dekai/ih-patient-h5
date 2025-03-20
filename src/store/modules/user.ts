@@ -55,6 +55,7 @@ export const useStoreUser = defineStore('user', () => {
         userFamilySelector,
         userGet,
         tokenGet,
+        tokenSet: (value: string) => token.value = value,
         userClear,
         logout,
     }
