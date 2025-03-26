@@ -1,9 +1,10 @@
+import type { ConfigEnv } from 'vite'
 import process from 'node:process'
-import type { ConfigEnv, Plugin } from 'vite'
 import { isEnvTrue } from '../../utils'
 import { communityPluginCertificate } from './communityPluginCertificate'
 import { communityPluginCompression2 } from './communityPluginCompression2'
 import { communityPluginEnvTypes } from './communityPluginEnvTypes'
+import { gupoPluginVersionPolling } from './gupoPluginVersionPolling'
 import { officialPluginInspect } from './officialPluginInspect'
 import { officialPluginLegacy } from './officialPluginLegacy'
 import { officialPluginVue } from './officialPluginVue'
@@ -28,6 +29,9 @@ export const createVitePlugins = ({ command }: ConfigEnv, viteEnv: ImportMetaEnv
 
     if (isEnvTrue(VITE_LEGACY))
         plugins.push(officialPluginLegacy())
+
+    if (isEnvTrue(VITE_VERSION_POLLING))
+        plugins.push(gupoPluginVersionPolling(viteEnv))
 
     if (lifecycle === 'report') {
         plugins.push(rollupPluginVisualizer())
