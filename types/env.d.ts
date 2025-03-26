@@ -14,11 +14,13 @@ interface ImportMetaEnv {
     readonly VITE_LEGACY: string
     readonly VITE_DROP_CONSOLE: string
     readonly VITE_DROP_DEBUG: string
-    readonly VITE_REFRESH_DISABLE: string
+    readonly VITE_VERSION_POLLING: string
+    readonly VITE_VERSION_POLLING_VERBOSE: string
     readonly VITE_APP_API_URL: string
     readonly VITE_APP_API_URL_STANDARD: string
     readonly VITE_LISTEN_HTTPS: string
     readonly VITE_APP_WECHAT_APPID: string
+    readonly VITE_REFRESH_DISABLE: string
 }
 
 interface ImportMeta {

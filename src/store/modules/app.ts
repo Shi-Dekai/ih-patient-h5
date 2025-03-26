@@ -3,7 +3,7 @@ import { defineStore } from 'pinia'
 import { watchEffect } from 'vue'
 
 export const useStoreApp = defineStore('app', () => {
-    const elderMode = useLocalStorage('elderMode', true)
+    const elderMode = useLocalStorage('elderMode', false)
     const elderModeSet = async (value: boolean) => {
         elderMode.value = value
     }
