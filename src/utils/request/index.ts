@@ -7,11 +7,14 @@ import { clearPending, interceptorsAutoCancel, removePending } from '@src/utils/
 import { generateCustomRequestKey } from '@src/utils/request/utils'
 import { closeToast, showFailToast } from '@src/utils/toast'
 import axios from 'axios'
+import { cryptoInInterceptors } from 'gupo-gm-crypto'
 
 const _request = axios.create({
     baseURL: import.meta.env.VITE_APP_API_URL,
     timeout: 120 * 1000,
 })
+
+cryptoInInterceptors(_request as any)
 
 // warning: 重写了 request 类型
 export const request = <T>(config: AxiosRequestConfig): CustomAxiosResponseData<T> => _request(config)

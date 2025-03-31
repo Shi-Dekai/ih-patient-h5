@@ -6,8 +6,8 @@ import { getBrowsers, getURLParams } from 'gupo-utils'
 import { isNavigationFailure } from 'vue-router'
 
 router.beforeEach(async (to) => {
+    await initCrypto({ baseURLs: [import.meta.env.VITE_APP_API_URL], debug: import.meta.env.VITE_APP_GM_DEBUG as any, log: false }) // 支持传入数组适配多个后端接口的情况： { baseURLs: [APP_API_URL, /*...*/] }
     if (!to.meta.whiteList) {
-        await initCrypto({ baseURLs: [import.meta.env.VITE_APP_API_URL], debug: import.meta.env.VITE_APP_GM_DEBUG as any, log: false }) // 支持传入数组适配多个后端接口的情况： { baseURLs: [APP_API_URL, /*...*/] }
         const storeUser = useStoreUser()
         if (storeUser.token) {
             if (Object.keys(storeUser.user).length === 0) {
