@@ -29,18 +29,20 @@ function genBem(name: string, mods?: Mods): string {
  * b('text') // 'button__text'
  * b({ disabled }) // 'button button--disabled'
  * b('text', { disabled }) // 'button__text button__text--disabled'
+ * b('text', { disabled }, 'reverse xxx') // 'button__text button__text--disabled reverse xxx'
  * b(['disabled', 'primary']) // 'button button--disabled button--primary'
  */
 export function createBEM(name: string) {
-    return (el?: Mods, mods?: Mods): string => {
+    return (el?: Mods, mods?: Mods, origin?: string): string => {
         if (el && typeof el !== 'string') {
+            if (origin && typeof mods === 'string') origin = mods
             mods = el
             el = ''
         }
 
         el = el ? `${name}__${el}` : name
 
-        return `${el}${genBem(el, mods)}`
+        return `${el}${genBem(el, mods)}${origin ? ` ${origin}` : ''}`
     }
 }
 
