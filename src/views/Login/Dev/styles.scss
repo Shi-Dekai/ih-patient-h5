@@ -1,8 +1,64 @@
 .loginDev {
-    width: 100%;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-content: center;
-    justify-content: center;
+    &__wrapper {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        padding: 0 35px;
+        background-image: linear-gradient(145deg, $colorMaster, $colorMasterLight1, #fff);
+    }
+    &__headline {
+        padding-top: 60px;
+        font-size: 50px;
+        color: #fff;
+    }
+    &__title {
+        margin-top: 30px;
+        margin-bottom: 40px;
+        font-size: 25px;
+        color: #fff;
+    }
+    &__content {
+        .login-fields {
+            margin-top: $space3;
+
+            .van-field {
+                background: rgba(255, 255, 255, 0.6);
+                border-radius: 5px;
+
+                &:not(:first-child) {
+                    margin-top: $space4;
+                }
+            }
+
+            .van-cell:after {
+                display: none;
+            }
+
+            .van-field__button {
+                .van-button {
+                    font-size: $fontSizeContent;
+                    color: $colorMaster;
+                    background-color: transparent;
+                    border: none;
+                }
+            }
+
+            .login-tips {
+                padding: 10px 0 0 16px;
+                color: #ff9727;
+            }
+        }
+
+        .login-options {
+            margin-top: 50px;
+
+            &-bonus {
+                display: flex;
+                justify-content: space-between;
+                padding: $space4;
+                font-size: $fontSizeTips;
+                color: $colorText3;
+            }
+        }
+    }
 }
