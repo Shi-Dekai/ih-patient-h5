@@ -38,7 +38,9 @@ export const useStoreUser = defineStore('user', () => {
         const { data } = await tokenGetApiMap[by](formData as any)
         // @ts-expect-error optional chain
         token.value = data.member_id || data.token
-        await Promise.all([userGet(), storeConfig.configsGet()])
+        if (token.value) {
+            await Promise.all([userGet(), storeConfig.configsGet()])
+        }
         return data
     }
     const userClear = () => {
