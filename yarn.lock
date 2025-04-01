@@ -8988,10 +8988,10 @@ vite-plugin-mkcert@1.17.7:
     debug "^4.4.0"
     picocolors "^1.1.1"
 
-vite-plugin-version-polling@0.1.42:
-  version "0.1.42"
-  resolved "https://packages.aliyun.com/5eb3e37038076f00011bcd4a/npm/npm-registry/vite-plugin-version-polling/-/vite-plugin-version-polling-0.1.42.tgz#7eaac7f132efcc9c7e08fdcbdc6f0a8b455a3d94"
-  integrity sha512-k1MP/z27xGihWyvvRsZG1986dYkGJmQNH8cd3x/lowxuLjq1+Rm7PV23GK+24JcrU97ZraLCSqmU1pqfxALzCQ==
+vite-plugin-version-polling@0.1.43:
+  version "0.1.43"
+  resolved "https://packages.aliyun.com/5eb3e37038076f00011bcd4a/npm/npm-registry/vite-plugin-version-polling/-/vite-plugin-version-polling-0.1.43.tgz#36692e1a9acb763abe731404aac7280a8954a1b2"
+  integrity sha512-fCoQ1sL3CSxP+IK6Xnkr7T7JFAXpjqDfU/XEnsTZ6gaB9BemJHmc7FOr6k4Gfto/a34elcxdgmztfvlJePP3Sw==
 
 vite@6.2.0:
   version "6.2.0"

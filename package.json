@@ -93,7 +93,7 @@
         "vite-plugin-env-types": "0.1.4",
         "vite-plugin-inspect": "11.0.0",
         "vite-plugin-mkcert": "1.17.7",
-        "vite-plugin-version-polling": "0.1.42",
+        "vite-plugin-version-polling": "0.1.43",
         "vue-pdf-embed": "2.1.2",
         "vue-tsc": "2.2.8"
     },
