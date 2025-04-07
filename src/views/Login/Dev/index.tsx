@@ -19,8 +19,8 @@ export default defineComponent(
         const formData = reactive({
             phone: '',
             password: '',
-            phone: '18982322008',
-            password: 'zGu160623jPo',
+            // phone: '18982322008',
+            // password: 'zGu160623jPo',
         })
         const loading = ref(false)
         const storeUser = useStoreUser()
