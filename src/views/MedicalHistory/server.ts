@@ -1,15 +1,18 @@
 import { request } from '@src/utils/request'
 
-export const getHospitalList = data =>
+const baseURL = import.meta.env.VITE_APP_API_URL_STANDARD
+
+export const getHospitalList = () =>
     request({
-        url: '/api/member/hospitalList',
-        method: 'post',
-        data,
+        baseURL,
+        url: '/api/member/visit-hospital',
+        method: 'get',
     })
 
 export const getMedicalHistoryData = data =>
     request({
-        url: '/api/third/mobileDoctorData',
+        baseURL,
+        url: '/api/third/medical-record',
         method: 'post',
         data,
         multiple: true,

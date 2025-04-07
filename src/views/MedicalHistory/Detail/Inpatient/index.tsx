@@ -1,10 +1,10 @@
+import type { ExtractPublicPropTypes } from 'vue'
 import outpatientEmptyImage from '@src/assets/medicalHistory/outpatient_empty.png'
 import { GpmLoading } from '@src/components/UI'
 import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
 import { getMedicalHistoryData } from '@src/views/MedicalHistory/server.ts'
-import { type ExtractPublicPropTypes, onMounted, ref } from 'vue'
-import { defineComponent } from 'vue'
+import { defineComponent, onMounted, ref } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('medicalHistoryInpatient')
@@ -22,12 +22,12 @@ export const MedicalHistoryInpatient = defineComponent(
             loading.value = true
             try {
                 const { data } = await getMedicalHistoryData({
-                    request_url: `/emr/discharge/get/detail`,
-                    request_type: 'get',
+                    type: `discharge/get/detail`,
+                    method: 'get',
                     hid: router.currentRoute.value.query.hid,
                     related_id: router.currentRoute.value.query.id,
                 })
-                illnessInfo.value = data?.data || {}
+                illnessInfo.value = data || {}
             } finally {
                 loading.value = false
             }
@@ -44,15 +44,16 @@ export const MedicalHistoryInpatient = defineComponent(
                         ? <GpmLoading size="24px" vertical style="margin-top: 20px;">加载中...</GpmLoading>
                         : (
                                 <div class="discharge">
-                                    {!illnessInfo.value.content && (
-                                        <div class="no-data">
-                                            <img src={outpatientEmptyImage} alt="" />
-                                            <p>暂无出院小结</p>
-                                        </div>
-                                    )}
-                                    {illnessInfo.value.content && (
-                                        <div class="article" v-html="illnessInfo.value.content"></div>
-                                    )}
+                                    {
+                                        illnessInfo.value.content
+                                            ? <div class="article" innerHTML={illnessInfo.value.content}></div>
+                                            : (
+                                                    <div class="no-data">
+                                                        <img src={outpatientEmptyImage} alt="" />
+                                                        <p>暂无出院小结</p>
+                                                    </div>
+                                                )
+                                    }
                                 </div>
                             )
                 }

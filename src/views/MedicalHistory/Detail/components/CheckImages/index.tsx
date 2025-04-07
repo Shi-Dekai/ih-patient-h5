@@ -1,8 +1,8 @@
+import type { ExtractPublicPropTypes, PropType } from 'vue'
 import { GpmCol, GpmImage, GpmLoading, GpmRow } from '@src/components/UI'
 import { createNamespace } from '@src/utils/create.ts'
 import { getMedicalHistoryData } from '@src/views/MedicalHistory/server.ts'
-import { type ExtractPublicPropTypes, onMounted, type PropType } from 'vue'
-import { defineComponent, ref } from 'vue'
+import { defineComponent, onMounted, ref } from 'vue'
 
 const [name, bem] = createNamespace('checkImages')
 
@@ -19,8 +19,8 @@ export const CheckImages = defineComponent(
         const loading = ref(true)
 
         const getCheckImages = async () => {
-            const { data } = await getMedicalHistoryData({ request_url: '/emr/dicom', request_type: 'get', hid: props.hid, dicom_id: props.dicom_id })
-            viewImg.value = data?.data.list || data?.data || []
+            const { data } = await getMedicalHistoryData({ type: 'dicom', method: 'get', hid: props.hid, dicom_id: props.dicom_id })
+            viewImg.value = data
             loading.value = false
         }
 
@@ -48,5 +48,3 @@ export const CheckImages = defineComponent(
     },
     { name, props: componentProps },
 )
-
-export default CheckImages

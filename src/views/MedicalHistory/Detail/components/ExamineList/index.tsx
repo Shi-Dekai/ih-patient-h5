@@ -1,7 +1,8 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import outpatientEmptyImage from '@src/assets/medicalHistory/outpatient_empty.png'
-import { GpmCell, GpmCellGroup, GpmEmpty, GpmLoading } from '@src/components/UI'
+import { GpmCell, GpmCellGroup, GpmEmpty, GpmIcon, GpmLoading } from '@src/components/UI'
 import { createNamespace } from '@src/utils/create.ts'
+import { IconCustom } from 'gupo-icons-vue3'
 import { defineComponent } from 'vue'
 import './styles.scss'
 
@@ -59,11 +60,24 @@ export const ExamineList = defineComponent(
                                             </div>
                                             <GpmCellGroup class="examineList-detail-main">
                                                 {props.list!.map((item, index) => (
-                                                    <GpmCell key={index} onClick={() => props.onItemClick?.(item)}>
-                                                        {{
+                                                    <GpmCell
+                                                        // title={(
+                                                        //     <>
+                                                        //         <div class="textMain">{item.name || item.xmmc || '-'}</div>
+                                                        //         {props.hasUnit && (
+                                                        //             <div class="textDes">
+                                                        //                 参考范围：
+                                                        //                 {item.value_range || '-'}
+                                                        //             </div>
+                                                        //         )}
+                                                        //     </>
+                                                        // )}
+                                                        key={index}
+                                                        onClick={() => props.onItemClick?.(item)}
+                                                        v-slots={{
                                                             title: () => (
                                                                 <>
-                                                                    <div class="textMain">{item.name || item.xmmc}</div>
+                                                                    <div class="textMain">{item.name || item.xmmc || '-'}</div>
                                                                     {props.hasUnit && (
                                                                         <div class="textDes">
                                                                             参考范围：
@@ -73,32 +87,35 @@ export const ExamineList = defineComponent(
                                                                 </>
                                                             ),
                                                             default: () => (
-                                                                <div class="textMain">
-                                                                    {item.status === 'lower' && <GpmIcon name="down" color="blue" />}
-                                                                    {item.status === 'lowest' && (
-                                                                        <>
-                                                                            <GpmIcon name="down" color="blue" />
-                                                                            <GpmIcon name="down" color="blue" />
-                                                                        </>
+                                                                <>
+                                                                    <div class="textMain">
+                                                                        {item.status === 'lower' && <GpmIcon name="down" color="blue" />}
+                                                                        {item.status === 'lowest' && (
+                                                                            <>
+                                                                                <GpmIcon name="down" color="blue" />
+                                                                                <GpmIcon name="down" color="blue" />
+                                                                            </>
+                                                                        )}
+                                                                        {item.status === 'heighten' && <GpmIcon name="down" color="red" style="transform: rotate(180deg);" />}
+                                                                        {item.status === 'highest' && (
+                                                                            <>
+                                                                                <GpmIcon name="down" color="red" style="transform: rotate(180deg);" />
+                                                                                <GpmIcon name="down" color="red" style="transform: rotate(180deg);" />
+                                                                            </>
+                                                                        )}
+                                                                        {(item.value || item.result || '-').toString() || '-'}
+                                                                        {props.hasMore && <IconCustom class="textMain-icon" icon="right" />}
+                                                                    </div>
+                                                                    {props.hasUnit && (
+                                                                        <div class="textDes">
+                                                                            单位：
+                                                                            {item.unit || '-'}
+                                                                        </div>
                                                                     )}
-                                                                    {item.status === 'heighten' && <GpmIcon name="down" color="red" style="transform: rotate(180deg);" />}
-                                                                    {item.status === 'highest' && (
-                                                                        <>
-                                                                            <GpmIcon name="down" color="red" style="transform: rotate(180deg);" />
-                                                                            <GpmIcon name="down" color="red" style="transform: rotate(180deg);" />
-                                                                        </>
-                                                                    )}
-                                                                    {(item.value || item.result || '-').toString() || '-'}
-                                                                    {props.hasMore && <IconCustom class="textMain-icon" icon="right" />}
-                                                                </div>
+                                                                </>
                                                             ),
                                                         }}
-                                                        {props.hasUnit && (
-                                                            <div class="textDes">
-                                                                单位：
-                                                                {item.unit || '-'}
-                                                            </div>
-                                                        )}
+                                                    >
                                                     </GpmCell>
                                                 ))}
                                             </GpmCellGroup>

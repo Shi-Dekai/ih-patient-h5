@@ -1,4 +1,4 @@
-.dicom-touch-view {
+.checkImagesViewer {
     width: 100%;
     height: 100vh;
     overflow: hidden;
@@ -26,16 +26,16 @@
             justify-content: center;
             align-items: center;
 
-            &[active] {
+            &.active {
                 padding: 0 10px;
-                color: #1684dd;
 
-                .icon {
+                .gupoIcons {
+                    color: #1684dd;
                     font-size: 35px;
                 }
             }
 
-            .icon {
+            .gupoIcons {
                 font-size: 30px;
             }
         }

@@ -1,10 +1,11 @@
+import type { ExtractPublicPropTypes } from 'vue'
 import { GpmLoading } from '@src/components/UI'
 import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
 import { showToast } from '@src/utils/toast'
 import { getMedicalHistoryData } from '@src/views/MedicalHistory/server.ts'
-import { computed, type ExtractPublicPropTypes, onMounted, ref, watch } from 'vue'
-import { defineComponent } from 'vue'
+import { IconCustom } from 'gupo-icons-vue3'
+import { computed, defineComponent, onMounted, ref, watch } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('checkImagesViewer')
@@ -44,13 +45,13 @@ export const CheckImagesViewer = defineComponent(
 
         const loadData = async () => {
             const { data } = await getMedicalHistoryData({
-                request_url: `/emr/dicom/image-list`,
-                request_type: 'get',
+                type: `dicom/image-list`,
+                method: 'get',
                 hid: router.currentRoute.value.query.hid,
                 dicom_id: router.currentRoute.value.query.dicom_id,
                 series_id: router.currentRoute.value.query.series_id,
             })
-            imgs.value = (data?.data?.url || []).map(v => data.data?.base_url + v)
+            imgs.value = (data?.url || []).map(v => data.base_url + v)
             load_imgs()
         }
 
@@ -85,12 +86,13 @@ export const CheckImagesViewer = defineComponent(
                 }
             }
             if (transform.value.scale === 1) {
-                imgHeight.value = document.querySelector('.img').getBoundingClientRect().height
-                imgWidth.value = document.querySelector('.img').getBoundingClientRect().width
+                imgHeight.value = document.querySelector('.img')?.getBoundingClientRect().height
+                imgWidth.value = document.querySelector('.img')?.getBoundingClientRect().width
             }
         }
 
         const touchMove = (e) => {
+            e.preventDefault()
             for (const t of [...e.targetTouches]) {
                 if (touches.value.has(t.identifier)) {
                     const current = touches.value.get(t.identifier)
@@ -192,17 +194,38 @@ export const CheckImagesViewer = defineComponent(
                     load_percent.value < 100
                         ? <GpmLoading size="24px" vertical style="margin-top: 20px;">加载中...</GpmLoading>
                         : (
-                                <div>
-                                    <img
-                                        class="img"
+                                <>
+                                    <div class="dicom-view-container" onTouchstart={touchStart} onTouchmove={touchMove} onTouchend={touchEnd}>
+                                        <img ref="img" src={current_img.value} alt="" style={transform_style.value} />
+                                    </div>
 
-                                        src={current_img.value}
-                                        style={transform_style.value}
-                                        onTouchstart={touchStart}
-                                        onTouchmove={touchMove}
-                                        onTouchend={touchEnd}
-                                    />
-                                </div>
+                                    <div class="toolbar">
+                                        <div class="progress">
+                                            <p>&nbsp;</p>
+                                            <p>
+                                                { current_index.value + 1 }
+                                                {' '}
+                                                /
+                                                {' '}
+                                                { imgs_count.value }
+                                            </p>
+                                            <p>&nbsp;</p>
+                                        </div>
+                                        <div class={['btn', { active: active_action.value === 'move' }]} onClick={() => change_action('move')}>
+                                            <IconCustom icon="medicalHistory/move" />
+                                        </div>
+                                        <div class={['btn', { active: active_action.value === 'scroll' }]} onClick={() => change_action('scroll')}>
+                                            <IconCustom icon="medicalHistory/touch_vertical" />
+                                        </div>
+                                    </div>
+
+                                    <div class="imgs-hide">
+                                        {
+                                            imgs.value.map((img, index) => <img src={img} key={index} alt="加载失败" />)
+                                        }
+
+                                    </div>
+                                </>
                             )
                 }
 

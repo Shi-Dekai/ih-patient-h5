@@ -1,7 +1,7 @@
 .medicalHistoryInpatient {
     .discharge {
-        padding: 0 15px;
-        overflow: auto;
+        padding: $space4;
+        white-space: pre-wrap;
         font-size: $fontSizeContent;
         color: $colorText1;
     }

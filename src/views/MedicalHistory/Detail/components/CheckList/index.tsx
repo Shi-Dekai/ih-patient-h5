@@ -1,8 +1,8 @@
+import type { ExtractPublicPropTypes } from 'vue'
 import { GpmCell, GpmCellGroup, GpmCol, GpmImage, GpmLoading, GpmRow } from '@src/components/UI'
 import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
-import { computed, type ExtractPublicPropTypes } from 'vue'
-import { defineComponent } from 'vue'
+import { computed, defineComponent } from 'vue'
 
 const [name, bem] = createNamespace('checkList')
 
@@ -30,7 +30,7 @@ export const CheckList = defineComponent(
 
         const goto_dicom_view = (item) => {
             router.push({
-                path: '/user/medicalHistory/check/images',
+                name: 'MedicalHistoryCheckImages',
                 query: {
                     dicom_id: router.currentRoute.value.query.dicom_id,
                     series_id: item.series_id,

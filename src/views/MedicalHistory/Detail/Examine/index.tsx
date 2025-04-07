@@ -1,12 +1,13 @@
+import type { ExtractPublicPropTypes } from 'vue'
 import { ChartLine } from '@src/components/ChartLine'
 import { GpmDialog } from '@src/components/UI'
 import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
+import { showDialog } from '@src/utils/dialog.ts'
 import { closeToast, showLoadingToast } from '@src/utils/toast.ts'
 import { ExamineList } from '@src/views/MedicalHistory/Detail/components/ExamineList'
 import { getMedicalHistoryData } from '@src/views/MedicalHistory/server.ts'
-import { computed, type ExtractPublicPropTypes, onMounted, ref } from 'vue'
-import { defineComponent } from 'vue'
+import { computed, defineComponent, nextTick, onMounted, ref } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('medicalHistoryExamine')
@@ -30,12 +31,12 @@ export const MedicalHistoryExamine = defineComponent(
             loading.value = true
             try {
                 const { data } = await getMedicalHistoryData({
-                    request_url: '/emr/examine/get/detail',
-                    request_type: 'get',
+                    type: 'examine/get/detail',
+                    method: 'get',
                     hid: router.currentRoute.value.query.hid,
                     related_id: router.currentRoute.value.query.id,
                 })
-                illnessInfo.value = data?.data || []
+                illnessInfo.value = data || []
             } finally {
                 loading.value = false
             }
@@ -45,18 +46,23 @@ export const MedicalHistoryExamine = defineComponent(
             showLoadingToast()
             try {
                 const { data } = await getMedicalHistoryData({
-                    request_url: '/emr/examine/get/detail',
-                    request_type: 'get',
+                    type: 'examine/get/detail',
+                    method: 'get',
                     hid: router.currentRoute.value.query.hid,
                     filter_name: name,
                     related_id: router.currentRoute.value.query.id,
                 })
                 closeToast()
-                historyList.value = data?.data || []
+                if (!data?.length) {
+                    showDialog({ title: '提示', message: '暂无历史数据' })
+                    return
+                }
+                historyList.value = data
                 chartVisible.value = historyList.value.every(v => !Number.isNaN(Number(v.value)))
                 historyDialogVisible.value = true
+                await nextTick()
                 if (chartVisible.value) {
-                    initChart(data?.data || [])
+                    initChart(data)
                 }
             } finally {
                 closeToast()
@@ -80,7 +86,7 @@ export const MedicalHistoryExamine = defineComponent(
                 },
                 series: [
                     {
-                        name: data[0].name,
+                        name: data[0]?.name,
                         type: 'line',
                         itemStyle: {
                             color: '#FFAA00',
@@ -126,8 +132,8 @@ export const MedicalHistoryExamine = defineComponent(
         return () => (
             <div class={bem()}>
                 <ExamineList list={illnessInfo.value} onItemClick={case_history} hasUnit={!isOther.value} hasMore={!isOther.value} loading={loading.value} />
-                <GpmDialog v-model={historyDialogVisible.value} width="80%" get-container="body" title="历史记录" close-on-click-overlay class="history-dialog">
-                    {chartVisible.value && <ChartLine option={chartOptions.value} />}
+                <GpmDialog v-model:show={historyDialogVisible.value} width="80%" get-container="body" title="历史记录" close-on-click-overlay class="medicalHistoryExamine-dialog">
+                    {chartVisible.value && <ChartLine class="examineChart" option={chartOptions.value} />}
                     {!chartVisible.value && <ExamineList list={historyList.value} />}
                 </GpmDialog>
             </div>

@@ -1,3 +1,4 @@
+import type { ExtractPublicPropTypes } from 'vue'
 import checkImage from '@src/assets/medicalHistory/check.png'
 import examineImage from '@src/assets/medicalHistory/examine.png'
 import physicalImage from '@src/assets/medicalHistory/physical.png'
@@ -15,8 +16,7 @@ import PhysicalItemDetail from '@src/views/MedicalHistory/Detail/components/Phys
 import { getPhysicalPDFURL } from '@src/views/MedicalHistory/server.ts'
 import { IconCustom } from 'gupo-icons-vue3'
 import { openLink } from 'gupo-utils'
-import { computed, type ExtractPublicPropTypes, onMounted, ref } from 'vue'
-import { defineComponent } from 'vue'
+import { computed, defineComponent, onMounted, ref } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('medicalHistoryPhysical')

@@ -1,14 +1,14 @@
 .medicalHistoryExamine {
     min-height: 100vh;
     background-color: rgba(0, 0, 0, 0.04);
-
-    #myChart {
-        width: 100%;
-        height: 255px;
-    }
 }
 .medicalHistoryExamine-dialog {
     .examineList {
-        padding: 0;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .examineChart {
+        width: 100%;
+        height: 255px;
     }
 }

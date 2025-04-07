@@ -3,6 +3,7 @@ import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create'
 import { MEDICAL_TYPE } from '@src/utils/dict'
 import { closeToast, showOverlayLoadingToast } from '@src/utils/toast.ts'
+import { CheckImages } from '@src/views/MedicalHistory/Detail/components/CheckImages'
 import { getIllnessInfoPhysical } from '@src/views/MedicalHistory/server.ts'
 import { IconCustom } from 'gupo-icons-vue3'
 import { defineComponent } from 'vue'
@@ -46,7 +47,7 @@ export const IllnessItem = defineComponent(
                 ? route()
                 : router.push({
                         ...route,
-                        query: { ...route.query, hid: item.illnessHospital?.hid },
+                        query: { ...route.query, hid: item.illnessHospital?.org_id },
                     })
         }
 
@@ -65,7 +66,7 @@ export const IllnessItem = defineComponent(
                                         <em>就诊医院</em>
                                         ：
                                     </label>
-                                    {props.item.illnessHospital.org_nm}
+                                    {props.item.org_name}
                                 </div>
                             )}
                             <div class="middleItem">
@@ -99,7 +100,7 @@ export const IllnessItem = defineComponent(
                                         <em>就诊医院</em>
                                         ：
                                     </label>
-                                    {props.item.illnessHospital.org_nm}
+                                    {props.item.org_name}
                                 </div>
                             )}
                             <div class="middleItem">
@@ -133,7 +134,7 @@ export const IllnessItem = defineComponent(
                                         <em>就诊医院</em>
                                         ：
                                     </label>
-                                    {props.item.illnessHospital.org_nm}
+                                    {props.item.hname}
                                 </div>
                             )}
                             <div class="middleItem">
@@ -148,9 +149,9 @@ export const IllnessItem = defineComponent(
                                     <em>检验时间</em>
                                     ：
                                 </label>
-                                {props.item.exam_time}
+                                {props.item.examine_time}
                             </div>
-                            {props.item.exception_count && (
+                            {!!props.item.exception_count && (
                                 <div class="middleItem">
                                     <label>
                                         <em>异常项目</em>
@@ -172,7 +173,7 @@ export const IllnessItem = defineComponent(
                                         <em>就诊医院</em>
                                         ：
                                     </label>
-                                    {props.item.illnessHospital.org_nm}
+                                    {props.item.hname}
                                 </div>
                             )}
                             <div class="middleItem">
@@ -196,7 +197,7 @@ export const IllnessItem = defineComponent(
                                 </label>
                                 {(props.item.reports?.[0]?.conclusion) || '暂无'}
                             </div>
-                            <CheckImages dicom_id={props.item.dicom_id} hid={props.item.illnessHospital?.hid} />
+                            <CheckImages dicom_id={props.item.dicom_id} hid={props.item.illnessHospital?.org_id} />
                         </div>
                     )}
                     {props.item.illnessType.value === MEDICAL_TYPE.PHYSICAL && (
@@ -207,7 +208,7 @@ export const IllnessItem = defineComponent(
                                         <em>就诊医院</em>
                                         ：
                                     </label>
-                                    {props.item.illnessHospital.org_nm}
+                                    {props.item.org_name}
                                 </div>
                             )}
                             <div class="middleItem">

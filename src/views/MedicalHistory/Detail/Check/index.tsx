@@ -1,9 +1,9 @@
+import type { ExtractPublicPropTypes } from 'vue'
 import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
 import { CheckList } from '@src/views/MedicalHistory/Detail/components/CheckList'
 import { getMedicalHistoryData } from '@src/views/MedicalHistory/server.ts'
-import { type ExtractPublicPropTypes, onMounted, ref } from 'vue'
-import { defineComponent } from 'vue'
+import { defineComponent, onMounted, ref } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('medicalHistoryCheck')
@@ -20,30 +20,28 @@ export const MedicalHistoryCheck = defineComponent(
 
         const getIllnessImages = async () => {
             loading.value = true
-            try {
-                const { data } = await getMedicalHistoryData({
-                    request_url: '/emr/dicom',
-                    request_type: 'get',
-                    hid: router.currentRoute.value.query.hid,
-                    dicom_id: router.currentRoute.value.query.dicom_id,
-                })
-                images.value = data?.data?.list || data?.data || []
-            } finally {
+            const { data } = await getMedicalHistoryData({
+                type: 'dicom',
+                method: 'get',
+                hid: router.currentRoute.value.query.hid,
+                dicom_id: router.currentRoute.value.query.dicom_id,
+            }).finally(() => {
                 loading.value = false
-            }
+            })
+            images.value = data
         }
 
         const getIllnessInfo = async () => {
             loading.value = true
             try {
                 const { data } = await getMedicalHistoryData({
-                    request_url: '/emr/check',
-                    request_type: 'get',
+                    type: 'check',
+                    method: 'get',
                     hid: router.currentRoute.value.query.hid,
                     related_id: router.currentRoute.value.query.id,
                     related_type: 'an',
                 })
-                illnessInfo.value = data?.data?.[0] || {}
+                illnessInfo.value = data[0] || {}
             } finally {
                 loading.value = false
             }

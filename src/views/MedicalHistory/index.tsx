@@ -1,14 +1,17 @@
+import type { ExtractPublicPropTypes } from 'vue'
 import { FamilySwitch } from '@src/components/FamilySwitch'
+import { GlobalAvatar } from '@src/components/GlobalAvatar'
 import { GpmDropdownItem, GpmDropdownMenu, GpmEmpty } from '@src/components/UI'
 import { router } from '@src/router'
 import { useStoreUser } from '@src/store/modules/user'
 import { createNamespace } from '@src/utils/create.ts'
+import { showDialog } from '@src/utils/dialog.ts'
 import { DATE_SHORTCUT, GENDER, MEDICAL_TYPE } from '@src/utils/dict'
 import { closeToast, showOverlayLoadingToast } from '@src/utils/toast.ts'
 import { IllnessItem } from '@src/views/MedicalHistory/components/IllnessItem'
 import { getHospitalList, getMedicalHistoryData } from '@src/views/MedicalHistory/server.ts'
-import { type ExtractPublicPropTypes, onActivated } from 'vue'
-import { computed, defineComponent, ref } from 'vue'
+import { IconCustom } from 'gupo-icons-vue3'
+import { computed, defineComponent, onActivated, ref } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('MedicalHistory')
@@ -30,9 +33,8 @@ export const MedicalHistory = defineComponent(
         const typeList = ref([
             { text: '全部', value: 0 },
             ...(Object.keys(MEDICAL_TYPE.label) as Array<keyof typeof MEDICAL_TYPE.label>).map(key => ({
-                text: MEDICAL_TYPE.label[key].label,
+                text: MEDICAL_TYPE.label[key],
                 value: key,
-                url: MEDICAL_TYPE.label[key].url,
             })),
         ])
 
@@ -58,34 +60,36 @@ export const MedicalHistory = defineComponent(
                 relation_account_id: currentFamily.value.really_account_id,
             })
             closeToast()
-            hospitalList.value = [...initHospitalList, ...(data.list || []).map(v => ({ ...v, text: v.org_nm, value: v.org_id }))]
-            return data.list || []
+            hospitalList.value = [...initHospitalList, ...(data || []).map(v => ({ ...v, text: v.org_nm, value: v.org_id }))]
+            return data || []
         }
         const illnessDataGet = async (hospitals) => {
             showOverlayLoadingToast()
             const allList = hospitals.reduce(
-                (a, b) => a.concat(typeList.value.slice(1).map(v => ({ url: v.url, type: v.value, hid: b.hid, hname: b.org_nm, org_id: b.org_id }))),
+                (a, b) => a.concat(typeList.value.slice(1).map(v => ({ type: v.value, hid: b.org_id, hname: b.org_nm, org_id: b.org_id }))),
                 [],
             )
             await Promise.all(
                 allList.map(async (v) => {
-                    const { data } = await (typeof v.url === 'string' ? getMedicalHistoryData : v.url)({
-                        request_url: v.url,
-                        request_type: 'get',
-                        hid: v.hid,
+                    const { data } = await getMedicalHistoryData({
+                        type: v.type,
+                        method: 'get',
+                        hid: v.org_id,
                         related_type: 'sfzh',
                         related_id: currentFamily.value.really_account_id,
                         relation_account_id: currentFamily.value.really_account_id,
                         hospital_name: v.hname,
-                        org_id: v.org_id,
                         ...DATE_SHORTCUT[currentDate.value]?.params,
                     })
                     const list = data?.data || data || []
-                    if (list.length) closeToast() // 更名为 closeToast
+                    if (list.length) {
+                        closeToast()
+                        hasLoaded = true
+                    }
                     const currentData = list.map(dataItem => ({
                         ...dataItem,
                         illnessType: typeList.value.find(type => type.value === v.type),
-                        illnessHospital: hospitalList.value.find(hospital => hospital.hid === v.hid),
+                        illnessHospital: hospitalList.value.find(hospital => hospital.org_id === v.org_id),
                     }))
                     illnessData.value[v.org_id] = {
                         ...illnessData.value[v.org_id],
@@ -101,7 +105,7 @@ export const MedicalHistory = defineComponent(
                     handleChange()
                 }),
             )
-            closeToast() // 更名为 closeToast
+            closeToast()
         }
 
         const handleChange = (type?: string) => {
@@ -120,6 +124,17 @@ export const MedicalHistory = defineComponent(
             currentFamily.value = item
             currentDate.value = 0
             resetList()
+        }
+        const showMedicalHistoryTips = () => {
+            showDialog({
+                title: '说明',
+                message:
+                    '　　患者登录互联网医院后，需要实名绑定个人身份信息，与身份信息绑定的个人历史病历便会一同自动绑定至互联网医院。 \n'
+                    + '　　此智能化步骤是为患者在线上问诊时为医生提供更全面的参考，以便于医生更好的为患者提供医疗服务。\n'
+                    + '　　除受诊医生和患者自己，病历数据完全保密，患者可放心。',
+                confirmButtonText: '了解了',
+                messageAlign: 'left',
+            })
         }
 
         let hasLoaded = false
@@ -146,13 +161,11 @@ export const MedicalHistory = defineComponent(
         return () => (
             <div class={bem()}>
                 <div class={bem('header')}>
-                    <div class={bem('header-top')}>
-                        <FamilySwitch title="查看家人病历" onConfirm={familySwitchConfirm} defaultCurrent={currentUser.value} />
-                    </div>
+                    {/* <div class={bem('header-top')}> */}
+                    {/*    <FamilySwitch title="查看家人病历" onConfirm={familySwitchConfirm} defaultCurrent={currentUser.value} /> */}
+                    {/* </div> */}
                     <div class={bem('header-middle')}>
-                        <div class="middleAvatar">
-                            <img src={currentUser.value.image} alt="" />
-                        </div>
+                        <GlobalAvatar src={currentUser.value.image} />
                         <div class="middleInfo">
                             <em>{currentUser.value.relation_name}</em>
                             <p>
@@ -162,6 +175,13 @@ export const MedicalHistory = defineComponent(
                                 岁
                             </p>
                         </div>
+                    </div>
+                    <div class={bem('header-bottom')}>
+                        <span onClick={showMedicalHistoryTips}>
+                            {' '}
+                            病历说明
+                            <IconCustom icon="error" />
+                        </span>
                     </div>
                 </div>
                 <div class={bem('main')}>
@@ -184,7 +204,7 @@ export const MedicalHistory = defineComponent(
                             && <GpmEmpty description="暂无记录" />
                         }
                         {illnessList.value.map(item => (
-                            <IllnessItem key={item.id + item.name} item={item} />
+                            <IllnessItem key={item.illnessType.value + item.id + item.name} item={item} />
                         ))}
                     </div>
                 </div>
