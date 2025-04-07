@@ -1,0 +1,27 @@
+.userMenuCards {
+    &__content {
+        margin-top: $space2;
+        display: flex;
+        flex-wrap: wrap;
+
+        &-item {
+            width: calc((100% - 6% * 3) / 4);
+            font-size: $fontSizeTips;
+            text-align: center;
+            cursor: pointer;
+
+            &:not(:nth-child(4n)) {
+                margin-right: 6%;
+            }
+
+            &:nth-child(n + 5) {
+                margin-top: $space7;
+            }
+
+            .gupoIcons {
+                margin-bottom: calc($space3 + 2px);
+                font-size: 27px;
+            }
+        }
+    }
+}

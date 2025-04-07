@@ -1,0 +1,29 @@
+.userSetting {
+    min-height: 100vh;
+
+    &__main {
+        display: flex;
+        height: 100%;
+        box-sizing: border-box;
+        flex-direction: column;
+
+        &-list {
+            border-top: 10px solid $colorPage;
+            .listItem {
+                display: flex;
+                padding: $space4;
+                align-items: center;
+                justify-content: space-between;
+
+                .gupoIcons {
+                    font-size: 0.8em;
+                    color: $colorText3;
+                }
+
+                &:not(:last-child) {
+                    border-bottom: 0.3px solid $colorBorder;
+                }
+            }
+        }
+    }
+}

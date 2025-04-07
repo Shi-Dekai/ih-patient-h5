@@ -1,20 +1,42 @@
 .user {
-    min-height: 100vh;
-    background-image: linear-gradient(to bottom, #b9fcf7, #ffffff 200px);
-    padding: $space4;
-    &__info {
+    &__header {
+        padding: $space5 $space7 67px;
+        margin-bottom: -47px;
+        background-color: $colorMasterLight1;
         background-image: url('../../assets/user/bg.png');
         background-repeat: no-repeat;
         background-size: cover;
-        color: #fff;
-        display: flex;
-        align-items: center;
-        padding: 24px 16px;
-        border-radius: 10px;
-        &-text {
-            margin-left: $space4;
-            > p {
-                margin-top: 8px;
+        border-radius: 0 0 20px 20px;
+        box-shadow: $boxShadow;
+
+        &-info {
+            display: flex;
+            align-items: center;
+            .infoAvatar {
+                margin-right: $space4;
+            }
+            .infoData {
+                color: #fff;
+
+                > em {
+                    font-size: $fontSizeSubtitle;
+                    font-weight: 600;
+                }
+
+                > p {
+                    margin-top: $space1;
+                    font-size: $fontSizeContent;
+                }
+
+                .tag {
+                    padding: 0 0.3em;
+                    margin-left: 1em;
+                    font-size: $fontSizeTips;
+                    color: $colorMasterLight1;
+                    background-color: #e6fdf4;
+                    border: 1px solid #fff;
+                    border-radius: 4px;
+                }
             }
         }
     }

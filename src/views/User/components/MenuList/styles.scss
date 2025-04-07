@@ -1,0 +1,26 @@
+.userMenuList {
+    border-radius: 10px;
+    background-color: #fff;
+    padding: 0 $space4;
+    box-shadow: $boxShadow;
+    margin-top: $space4;
+    &__item {
+        padding: $space4 0;
+        font-size: calc($fontSizeSubtitle - 1px);
+        display: flex;
+        align-items: center;
+        &:not(:last-child) {
+            border-bottom: 1px solid $colorBorder;
+        }
+        .gupoIcons {
+            font-size: 23px;
+        }
+        > label {
+            margin-left: 1em;
+        }
+        .gupoIcons-svg-rightOutlined {
+            font-size: 12px;
+            margin-left: auto;
+        }
+    }
+}
