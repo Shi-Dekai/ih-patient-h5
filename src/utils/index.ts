@@ -1,6 +1,8 @@
-// why use import.meta.glob? see: https://github.com/vitejs/vite/issues/19156#issuecomment-2575264491
+import { useStoreUser } from '@src/store/modules/user.ts'
 import { ErrorToast } from '@src/utils/error.ts'
+import { showImagePreview as UIShowImagePreview } from 'vant'
 
+// why use import.meta.glob? see: https://github.com/vitejs/vite/issues/19156#issuecomment-2575264491
 export const getImageUrl = (path: string) => import.meta.glob('@src/assets/**/*', {
     query: '?url',
     eager: true,
@@ -49,4 +51,21 @@ export const getIDCardAge = (identityCard: string) => {
         age--
     }
     return age || 0
+}
+
+export const showImagePreview = UIShowImagePreview
+
+export const getPartsParams = (extra: Record<any, any>) => {
+    const storeUser = useStoreUser()
+    const params = {
+        token: storeUser.token,
+        system_code: 'std_patient_api_jm',
+        desensitize: 1,
+        card_no: storeUser.user.account_id,
+        themeColor: '00c7b7',
+        ...extra,
+    }
+    return (Object.keys(params) as Array<keyof typeof params>)
+        .map(key => `${key}=${params[key]}`)
+        .join('&')
 }

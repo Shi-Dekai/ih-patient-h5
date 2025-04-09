@@ -20,7 +20,7 @@ export const GlobalAvatar = defineComponent(
         const storeUser = useStoreUser()
         return () => (
             <div class={bem()}>
-                <GpmImage width={props.size || 42} height={props.size || 42} src={props.avatar || storeUser.user.face_image || 'default'}>
+                <GpmImage width={props.size || 46} height={props.size || 46} src={props.avatar || storeUser.user.face_image || 'default'}>
                     {
                         {
                             error: () => <img src={storeUser.user.gender ? defaultFemale : defaultMan} alt="" />,

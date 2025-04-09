@@ -1,0 +1,16 @@
+.userFeedbackSubmit {
+    .imageUploader {
+        padding: 10px 14px;
+        background-color: #fff;
+
+        .van-uploader__wrapper {
+            .van-uploader__preview-image {
+                border: 1px dashed $colorBorder;
+            }
+
+            & > *:nth-child(4n) {
+                margin-right: 0;
+            }
+        }
+    }
+}

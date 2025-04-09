@@ -4,6 +4,7 @@ import { GlobalTabbar } from '@src/components/GlobalTabbar'
 import { useStoreUser } from '@src/store/modules/user.ts'
 import { createNamespace } from '@src/utils/create'
 import { UserMenuCards } from '@src/views/User/components/MenuCards'
+import { UserMenuList } from '@src/views/User/components/MenuList'
 import { defineComponent } from 'vue'
 import './styles.scss'
 
@@ -34,8 +35,8 @@ export default defineComponent(
                         </div>
                     </div>
                 </div>
-                <UserMenuCards />
-                {/* <UserMenuList /> */}
+                {/* <UserMenuCards /> */}
+                <UserMenuList />
                 <GlobalTabbar />
             </section>
         )

@@ -1,4 +1,5 @@
 import type { ExtractPublicPropTypes } from 'vue'
+import { GlobalCard } from '@src/components/GlobalCard'
 import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
 import { IconCustom, IconRightOutlined } from 'gupo-icons-vue3'
@@ -14,7 +15,7 @@ type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 export const UserMenuList = defineComponent(
     (props: ComponentProps) => {
         return () => (
-            <ul class={bem()}>
+            <GlobalCard class={bem()}>
                 {
                     [
                         { title: '签约订单', icon: 'menu1', onClick: () => router.push({ name: 'DoctorSignOrder' }) },
@@ -24,14 +25,14 @@ export const UserMenuList = defineComponent(
                         // { title: '服务评价', icon: 'menu4', onClick: () => router.push({ name: 'Frame', query: { url: `/bmo-part-mobile/#/auth?${getPartsParams({ routerName: 'Evaluate' })}` } }) },
                         { title: '系统设置', icon: 'menu3', onClick: () => router.push({ name: 'UserSetting' }) },
                     ].map(item => (
-                        <li class={bem('item')} key={item.icon} onClick={item.onClick}>
+                        <div class={bem('item')} key={item.icon} onClick={item.onClick}>
                             <IconCustom icon={`user/${item.icon}`} />
                             <label>{ item.title }</label>
                             <IconRightOutlined />
-                        </li>
+                        </div>
                     ))
                 }
-            </ul>
+            </GlobalCard>
         )
     },
     { name, props: componentProps },

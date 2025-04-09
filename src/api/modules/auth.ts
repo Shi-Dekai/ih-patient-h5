@@ -68,3 +68,10 @@ export const commonRequest = (options: any) =>
         baseURL,
         ...options,
     })
+
+export const uploadFile = (data: FormData) =>
+    request<{ file_path: string, visit_url: string, upload_id: number }>({
+        url: '/api/common/upload-file-binary',
+        method: 'post',
+        data,
+    })

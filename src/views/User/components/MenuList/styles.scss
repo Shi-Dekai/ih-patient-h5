@@ -1,9 +1,8 @@
 .userMenuList {
-    border-radius: 10px;
-    background-color: #fff;
-    padding: 0 $space4;
-    box-shadow: $boxShadow;
-    margin-top: $space4;
+    .globalCard__content {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
     &__item {
         padding: $space4 0;
         font-size: calc($fontSizeSubtitle - 1px);

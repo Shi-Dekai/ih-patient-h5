@@ -1,6 +1,7 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import { GlobalCard } from '@src/components/GlobalCard'
 import { router } from '@src/router'
+import { getPartsParams } from '@src/utils'
 import { createNamespace } from '@src/utils/create.ts'
 import { IconCustom } from 'gupo-icons-vue3'
 import { defineComponent } from 'vue'
@@ -31,7 +32,7 @@ export const UserMenuCards = defineComponent(
                         list: [
                             { icon: 'sign', title: '家医签约', to: { name: 'DoctorSignRecord' } },
                             { icon: 'family', title: '绑定亲属', to: { name: 'Family' } },
-                            { icon: 'valuation', title: '服务评价', to: routeValuation },
+                            { icon: 'valuation', title: '服务评价', to: { name: 'Frame', query: { url: `/bmo-part-mobile/#/auth?${getPartsParams({ routerName: 'Evaluate' })}` } } },
                         ],
                     },
                     // {

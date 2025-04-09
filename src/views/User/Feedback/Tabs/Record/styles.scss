@@ -1,0 +1,21 @@
+.userFeedbackRecord {
+    &__item {
+        display: flex;
+        flex-wrap: wrap;
+        &:not(:last-child) {
+            margin-bottom: $space2;
+        }
+        label {
+            flex-shrink: 0;
+            width: 7em;
+            color: $colorText3;
+        }
+        &-image {
+            width: 48px;
+            height: 48px;
+            &:not(:last-child) {
+                margin-right: 8px;
+            }
+        }
+    }
+}

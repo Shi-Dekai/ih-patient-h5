@@ -4,4 +4,8 @@
     .van-image__loading {
         background-color: transparent;
     }
+    .van-image {
+        border-radius: 50%;
+        overflow: hidden;
+    }
 }
