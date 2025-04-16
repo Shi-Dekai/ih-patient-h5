@@ -9,7 +9,7 @@ useStoreApp()
 <template>
     <main class="app">
         <RouterView v-slot="{ Component }">
-            <Transition>
+            <Transition mode="out-in">
                 <KeepAlive :include="routes.filter(v => v.meta?.keepAlive && v.name).map(v => v.name as string)">
                     <component :is="Component" />
                 </KeepAlive>
