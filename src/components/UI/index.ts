@@ -42,6 +42,7 @@ export {
     Form as GpmForm,
     Grid as GpmGrid,
     GridItem as GpmGridItem,
+    Icon as GpmIcon,
     Image as GpmImage,
     // Highlight as GpmHighlight,
     ImagePreview as GpmImagePreview,
