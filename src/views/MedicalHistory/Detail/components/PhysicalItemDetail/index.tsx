@@ -1,9 +1,9 @@
+import type { ExtractPublicPropTypes } from 'vue'
 import { GpmLoading } from '@src/components/UI'
 import { createNamespace } from '@src/utils/create.ts'
 import { ExamineList } from '@src/views/MedicalHistory/Detail/components/ExamineList'
 import { getIllnessInfo } from '@src/views/MedicalHistory/server.ts'
-import { type ExtractPublicPropTypes, onMounted, ref } from 'vue'
-import { defineComponent } from 'vue'
+import { defineComponent, onMounted, ref } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('physicalItemDetail')

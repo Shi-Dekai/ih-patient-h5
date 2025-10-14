@@ -1,4 +1,5 @@
-import { getJstoken, type JstokenData } from '@src/api/modules/auth'
+import type { JstokenData } from '@src/api/modules/auth'
+import { getJstoken } from '@src/api/modules/auth'
 import { closeToast, showFailToast, showLoadingToast } from '@src/utils/toast'
 import { YKBCall } from 'gupo-sdk-ykb'
 

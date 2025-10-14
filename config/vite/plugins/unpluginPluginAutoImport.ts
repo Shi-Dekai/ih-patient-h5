@@ -1,3 +1,4 @@
+import type { Plugin } from 'vite'
 import AutoImport from 'unplugin-auto-import/vite'
 import {
     AntDesignVueResolver,
@@ -22,7 +23,6 @@ import {
     VueUseComponentsResolver,
 } from 'unplugin-vue-components/resolvers'
 import Components from 'unplugin-vue-components/vite'
-import type { Plugin } from 'vite'
 
 export const unpluginPluginAutoImport = ({ VITE_UNPLUGINS_IMPORTS }: ImportMetaEnv): Plugin[] => {
     const uis = VITE_UNPLUGINS_IMPORTS.split(',')

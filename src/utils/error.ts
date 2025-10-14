@@ -1,4 +1,5 @@
-import { type DialogOptions, showDialog, showToast, type ToastOptions } from 'vant'
+import type { DialogOptions, ToastOptions } from 'vant'
+import { showDialog, showToast } from 'vant'
 
 export class ErrorCustom extends Error {
     constructor(...params: any) {

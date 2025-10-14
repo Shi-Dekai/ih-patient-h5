@@ -1,7 +1,9 @@
+import type { EmptyProps } from 'vant'
+import type { ExtractPropTypes, ExtractPublicPropTypes } from 'vue'
 import { getImageUrl } from '@src/utils'
 import { createNamespace } from '@src/utils/create'
-import { Empty, type EmptyProps } from 'vant'
-import { defineComponent, type ExtractPropTypes, type ExtractPublicPropTypes } from 'vue'
+import { Empty } from 'vant'
+import { defineComponent } from 'vue'
 import './styles.scss'
 
 const componentProps = {

@@ -1,3 +1,4 @@
+import type { SelfManageBase, SelfManageChartItem } from '@src/views/HealthProfile/server'
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmChartBloodPressure } from '@gupo-mobile/ui'
 import { closeToast, showLoadingToast } from '@src/utils/toast'
@@ -5,7 +6,7 @@ import { BasicInfoCard } from '@src/views/HealthProfile/components/BasicInfoCard
 import { BubbleTips } from '@src/views/HealthProfile/components/BubbleTips'
 import { CustomCard } from '@src/views/HealthProfile/components/CustomCard'
 import { SelfManageChart } from '@src/views/HealthProfile/components/SelfManageChart'
-import { getSelfManageBase, getSelfManageChart, type SelfManageBase, type SelfManageChartItem } from '@src/views/HealthProfile/server'
+import { getSelfManageBase, getSelfManageChart } from '@src/views/HealthProfile/server'
 import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
 import './styles.scss'
 

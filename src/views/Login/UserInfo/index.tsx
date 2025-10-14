@@ -1,11 +1,11 @@
+import type { ExtractPublicPropTypes } from 'vue'
 import { GpmBottomButton, GpmButtonCaptcha } from '@gupo-mobile/ui'
 import { GpmField } from '@src/components/UI'
 import { router } from '@src/router'
 import { useStoreUser } from '@src/store/modules/user.ts'
 import { createNamespace } from '@src/utils/create.ts'
 import { closeToast, showLoadingToast } from '@src/utils/toast.ts'
-import { type ExtractPublicPropTypes, ref } from 'vue'
-import { defineComponent } from 'vue'
+import { defineComponent, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import './styles.scss'
 

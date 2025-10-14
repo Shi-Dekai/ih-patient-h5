@@ -1,6 +1,7 @@
-import { generateCustomRequestKey, generateURL } from '@src/utils/request/utils'
-import axios, { type AxiosRequestConfig, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
 import type { CustomResponseData } from '@src/utils/request/types'
+import type { AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios'
+import { generateCustomRequestKey, generateURL } from '@src/utils/request/utils'
+import axios from 'axios'
 
 export const pending = new Map<string, AbortController>()
 

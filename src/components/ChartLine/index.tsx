@@ -1,5 +1,7 @@
-import echarts, { type ECOption } from '@src/utils/echarts'
-import { defineComponent, markRaw, nextTick, onBeforeUnmount, onMounted, type PropType, ref, watch } from 'vue'
+import type { ECOption } from '@src/utils/echarts'
+import type { PropType } from 'vue'
+import echarts from '@src/utils/echarts'
+import { defineComponent, markRaw, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 export const ChartLine = defineComponent({
     props: {

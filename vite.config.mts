@@ -1,5 +1,6 @@
+import type { ConfigEnv, UserConfig } from 'vite'
 import process from 'node:process'
-import { type ConfigEnv, loadEnv, type UserConfig } from 'vite'
+import { loadEnv } from 'vite'
 import { envDir, isEnvTrue, srcDir, uiDirDev } from './config/utils'
 import { createVitePlugins } from './config/vite/plugins'
 

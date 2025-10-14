@@ -1,5 +1,5 @@
-import { compression } from 'vite-plugin-compression2'
 import type { Plugin } from 'vite'
+import { compression } from 'vite-plugin-compression2'
 import { isEnvTrue } from '../../utils'
 
 export const communityPluginCompression2 = ({ VITE_BUILD_COMPRESS, VITE_BUILD_COMPRESS_DELETE_ORIGIN_FILE }: ImportMetaEnv) => {

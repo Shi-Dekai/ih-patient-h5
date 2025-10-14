@@ -1,11 +1,11 @@
+import type { ExtractPublicPropTypes } from 'vue'
 import { GpmTextTrim, GpmTitle } from '@gupo-mobile/ui'
 import { router } from '@src/router'
 import { getRealData } from '@src/utils'
 import { createNamespace } from '@src/utils/create.ts'
 import { getHealthyRemindCurtailList, getUnreadCount } from '@src/views/HealthRemind/server.ts'
 import { IconRightOutlined } from 'gupo-icons-vue3'
-import { type ExtractPublicPropTypes, onActivated, ref } from 'vue'
-import { defineComponent } from 'vue'
+import { defineComponent, onActivated, ref } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('homeTodoList')

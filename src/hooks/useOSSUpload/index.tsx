@@ -1,8 +1,9 @@
+import type { FunctionalComponent } from 'vue'
 import { GpmUploader } from '@src/components/UI'
 import { getOSSConfig } from '@src/hooks/useOSSUpload/server'
 import { closeToast, showLoadingToast } from '@src/utils/toast'
 import axios from 'axios'
-import { type FunctionalComponent, ref } from 'vue'
+import { ref } from 'vue'
 
 type UploadToOSS = (option: { file: File, type: string }) => Promise<string>
 

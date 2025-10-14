@@ -1,5 +1,6 @@
+import type { ToastOptions } from 'vant'
 import {
-    type ToastOptions,
+
     closeToast as UICloseToast,
     showFailToast as UIShowFailToast,
     showLoadingToast as UIShowLoadingToast,

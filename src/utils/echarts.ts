@@ -1,29 +1,31 @@
+import type { BarSeriesOption, LineSeriesOption, PieSeriesOption, ScatterSeriesOption } from 'echarts/charts'
+import type { DatasetComponentOption, DataZoomComponentOption, GridComponentOption, LegendComponentOption, MarkAreaComponentOption, TitleComponentOption, TooltipComponentOption } from 'echarts/components'
 import {
     BarChart,
-    type BarSeriesOption,
+
     EffectScatterChart,
     LineChart,
-    type LineSeriesOption,
+
     PieChart,
-    type PieSeriesOption,
+
     ScatterChart,
-    type ScatterSeriesOption,
+
 } from 'echarts/charts'
 import {
     DatasetComponent,
-    type DatasetComponentOption,
+
     DataZoomComponent,
-    type DataZoomComponentOption,
+
     GridComponent,
-    type GridComponentOption,
+
     LegendComponent,
-    type LegendComponentOption,
+
     MarkAreaComponent,
-    type MarkAreaComponentOption,
+
     TitleComponent,
-    type TitleComponentOption,
+
     TooltipComponent,
-    type TooltipComponentOption,
+
     TransformComponent,
 } from 'echarts/components'
 import * as echarts from 'echarts/core'

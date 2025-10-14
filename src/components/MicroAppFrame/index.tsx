@@ -1,6 +1,7 @@
+import type { ExtractPublicPropTypes } from 'vue'
 import { router } from '@src/router'
 import { showDialog } from '@src/utils/dialog'
-import { computed, defineComponent, type ExtractPublicPropTypes, onMounted } from 'vue'
+import { computed, defineComponent, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 
 export const microAppFrameProps = {
