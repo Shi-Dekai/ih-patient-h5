@@ -39,7 +39,7 @@ export const BasicInfoCard = defineComponent(
                                         {props.compared && !item.hideComparedIcon && calculateTrend(lastValue, currentValue) && (
                                             <IconCustom
                                                 icon={calculateTrend(lastValue, currentValue)}
-                                                color={calculateTrend(lastValue, currentValue) === 'fall' ? '#00C7B7' : 'red'}
+                                                color={calculateTrend(lastValue, currentValue) === 'fall' ? '#4E4EFE' : 'red'}
                                             />
                                         )}
                                         <div class="right-value">

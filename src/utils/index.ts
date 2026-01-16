@@ -62,7 +62,7 @@ export const getPartsParams = (extra: Record<any, any>) => {
         system_code: 'std_patient_api_jm',
         desensitize: 1,
         card_no: storeUser.user.account_id,
-        themeColor: '00c7b7',
+        themeColor: '4E4EFE',
         ...extra,
     }
     return (Object.keys(params) as Array<keyof typeof params>)

@@ -53,7 +53,7 @@
                 padding: calc($space1 - 1px) $space2;
                 margin-left: calc($space2 - 2px);
                 font-size: $fontSizeTips;
-                color: #00c7b7;
+                color: $colorMaster;
                 background: rgba(0, 199, 183, 0.1);
             }
         }

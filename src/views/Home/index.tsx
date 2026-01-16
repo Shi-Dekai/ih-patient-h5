@@ -2,6 +2,7 @@ import type { ExtractPublicPropTypes } from 'vue'
 import { GlobalTabbar } from '@src/components/GlobalTabbar'
 import { createNamespace } from '@src/utils/create.ts'
 import { HomeHeader } from '@src/views/Home/components/Header'
+import Tasks from '@src/views/Home/components/Tasks'
 import { defineComponent } from 'vue'
 import './styles.scss'
 
@@ -16,6 +17,7 @@ export default defineComponent(
         return () => (
             <div class={bem()}>
                 <HomeHeader />
+                <Tasks />
                 <GlobalTabbar />
             </div>
         )

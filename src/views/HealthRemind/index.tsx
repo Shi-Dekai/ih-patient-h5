@@ -1,6 +1,7 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmDataList } from '@gupo-mobile/ui'
 import { commonRequest } from '@src/api/modules/auth'
+import { GpmTab, GpmTabs } from '@src/components/UI'
 import { getRealData, handleButtonClick } from '@src/utils/config'
 import RemindCard from '@src/views/HealthRemind/components/RemindCard'
 import { getHealthyRemindList } from '@src/views/HealthRemind/server'
@@ -24,18 +25,26 @@ export default defineComponent(
 
         return () => (
             <section class="healthRemind">
-                <div class="healthRemind-list">
-                    <GpmDataList
-                        request={getHealthyRemindList}
-                        listItem={({ item }) => (
-                            <RemindCard
-                                {...getRealData(item)}
-                                onButtonClick={handleButtonClick}
-                                onClick={handleCardClick}
-                            />
-                        )}
-                    />
-                </div>
+                <GpmTabs>
+                    {
+                        ['全部', '待办任务', '健康提醒'].map(v => (
+                            <GpmTab title={v}>
+                                <div class="healthRemind-list">
+                                    <GpmDataList
+                                        request={getHealthyRemindList}
+                                        listItem={({ item }) => (
+                                            <RemindCard
+                                                {...getRealData(item)}
+                                                onButtonClick={handleButtonClick}
+                                                onClick={handleCardClick}
+                                            />
+                                        )}
+                                    />
+                                </div>
+                            </GpmTab>
+                        ))
+                    }
+                </GpmTabs>
             </section>
         )
     },

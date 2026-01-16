@@ -15,7 +15,7 @@ export default defineComponent(
 
         const form = ref({
             name: '',
-            code: '',
+            code: '33052219900828235X',
         })
         const checked = ref(false)
         const loading = ref(false)

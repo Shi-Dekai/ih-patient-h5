@@ -46,7 +46,7 @@ export const CustomCard = defineComponent(
                                 { slots.headerExtra ? slots.headerExtra() : (
                                     <>
                                         <div class="customCard-header-right-contrast">对比上次</div>
-                                        <GpmSwitch v-model={checked.value} active-color="#00c7b7" inactive-color="#ddd" size="18px" />
+                                        <GpmSwitch v-model={checked.value} active-color="#4E4EFE" inactive-color="#ddd" size="18px" />
                                     </>
                                 ) }
                             </div>

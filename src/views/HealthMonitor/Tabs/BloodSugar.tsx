@@ -25,7 +25,7 @@ export const HealthMonitorBloodSugar = defineComponent(
             data: [] as StatisticData[][],
             loading: false,
             unit: 'mmol/L',
-            validateColor: (value: number) => value > 11.1 ? '#FF4466' : value < 3 ? '#FF9727' : '#00C7B7',
+            validateColor: (value: number) => value > 11.1 ? '#FF4466' : value < 3 ? '#FF9727' : '#4E4EFE',
         })
         const state = reactive({
             recordPopupVisible: false,

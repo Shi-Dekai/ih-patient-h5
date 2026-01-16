@@ -1,0 +1,101 @@
+.tasks {
+    padding: $space3 $space4;
+    .gpm-title {
+        display: flex;
+        > em {
+            margin-left: auto;
+            font-weight: normal;
+            font-size: $fontSizeTips;
+            .gupoIcons {
+                font-size: 0.8em;
+                vertical-align: 0.1em;
+            }
+        }
+    }
+    &__shortcut {
+        display: flex;
+        justify-content: space-between;
+        padding: $space4 0;
+        border-bottom: 1px dashed $colorBorder;
+
+        li {
+            padding: 10px 0 $space4;
+            text-align: center;
+            width: 40px;
+            border-radius: 40px;
+            box-shadow: $boxShadow;
+            background-color: #fff;
+            position: relative;
+            transition: all 0.3s;
+            &.active {
+                background-color: $colorMaster;
+                color: #fff;
+                &::after {
+                    background-color: #fff;
+                }
+                p {
+                    color: #fff;
+                }
+            }
+            &::after {
+                content: '';
+                position: absolute;
+                width: 4px;
+                height: 4px;
+                border-radius: 50%;
+                background-color: $colorMaster;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+        p {
+            color: $colorText3;
+            font-size: $fontSizeFootnote;
+        }
+        em {
+            display: block;
+            font-weight: bold;
+            padding: 6px 0;
+        }
+    }
+    &__tabs {
+        .van-tabs__nav {
+            padding-left: 0;
+            padding-right: 0;
+            background-color: transparent;
+        }
+    }
+    &__tabsItem {
+        margin-top: 10px;
+        .globalCard {
+            margin-left: 0;
+            margin-right: 0;
+        }
+        &-title {
+            position: relative;
+            display: inline-block;
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                height: 5px;
+                width: 100%;
+                background: linear-gradient(to right, rgba(78, 78, 254, 0.6) 0%, rgba(193, 219, 255, 0) 100%);
+            }
+        }
+        &-card {
+            display: flex;
+            align-items: center;
+            .gupoIcons {
+                font-size: 24px;
+            }
+            .gpm-title {
+                padding: 0 $space2;
+            }
+            .van-checkbox {
+                margin-left: auto;
+            }
+        }
+    }
+}
