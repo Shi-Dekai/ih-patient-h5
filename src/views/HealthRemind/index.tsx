@@ -1,6 +1,7 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmDataList } from '@gupo-mobile/ui'
 import { commonRequest } from '@src/api/modules/auth'
+import GlobalTabbar from '@src/components/GlobalTabbar'
 import { GpmTab, GpmTabs } from '@src/components/UI'
 import { getRealData, handleButtonClick } from '@src/utils/config'
 import RemindCard from '@src/views/HealthRemind/components/RemindCard'
@@ -45,6 +46,7 @@ export default defineComponent(
                         ))
                     }
                 </GpmTabs>
+                <GlobalTabbar />
             </section>
         )
     },

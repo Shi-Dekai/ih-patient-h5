@@ -2,6 +2,10 @@
     min-height: 100vh;
     padding-bottom: $space3;
     background-color: $colorPage;
+    .van-tabs__nav {
+        background-color: transparent;
+        background-image: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+    }
 
     &-warningItem {
         margin-top: $space6;
