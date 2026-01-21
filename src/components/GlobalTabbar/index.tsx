@@ -8,8 +8,9 @@ export const GlobalTabbar = defineComponent({
             <GpmTabbar
                 iconControlled={false}
                 tabs={[
-                    { name: 'Home', title: '首页' },
+                    { name: 'Home', title: '任务' },
                     { name: 'HealthRemind', title: '消息' },
+                    // { name: 'User', title: '我的' },
                 ]}
             />
         )
