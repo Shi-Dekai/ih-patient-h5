@@ -1,5 +1,5 @@
 import type { gpmPopupProps } from '@src/components/UI'
-import type { ExtractPublicPropTypes, MaybeRefOrGetter } from 'vue'
+import type { Component, DefineComponent, ExtractPublicPropTypes, FunctionalComponent, MaybeRefOrGetter } from 'vue'
 import { GpmPopup } from '@src/components/UI'
 import { mountComponent, useExpose } from '@src/utils/component.ts'
 import { defineComponent, nextTick, ref, shallowRef, toValue } from 'vue'
@@ -8,9 +8,15 @@ export const instance: Record<PropertyKey, ComponentInstance | undefined> = {}
 export const unmount: Record<PropertyKey, ReturnType<typeof mountComponent>['unmount']> = {}
 
 type GpmPopupProps = ExtractPublicPropTypes<typeof gpmPopupProps>
-export type _PopupCustomOptions = {
-    component: ReturnType<typeof defineComponent>
-    componentProps?: any
+export type ExtractComponentProps<C> =
+    C extends abstract new (...a: any) => { $props: infer P } ? P
+        : C extends DefineComponent<infer P, any, any, any, any, any, any, any> ? P
+            : C extends FunctionalComponent<infer P> ? P
+                : C extends { __propDef: { props: infer P } } ? P
+                    : never
+export type _PopupCustomOptions<T extends Component = Component> = {
+    component: T
+    componentProps?: ExtractComponentProps<T>
     destroyAfterClose?: boolean
     delay?: boolean
     multipleKey?: PropertyKey
@@ -18,7 +24,7 @@ export type _PopupCustomOptions = {
     showPopup?: boolean
 } & GpmPopupProps
 
-export type PopupCustomOptions = MaybeRefOrGetter<_PopupCustomOptions>
+export type PopupCustomOptions<T extends Component = Component> = MaybeRefOrGetter<_PopupCustomOptions<T>>
 
 export const getCurrentInstanceName = (options: PopupCustomOptions) => toValue(options).multipleKey || toValue(options).component.name || 'default'
 
@@ -62,7 +68,7 @@ export const createInstance = (options: PopupCustomOptions) => {
                                 'onUpdate:show': toggle,
                             })
                         : (
-                                <GpmPopup position="bottom" show={visible.value} onUpdate:show={toggle} {...restPopupProps}>
+                                <GpmPopup round position="bottom" show={visible.value} onUpdate:show={toggle} {...restPopupProps}>
                                     {MyComponentRender()}
                                 </GpmPopup>
                             )
