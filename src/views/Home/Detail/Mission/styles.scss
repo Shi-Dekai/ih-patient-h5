@@ -1,0 +1,45 @@
+.taskDetailMission {
+    min-height: 100vh;
+    background-color: #fff;
+
+    &-poster {
+        width: 100%;
+
+        img {
+            width: 100%;
+            vertical-align: middle;
+        }
+    }
+
+    &-content {
+        padding: 16px 23px;
+
+        &-title {
+            font-size: $fontSizeTitle;
+            font-weight: 500;
+            color: $colorText1;
+        }
+
+        &-des {
+            display: flex;
+            margin: 7px 0 20px;
+            font-size: $fontSizeTitle;
+            color: #999;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        &-main {
+            margin-top: 7px;
+            line-height: 1.4;
+            word-break: break-all;
+            white-space: pre-wrap;
+
+            img {
+                height: auto;
+                max-width: 100%;
+                vertical-align: middle;
+            }
+        }
+    }
+}

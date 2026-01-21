@@ -1,0 +1,12 @@
+.iframeQuestionnaire {
+    display: flex;
+    flex: 1;
+    background-color: #fff;
+    flex-direction: column;
+    height: 100%;
+
+    &-frame {
+        width: 100%;
+        flex: 1;
+    }
+}

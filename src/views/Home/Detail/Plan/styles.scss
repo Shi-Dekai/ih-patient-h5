@@ -1,0 +1,45 @@
+.taskDetailPlan {
+    &__list {
+        .van-radio {
+            background-color: $colorPage;
+            padding: 10px;
+            border-radius: 10px;
+            &:not(:last-child) {
+                margin-bottom: 10px;
+            }
+        }
+        .van-radio__label--left {
+            flex: 1;
+        }
+        &-item {
+            display: flex;
+            align-items: center;
+            > span {
+                border-radius: 10px;
+                padding: 8px;
+                background-color: #fff;
+                margin-right: $space4;
+            }
+        }
+    }
+    &__form {
+        margin-top: 10px;
+        .van-cell {
+            border-radius: 10px;
+            background-color: $colorPage;
+            &__title {
+                color: $colorText3;
+            }
+            &:not(:last-child) {
+                margin-bottom: 10px;
+            }
+            &::after {
+                display: none;
+            }
+        }
+        .gpm-title {
+            margin-left: $space1;
+            margin-bottom: 10px;
+        }
+    }
+}
