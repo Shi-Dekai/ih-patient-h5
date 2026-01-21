@@ -4,10 +4,15 @@
     border-radius: 10px;
     box-shadow: $boxShadow;
     &--border &__title {
+        border-radius: 10px 10px 0 0;
         border-bottom: 1px solid $colorBorder;
     }
     &--border &__content {
         padding-top: $space3;
+    }
+    &--colorful &__title {
+        background-color: $colorMasterLight1;
+        color: $colorMaster;
     }
     &__title {
         display: flex;

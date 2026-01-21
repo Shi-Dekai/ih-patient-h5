@@ -10,6 +10,7 @@ const componentProps = {
     ...titleProps,
     title: titleProps.text,
     border: Boolean,
+    colorful: Boolean,
     titleExtra: Function as PropType<() => VNodeChild>,
 } as const
 
@@ -21,7 +22,7 @@ export const GlobalCard = defineComponent(
         const titleExtraRender = computed(() => props.titleExtra?.() || slots.titleExtra?.())
         const hasHeader = computed(() => titleRender.value || titleExtraRender.value)
         return () => (
-            <div class={bem({ border: props.border })}>
+            <div class={bem({ border: props.border, colorful: props.colorful })}>
                 {
                     hasHeader.value && (
                         <div class={bem('title')}>
