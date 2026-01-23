@@ -1,10 +1,10 @@
 import type { ExtractPublicPropTypes } from 'vue'
-import { GpmTitle } from '@gupo-mobile/ui'
+import { GpmBottomButton, GpmTitle } from '@gupo-mobile/ui'
 import { GlobalCard } from '@src/components/GlobalCard'
-import { GpmDatePicker, GpmField, GpmRadio, GpmRadioGroup } from '@src/components/UI'
+import { GpmButton, GpmDatePicker, GpmField, GpmRadio, GpmRadioGroup } from '@src/components/UI'
 import { showPopupCustom } from '@src/hooks/usePopup/functionCall.tsx'
 import { createNamespace } from '@src/utils/create.ts'
-import { IconCustom } from 'gupo-icons-vue3'
+import { IconCaretUpFilled, IconCustom } from 'gupo-icons-vue3'
 import { defineComponent } from 'vue'
 import './styles.scss'
 
@@ -60,6 +60,24 @@ export const TaskDetailPlan = defineComponent(
                         <GpmField type="textarea" placeholder="用文字记录您的复查计划" />
                     </div>
                 </GlobalCard>
+                <GpmBottomButton
+                    various
+                    gap
+                    buttons={[
+                        { text: '取消', onClick: () => {}, render: () => (
+                            <GpmButton block>
+                                <div g-flex w-full>
+                                    <IconCustom icon="clock" />
+                                    <em>
+                                        15:54
+                                    </em>
+                                    <IconCaretUpFilled g-ml-auto />
+                                </div>
+                            </GpmButton>
+                        ) },
+                        { text: '提交', onClick: () => {} },
+                    ]}
+                />
             </div>
         )
     },

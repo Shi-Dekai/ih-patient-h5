@@ -1,4 +1,4 @@
-import { defineConfig, presetAttributify, presetIcons, presetTypography, presetUno } from 'unocss'
+import { defineConfig, presetAttributify, presetIcons, presetTypography, presetUno, transformerAttributifyJsx } from 'unocss'
 
 export default defineConfig({
     // https://unocss.dev/presets/attributify
@@ -13,6 +13,9 @@ export default defineConfig({
         presetAttributify(),
         presetIcons(),
         presetTypography(),
+    ],
+    transformers: [
+        transformerAttributifyJsx(),
     ],
     // https://unocss.dev/config/rules
     rules: [],
