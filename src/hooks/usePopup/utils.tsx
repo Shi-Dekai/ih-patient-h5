@@ -21,7 +21,7 @@ export type _PopupCustomOptions<T extends Component = Component> = {
     delay?: boolean
     multipleKey?: PropertyKey
     extraComponentProps?: PropertyKey
-    showPopup?: boolean
+    poppable?: boolean
 } & GpmPopupProps
 
 export type PopupCustomOptions<T extends Component = Component> = MaybeRefOrGetter<_PopupCustomOptions<T>>
@@ -29,7 +29,7 @@ export type PopupCustomOptions<T extends Component = Component> = MaybeRefOrGett
 export const getCurrentInstanceName = (options: PopupCustomOptions) => toValue(options).multipleKey || toValue(options).component.name || 'default'
 
 export const createInstance = (options: PopupCustomOptions) => {
-    const { component, componentProps, destroyAfterClose, delay, showPopup, multipleKey, ...restPopupProps } = toValue(options)
+    const { component, componentProps, destroyAfterClose, delay, poppable, multipleKey, ...restPopupProps } = toValue(options)
     const _name = getCurrentInstanceName(options)
     if (!instance[_name]) {
         const { instance: _instance, unmount: _unmount } = mountComponent(
@@ -37,7 +37,7 @@ export const createInstance = (options: PopupCustomOptions) => {
                 const visible = ref(false)
                 const toggle = (e: boolean) => {
                     visible.value = e
-                    if (!e && toValue(options).destroyAfterClose) {
+                    if (!e && (!toValue(options).multipleKey || toValue(options).destroyAfterClose)) {
                         setTimeout(
                             () => {
                                 instance[_name] = undefined
@@ -51,9 +51,10 @@ export const createInstance = (options: PopupCustomOptions) => {
                 const _extraComponentProps = ref({})
                 useExpose({
                     open: (renderComponent: _PopupCustomOptions['component'], extraComponentProps: Record<PropertyKey, any>) => {
-                        toggle(true)
+                        if (!delay || MyComponent.value) {
+                            poppable ? toggle(true) : setTimeout(() => toggle(true))
+                        }
                         _extraComponentProps.value = extraComponentProps || {}
-                        if (delay && !MyComponent.value) nextTick(() => toggle(false))
                         if (MyComponent.value === renderComponent)
                             return
                         MyComponent.value = renderComponent
@@ -62,7 +63,7 @@ export const createInstance = (options: PopupCustomOptions) => {
                 })
                 const MyComponentRender = (props?: Record<any, any>) => !!MyComponent.value && <MyComponent.value {...props} onUpdatePopup={toggle} {...toValue(options).componentProps} {..._extraComponentProps.value} />
                 return () => (
-                    showPopup === false
+                    poppable === false
                         ? MyComponentRender({
                                 'show': visible.value,
                                 'onUpdate:show': toggle,
