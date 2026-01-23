@@ -7,6 +7,15 @@ html {
 
 body {
     font-size: $fontSizeContent;
+    --van-calendar-selected-day-size: 38px;
+    --van-calendar-day-height: 48px;
+    --van-calendar-popup-height: 66%;
+    .van-calendar__day {
+        font-size: $fontSizeTips;
+    }
+    .van-calendar__selected-day {
+        border-radius: 50%;
+    }
 }
 
 .app {

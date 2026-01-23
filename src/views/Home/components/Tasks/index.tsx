@@ -1,10 +1,11 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmTitle } from '@gupo-mobile/ui'
 import { GlobalCard } from '@src/components/GlobalCard'
-import { GpmCheckbox, GpmTab, GpmTabs } from '@src/components/UI'
+import { GpmCalendar, GpmCheckbox, GpmTab, GpmTabs } from '@src/components/UI'
+import { showPopupCustom } from '@src/hooks/usePopup/functionCall.tsx'
 import { createNamespace } from '@src/utils/create.ts'
 import { IconCustom, IconRightOutlined } from 'gupo-icons-vue3'
-import { defineComponent } from 'vue'
+import { defineComponent, onMounted, ref } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('Tasks')
@@ -19,7 +20,20 @@ export const Tasks = defineComponent(
             <div class={bem()}>
                 <GpmTitle>
                     任务管理
-                    <em>
+                    <em onClick={() => {
+                        const _close = showPopupCustom({
+                            component: GpmCalendar,
+                            componentProps: {
+                                title: '选择日期',
+                                switchMode: 'year-month',
+                                poppable: false,
+                                onConfirm: () => {
+                                    _close()
+                                },
+                            },
+                        })
+                    }}
+                    >
                         全部日期
                         <IconRightOutlined />
                     </em>
