@@ -4,6 +4,7 @@ import { GlobalCard } from '@src/components/GlobalCard'
 import { GpmCalendar, GpmCheckbox, GpmTab, GpmTabs } from '@src/components/UI'
 import { showPopupCustom } from '@src/hooks/usePopup/functionCall.tsx'
 import { createNamespace } from '@src/utils/create.ts'
+import { formatTime, getCurrentWeekDates } from '@src/utils/time.ts'
 import { IconCustom, IconRightOutlined } from 'gupo-icons-vue3'
 import { defineComponent, onMounted, ref } from 'vue'
 import './styles.scss'
@@ -16,6 +17,9 @@ type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
 export const Tasks = defineComponent(
     (props: ComponentProps) => {
+        const currentDay = ref(formatTime({}))
+        const weekDays = ref(getCurrentWeekDates())
+
         return () => (
             <div class={bem()}>
                 <GpmTitle>
@@ -24,12 +28,18 @@ export const Tasks = defineComponent(
                         const _close = showPopupCustom({
                             component: GpmCalendar,
                             componentProps: {
+                                defaultDate: new Date(currentDay.value),
                                 title: '选择日期',
                                 switchMode: 'year-month',
                                 poppable: false,
-                                onConfirm: () => {
+                                onConfirm: (date) => {
+                                    currentDay.value = formatTime({ time: date })
+                                    weekDays.value = getCurrentWeekDates(date)
                                     _close()
                                 },
+                            },
+                            componentSlots: {
+                                text: day => <em class={bem('calendarDay')}>{ day.text }</em>,
                             },
                         })
                     }}
@@ -40,10 +50,15 @@ export const Tasks = defineComponent(
                 </GpmTitle>
                 <ul class={bem('shortcut')}>
                     {
-                        [...Array.from({ length: 7 })].map(() => (
-                            <li class="active">
-                                <p>日</p>
-                                <em>13</em>
+                        weekDays.value.map(v => (
+                            <li
+                                class={{ active: currentDay.value === v.format }}
+                                onClick={() => {
+                                    currentDay.value = v.format
+                                }}
+                            >
+                                <p>{ v.dayText }</p>
+                                <em>{ v.date }</em>
                             </li>
                         ))
                     }

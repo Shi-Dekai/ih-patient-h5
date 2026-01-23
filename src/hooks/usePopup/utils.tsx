@@ -18,6 +18,7 @@ export type _PopupCustomOptions<T extends Component = Component> = {
     component: T
     componentProps?: ExtractComponentProps<T>
     destroyAfterClose?: boolean
+    componentSlots?: Record<PropertyKey, (...args: any[]) => Component>
     delay?: boolean
     multipleKey?: PropertyKey
     extraComponentProps?: PropertyKey
@@ -61,7 +62,7 @@ export const createInstance = (options: PopupCustomOptions) => {
                     },
                     toggle,
                 })
-                const MyComponentRender = (props?: Record<any, any>) => !!MyComponent.value && <MyComponent.value {...props} onUpdatePopup={toggle} {...toValue(options).componentProps} {..._extraComponentProps.value} />
+                const MyComponentRender = (props?: Record<any, any>) => !!MyComponent.value && <MyComponent.value {...props} onUpdatePopup={toggle} {...toValue(options).componentProps} v-slots={toValue(options).componentSlots} {..._extraComponentProps.value} />
                 return () => (
                     poppable === false
                         ? MyComponentRender({
