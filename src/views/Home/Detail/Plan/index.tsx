@@ -1,7 +1,7 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmBottomButton, GpmTitle } from '@gupo-mobile/ui'
 import { GlobalCard } from '@src/components/GlobalCard'
-import { GpmButton, GpmDatePicker, GpmField, GpmRadio, GpmRadioGroup } from '@src/components/UI'
+import { GpmButton, GpmDatePicker, GpmField, GpmRadio, GpmRadioGroup, GpmTimePicker } from '@src/components/UI'
 import { showPopupCustom } from '@src/hooks/usePopup/functionCall.tsx'
 import { createNamespace } from '@src/utils/create.ts'
 import { IconCaretUpFilled, IconCustom } from 'gupo-icons-vue3'
@@ -65,14 +65,32 @@ export const TaskDetailPlan = defineComponent(
                     gap
                     buttons={[
                         { text: '取消', onClick: () => {}, render: () => (
-                            <GpmButton block>
-                                <div g-flex w-full>
-                                    <IconCustom icon="clock" />
-                                    <em>
-                                        15:54
-                                    </em>
-                                    <IconCaretUpFilled g-ml-auto />
-                                </div>
+                            <GpmButton
+                                class={bem('bottomTime')}
+                                block
+                                onClick={() => {
+                                    showPopupCustom({
+                                        component: GpmTimePicker,
+                                        componentProps: {
+                                            title: '选择时间',
+                                            formatter: (type, option) => {
+                                                if (type === 'hour') {
+                                                    option.text += '时'
+                                                }
+                                                if (type === 'minute') {
+                                                    option.text += '分'
+                                                }
+                                                return option
+                                            },
+                                        },
+                                    })
+                                }}
+                            >
+                                <IconCustom icon="clock" />
+                                <em>
+                                    15:54
+                                </em>
+                                <IconCaretUpFilled g-ml-auto />
                             </GpmButton>
                         ) },
                         { text: '提交', onClick: () => {} },

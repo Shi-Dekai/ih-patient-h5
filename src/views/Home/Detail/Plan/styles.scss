@@ -42,4 +42,15 @@
             margin-bottom: 10px;
         }
     }
+    &__bottomTime {
+        .van-button__text {
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+        .gupoIcons-svg-clock {
+            font-size: 19px;
+            margin-right: $space1;
+        }
+    }
 }
