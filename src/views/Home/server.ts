@@ -1,0 +1,111 @@
+import type { TASK_STATUS } from '@src/views/Home/dict.ts'
+import { taskCenterApi } from '@src/api/modules/auth.ts'
+
+interface TaskListListBizParams {
+    biz_com_id: string
+    biz_link_id: string
+    chart_type: string
+    date: string
+    message_id: string
+    patient_id: string
+    target_name: string
+    target_trend: string
+    target_value: string
+    task_id: string
+}
+
+interface TaskListListOptions {
+    id: string
+    caption: string
+    style: string
+    type: string
+    url: string
+    hidden: any[]
+}
+
+interface TaskListList {
+    id: string
+    task_name: string
+    manager_name: string
+    real_name: string
+    age: string
+    gender: string
+    status: number
+    id_crd_no: string
+    slf_tel_no: string
+    biz_com_id: string
+    com_resource_id: any
+    com_type: string
+    com_name: string
+    biz_params: TaskListListBizParams
+    com_id: string
+    user_id: string
+    cur_addr: string
+    org_code: string
+    org_name: any
+    hid: any
+    hname: any
+    hlth_lvl: string
+    plan_time: string
+    real_time: any
+    close_time: any
+    close_reason: any
+    close_reason_text: any
+    close_reason_desc: any
+    options: TaskListListOptions
+    remark: string
+    link_id: string
+}
+
+export interface TaskList {
+    total: string
+    list: TaskListList[]
+    page_num: number
+    page_size: number
+    size: number
+    start_row: string
+    end_row: string
+    pages: number
+    pre_page: number
+    next_page: number
+    is_first_page: boolean
+    is_last_page: boolean
+    has_previous_page: boolean
+    has_next_page: boolean
+    navigate_pages: number
+    navigatepage_nums: number[]
+    navigate_first_page: number
+    navigate_last_page: number
+}
+
+export const getTaskList = (data: any) =>
+    taskCenterApi<TaskList>({
+        url: '/taskManager/scheduleList',
+        method: 'post',
+        data,
+    })
+
+export const getTaskCount = (data: any) =>
+    taskCenterApi<Record<keyof typeof TASK_STATUS.label, string>>({
+        url: '/taskManager/scheduleStatusTab',
+        method: 'post',
+        data,
+    })
+
+export interface TaskInfo {
+    project_id: number
+    user_project_id: number
+    user_id: string
+    base_date: string
+    finish_time: string
+    manager_name: string
+    manager_time: string
+    plan_status: number
+}
+
+export const getTaskInfo = (data: any) =>
+    taskCenterApi<TaskInfo>({
+        url: '/patient/schedule/plan',
+        method: 'post',
+        data,
+    })

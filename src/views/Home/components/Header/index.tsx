@@ -1,7 +1,11 @@
+import type { TaskInfo } from '@src/views/Home/server.ts'
 import type { ExtractPublicPropTypes } from 'vue'
 import { GlobalCard } from '@src/components/GlobalCard'
 import { createNamespace } from '@src/utils/create.ts'
-import { defineComponent } from 'vue'
+import { formatTime } from '@src/utils/time.ts'
+import { closeToast, showOverlayLoadingToast } from '@src/utils/toast.ts'
+import { getTaskInfo } from '@src/views/Home/server.ts'
+import { defineComponent, onMounted, ref } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('homeHeader')
@@ -12,16 +16,30 @@ type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
 export const HomeHeader = defineComponent(
     (props: ComponentProps) => {
+        const taskInfo = ref<Partial<TaskInfo>>({})
+        const taskInfoGet = async () => {
+            showOverlayLoadingToast()
+            const { data } = await getTaskInfo()
+            closeToast()
+            taskInfo.value = data
+        }
+
+        onMounted(() => {
+            taskInfoGet()
+        })
+
         return () => (
             <div class={bem()}>
-                <GlobalCard title="管理周期：90天" border>
+                <GlobalCard title={`管理周期：${formatTime({ time: taskInfo.value.finish_time, format: false }).diff(taskInfo.value.base_date, 'day')}天`} border>
                     <p class={bem('field')}>
                         <label>纳管时间：</label>
-                        2024-09-01至2024-12-01
+                        { taskInfo.value.base_date }
+                        至
+                        { taskInfo.value.finish_time }
                     </p>
                     <p class={bem('field')}>
                         <label>纳管人：</label>
-                        王医生
+                        { taskInfo.value.manager_name }
                     </p>
                     <ul class={bem('menu')}>
                         <li>初始报告</li>
