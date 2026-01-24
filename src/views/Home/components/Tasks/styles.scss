@@ -38,6 +38,7 @@
                 }
             }
             &::after {
+                display: none;
                 content: '';
                 position: absolute;
                 width: 4px;
@@ -101,6 +102,7 @@
     &__calendarDay {
         position: relative;
         &::after {
+            display: none;
             content: '';
             position: absolute;
             width: 4px;

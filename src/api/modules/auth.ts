@@ -71,7 +71,8 @@ export const uploadFile = (data: FormData) =>
 
 export const taskApi = <T>(url: string, { url: request_url, data, ...config }: AxiosRequestConfig) =>
     request<T>({
-        url: `${url}${window.location.search.includes('debug') ? `?${request_url}` : ''}`,
+        url,
+        // url: `${url}${window.location.search.includes('debug') ? `?${request_url}` : ''}`,
         method: 'post',
         multiple: true,
         data: {

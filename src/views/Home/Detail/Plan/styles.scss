@@ -21,6 +21,12 @@
                 margin-right: $space4;
             }
         }
+        &--disabled {
+            pointer-events: none;
+            .van-radio__icon {
+                display: none;
+            }
+        }
     }
     &__form {
         margin-top: 10px;

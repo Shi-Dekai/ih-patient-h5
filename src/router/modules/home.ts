@@ -1,7 +1,7 @@
 import type { RouteRecordRaw } from 'vue-router'
 
 export default [
-    { path: '/home', name: 'Home', meta: { title: '首页', tabBar: true }, component: () => import('@src/views/Home') },
+    { path: '/home', name: 'Home', meta: { title: '首页', tabBar: true, keepAlive: true }, component: () => import('@src/views/Home') },
     { path: '/taskDetail/questionnaire', name: 'TaskDetailQuestionnaire', meta: { title: '问卷打卡' }, component: () => import('@src/views/Home/Detail/Questionnaire') },
     { path: '/taskDetail/mission', name: 'TaskDetailMission', meta: { title: '宣教打卡' }, component: () => import('@src/views/Home/Detail/Mission') },
     { path: '/taskDetail/plan', name: 'TaskDetailPlan', meta: { title: '复查计划' }, component: () => import('@src/views/Home/Detail/Plan') },

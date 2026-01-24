@@ -5415,10 +5415,10 @@ gupo-sdk-ykb@0.0.15:
   resolved "https://packages.aliyun.com/5eb3e37038076f00011bcd4a/npm/npm-registry/gupo-sdk-ykb/-/gupo-sdk-ykb-0.0.15.tgz#994772ab22b8afb4e0df85b6a57229c93cec3fdd"
   integrity sha512-MSdBFw/8hRlNEfFIUJCVvSI8sJCyMqpOMPBvtY/0JWrzOYzI60HP+NvcNyIvvLLpvdZIXeFs7mvoQ7/RaN7aiQ==
 
-gupo-utils@^1.0.1:
-  version "1.0.1"
-  resolved "https://packages.aliyun.com/5eb3e37038076f00011bcd4a/npm/npm-registry/gupo-utils/-/gupo-utils-1.0.1.tgz#1f5d63c39272d11ac9182558abf8dd5ed2e51ce1"
-  integrity sha512-HnzYli/LNuH3qcVCFV19qYt+zAijGWPE/YGf1skNpl8VkrmjTf9xsQG+EZVut2hE6m8vj7XwYzN83OjP7RSIFA==
+gupo-utils@^1.0.2:
+  version "1.0.2"
+  resolved "https://packages.aliyun.com/5eb3e37038076f00011bcd4a/npm/npm-registry/gupo-utils/-/gupo-utils-1.0.2.tgz#da3e09be98a613c2ba4bcfe802b0f1f146db36db"
+  integrity sha512-hql5jDunSWtY4qHtT/sbbCoc5vFKuZ7p2TBiD5fS5d+CL/UjmnulYC+wq4+W3/u0npmYopPzHICjbzYHm6d9eA==
   dependencies:
     "@types/lodash-es" "4.17.12"
     lodash "4.17.21"

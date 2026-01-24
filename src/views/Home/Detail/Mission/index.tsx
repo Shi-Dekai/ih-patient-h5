@@ -1,8 +1,9 @@
 import type { ExtractPublicPropTypes } from 'vue'
+import { router } from '@src/router'
 import { closeToast, showOverlayLoadingToast } from '@src/utils/toast.ts'
-import { getHealthyRemindDetailMission } from '@src/views/HealthRemind/server.ts'
-import { computed, defineComponent, onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { confirmMissionDetail, getMissionDetail } from '@src/views/Home/Detail/Mission/server.ts'
+import { TASK_STATUS } from '@src/views/Home/dict.ts'
+import { defineComponent, onMounted, ref } from 'vue'
 import './styles.scss'
 
 const componentProps = {} as const
@@ -11,20 +12,18 @@ type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
 export default defineComponent(
     (props: ComponentProps) => {
-        const route = useRoute()
-        const detail = ref<Record<any, any>>({})
-
-        const content = computed(() => [].concat(detail.value.content || []))
-
-        const getHealthyRemindDetail = async () => {
+        const detail = ref({})
+        const detailGet = async () => {
             showOverlayLoadingToast()
-            const { data } = await getHealthyRemindDetailMission(route.query)
+            const { data } = await getMissionDetail(router.currentRoute.value.query)
             detail.value = data
             closeToast()
         }
-
         onMounted(() => {
-            getHealthyRemindDetail()
+            detailGet()
+            if (Number(router.currentRoute.value.query.status) === TASK_STATUS.PENDING) {
+                confirmMissionDetail(router.currentRoute.value.query)
+            }
         })
 
         return () => (
@@ -37,11 +36,9 @@ export default defineComponent(
                 <div class="taskDetailMission-content">
                     <div class="taskDetailMission-content-title">{detail.value.title}</div>
                     <div class="taskDetailMission-content-des">
-                        <p>{detail.value.time}</p>
+                        <p>{detail.value.tags}</p>
                     </div>
-                    {content.value.map((item, index) => (
-                        <article key={index} class="taskDetailMission-content-main" v-html={item}></article>
-                    ))}
+                    <article class="taskDetailMission-content-main" v-html={detail.value.content || '暂无内容'}></article>
                 </div>
             </section>
         )

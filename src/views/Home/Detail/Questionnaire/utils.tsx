@@ -6,7 +6,13 @@ import './styles.scss'
 export const IframeQuestionnaire = defineComponent((props) => {
     const iframeRef = shallowRef()
     const iframeVisible = ref(false)
-    const handleIframeMessage = ({ data }) => {
+
+    interface IframeMessageData {
+        type: 'submit'
+        data?: any
+        query?: any
+    }
+    const handleIframeMessage = ({ data }: MessageEvent<IframeMessageData>) => {
         const messageType = data.type
         const messageData = data.data || data.query
         if (messageType === 'submit') {

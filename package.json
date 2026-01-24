@@ -48,7 +48,7 @@
         "gupo-gm-crypto": "0.5.6",
         "gupo-icons-vue3": "1.10.1",
         "gupo-sdk-ykb": "0.0.15",
-        "gupo-utils": "^1.0.1",
+        "gupo-utils": "^1.0.2",
         "gupo-vue3-persistedstate": "1.1.0",
         "pinia": "3.0.1",
         "vant": "4.9.17",

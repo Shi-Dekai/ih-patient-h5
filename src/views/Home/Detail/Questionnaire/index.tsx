@@ -1,10 +1,13 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmBottomButton } from '@gupo-mobile/ui'
 import { GpmTab, GpmTabs } from '@src/components/UI'
+import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
+import { closeToast, showOverlayLoadingToast } from '@src/utils/toast.ts'
+import { getQuestionnaireDetail, getQuestionnaireSubmit } from '@src/views/Home/Detail/Questionnaire/server.ts'
 import { IframeQuestionnaire } from '@src/views/Home/Detail/Questionnaire/utils.tsx'
-import { defineComponent } from 'vue'
-import { useRoute } from 'vue-router'
+import { TASK_STATUS } from '@src/views/Home/dict.ts'
+import { defineComponent, onMounted, ref } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('TaskDetailQuestionnaire')
@@ -15,29 +18,48 @@ type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
 export const TaskDetailQuestionnaire = defineComponent(
     (props: ComponentProps) => {
-        const route = useRoute()
-
+        const questionnaire = ref('')
+        const questionnaireGet = async () => {
+            showOverlayLoadingToast()
+            const { data } = await getQuestionnaireDetail(router.currentRoute.value.query)
+            questionnaire.value = data?.answer_url
+            closeToast()
+        }
+        const questionnaireGet2 = async () => {
+            showOverlayLoadingToast()
+            const { data } = await getQuestionnaireSubmit(router.currentRoute.value.query)
+            questionnaire.value = data?.result_data?.answer_url
+            closeToast()
+        }
+        onMounted(() => {
+            if (Number(router.currentRoute.value.query.status) === TASK_STATUS.PENDING) {
+                questionnaireGet2()
+            } else {
+                questionnaireGet()
+            }
+        })
         return () => (
             <div class={bem(undefined, undefined, 'normalFlexWithTabs')}>
-                <GpmTabs>
-                    <GpmTab title="报告结果">
-                        <IframeQuestionnaire url={route.query.conclude_url} />
-                    </GpmTab>
-                    <GpmTab title="答题详情">
-                        <IframeQuestionnaire url={route.query.result_url} />
-                    </GpmTab>
-                </GpmTabs>
-                {
-                    !!Number(route.query.is_editable)
-                    && (
-                        <GpmBottomButton
-                            round
-                            buttons={[
-                                { text: '重新评估', onClick: () => window.location.href = decodeURIComponent(route.query.answer_url as string) },
-                            ]}
-                        />
-                    )
-                }
+                <IframeQuestionnaire url={`http://192.168.6.116:39994${questionnaire.value}`} />
+                {/* <GpmTabs> */}
+                {/*    <GpmTab title="报告结果"> */}
+                {/*        <IframeQuestionnaire url={route.query.conclude_url} /> */}
+                {/*    </GpmTab> */}
+                {/*    <GpmTab title="答题详情"> */}
+                {/*        <IframeQuestionnaire url={route.query.result_url} /> */}
+                {/*    </GpmTab> */}
+                {/* </GpmTabs> */}
+                {/* { */}
+                {/*    !!Number(route.query.is_editable) */}
+                {/*    && ( */}
+                {/*        <GpmBottomButton */}
+                {/*            round */}
+                {/*            buttons={[ */}
+                {/*                { text: '重新评估', onClick: () => window.location.href = decodeURIComponent(route.query.answer_url as string) }, */}
+                {/*            ]} */}
+                {/*        /> */}
+                {/*    ) */}
+                {/* } */}
             </div>
         )
     },
