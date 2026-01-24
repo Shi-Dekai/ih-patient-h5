@@ -17,7 +17,6 @@ interface ImportMetaEnv {
     readonly VITE_VERSION_POLLING: string
     readonly VITE_VERSION_POLLING_VERBOSE: string
     readonly VITE_APP_API_URL: string
-    readonly VITE_APP_API_URL_STANDARD: string
     readonly VITE_LISTEN_HTTPS: string
     readonly VITE_APP_WECHAT_APPID: string
 }
