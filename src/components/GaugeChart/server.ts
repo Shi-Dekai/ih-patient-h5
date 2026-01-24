@@ -1,7 +1,5 @@
 import { request } from '@src/utils/request'
 
-const baseURL = import.meta.env.VITE_APP_API_URL_STANDARD
-
 export interface HealthyResult {
     score: string
     score_content: string
@@ -13,7 +11,6 @@ export interface HealthyResult {
 
 export const getHealthyResult = (params: { year?: number }) =>
     request<HealthyResult>({
-        baseURL,
         url: '/api/health-portrait/health-score',
         method: 'get',
         params,

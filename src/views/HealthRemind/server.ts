@@ -1,7 +1,5 @@
 import { request } from '@src/utils/request'
 
-const baseURL = import.meta.env.VITE_APP_API_URL_STANDARD
-
 interface RemindListTemplateParamJson {
     detail: string
     measure: string
@@ -28,7 +26,6 @@ interface Remind {
 
 export const getHealthyRemindList = (params: any) =>
     request<Remind>({
-        baseURL,
         url: '/api/notice/tips-list',
         method: 'get',
         params,

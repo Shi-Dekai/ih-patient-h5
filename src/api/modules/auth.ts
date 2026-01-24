@@ -1,20 +1,17 @@
 import type { User } from '@src/store/types/user.ts'
+import type { AxiosRequestConfig } from 'axios'
 import { request } from '@src/utils/request'
-
-const baseURL = import.meta.env.VITE_APP_API_URL_STANDARD
 
 export interface LoginResult { token: string }
 
 export const getUser = () =>
     request<User>({
-        baseURL,
         url: '/api/member/get-member-info',
         method: 'post',
     })
 
 export const loginByPassword = (data: { phone: string, password: string }) =>
     request<LoginResult>({
-        baseURL,
         url: '/api/login/pwd-login',
         method: 'post',
         data,
@@ -22,7 +19,6 @@ export const loginByPassword = (data: { phone: string, password: string }) =>
 
 export const loginByIdentify = (data: { cdk: string, code: string }) =>
     request<LoginResult>({
-        baseURL,
         url: '/api/login/password-login',
         method: 'post',
         data,
@@ -30,7 +26,6 @@ export const loginByIdentify = (data: { cdk: string, code: string }) =>
 
 export const loginByWechatCode = (data: { code: string }) =>
     request<LoginResult & { openid: string }>({
-        baseURL,
         url: '/api/wechat/login',
         method: 'post',
         data,
@@ -38,7 +33,6 @@ export const loginByWechatCode = (data: { code: string }) =>
 
 export const loginByWechatOpenid = (data: { openid: string, phone: string, name: string, account_id: string, sms_code: string }) =>
     request<User>({
-        baseURL,
         url: '/api/wechat/login',
         method: 'post',
         data,
@@ -65,7 +59,6 @@ export const loginByYkb = (data: { authCode: string }) =>
 
 export const commonRequest = (options: any) =>
     request<any>({
-        baseURL,
         ...options,
     })
 
@@ -75,3 +68,27 @@ export const uploadFile = (data: FormData) =>
         method: 'post',
         data,
     })
+
+export const taskApi = <T>(url: string, { url: request_url, data, ...config }: AxiosRequestConfig) =>
+    request<T>({
+        url: `${url}${window.location.search.includes('debug') ? `?${request_url}` : ''}`,
+        method: 'post',
+        multiple: true,
+        data: {
+            request_url,
+            ...config,
+            ...data,
+        },
+    })
+
+export const taskComponentApi = <T>(config: AxiosRequestConfig) =>
+    taskApi<T>(
+        '/api/sundry/chunan/relay-task',
+        config,
+    )
+
+export const taskCenterApi = <T>(config: AxiosRequestConfig) =>
+    taskApi<T>(
+        '/api/sundry/chunan/relay-center',
+        config,
+    )

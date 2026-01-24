@@ -1,10 +1,7 @@
 import { request } from '@src/utils/request'
 
-const baseURL = import.meta.env.VITE_APP_API_URL_STANDARD
-
 export const getNeedScan = () =>
     request<{ need_scan: number }>({
-        baseURL,
         url: '/api/health-portrait/scan',
         method: 'get',
     })
@@ -22,7 +19,6 @@ export interface Bubble {
 
 export const getBubble = (params: { year?: number }) =>
     request<Bubble>({
-        baseURL,
         url: '/api/health-portrait/bubble',
         method: 'get',
         params,
@@ -51,7 +47,6 @@ export interface SelfManageBase {
 
 export const getSelfManageBase = () =>
     request<SelfManageBase>({
-        baseURL,
         url: '/api/health-portrait/basic-info',
         method: 'get',
     })
@@ -66,7 +61,6 @@ export interface SelfManageChartItem {
 
 export const getSelfManageChart = (params: { type: string, year?: string, size?: number }) =>
     request<SelfManageChartItem[][]>({
-        baseURL,
         url: '/api/health-portrait/trend-chart',
         method: 'get',
         multiple: true,
@@ -89,7 +83,6 @@ export interface LifeHabit {
 
 export const getLifeHabit = () =>
     request<LifeHabit>({
-        baseURL,
         url: '/api/health-portrait/live-info',
         method: 'get',
     })
@@ -123,7 +116,6 @@ export interface MedicalHospitalize {
 
 export const getMedicalHospitalize = (params: { per_page?: number, page?: number, min_time?: string, max_time?: string }) =>
     request<MedicalHospitalize>({
-        baseURL,
         url: '/api/health-portrait/medical-track',
         method: 'get',
         params,
@@ -131,7 +123,6 @@ export const getMedicalHospitalize = (params: { per_page?: number, page?: number
 
 export const getMedicalHospitalizeDetail = (params: { org_id?: string, bsns_no?: string, ptt_tp?: string, year?: number }) =>
     request<MedicalCostDetail[]>({
-        baseURL,
         url: '/api/health-portrait/medical-track-detail',
         method: 'get',
         params,
@@ -161,7 +152,6 @@ export interface MedicalCost {
 
 export const getMedicalCost = (params: { year?: number }) =>
     request<MedicalCost>({
-        baseURL,
         url: '/api/health-portrait/medical-bill',
         method: 'get',
         params,
@@ -174,7 +164,6 @@ export interface MedicalCostDetail {
 
 export const getMedicalCostDetail = (params: { year: number, item_type: string }) =>
     request<MedicalCostDetail[]>({
-        baseURL,
         url: '/api/health-portrait/medical-bill-detail',
         method: 'get',
         params,
@@ -190,7 +179,6 @@ export interface HealthyAnalysisTodos {
 
 export const getHealthyAnalysisTodos = () =>
     request<HealthyAnalysisTodos[]>({
-        baseURL,
         url: '/api/health-portrait/todos',
         method: 'get',
     })
@@ -207,7 +195,6 @@ export interface HealthyGuide {
 
 export const getHealthyGuide = () =>
     request<HealthyGuide[]>({
-        baseURL,
         url: '/api/health-portrait/risk-profile',
         method: 'get',
     })

@@ -1,7 +1,5 @@
 import { request } from '@src/utils/request'
 
-const baseURL = import.meta.env.VITE_APP_API_URL_STANDARD
-
 type DataType = 'bld_prs' | 'fbg' | 'weight'
 
 export interface StatisticData {
@@ -15,7 +13,6 @@ export interface StatisticData {
 
 export const getStatisticData = (params: { type: DataType }) =>
     request<StatisticData[][]>({
-        baseURL,
         url: '/api/health-portrait/trend-chart',
         method: 'get',
         multiple: true,
@@ -27,7 +24,6 @@ export const addRecordData = (data: {
     [key: string]: any
 }) =>
     request({
-        baseURL,
         url: '/api/health-portrait/monitor-data',
         method: 'post',
         data,
