@@ -1,4 +1,5 @@
 import type { TaskList } from '@src/views/Home/server.ts'
+import type { ConfigType } from 'dayjs'
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmTitle } from '@gupo-mobile/ui'
 import { GlobalCard } from '@src/components/GlobalCard'
@@ -7,9 +8,10 @@ import { showPopupCustom } from '@src/hooks/usePopup/functionCall.tsx'
 import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
 import { formatTime, getCurrentWeekDates } from '@src/utils/time.ts'
+import { showToast } from '@src/utils/toast.ts'
 import { COMPONENT_TYPE, TASK_STATUS } from '@src/views/Home/dict.ts'
 import { getTaskCount, getTaskList } from '@src/views/Home/server.ts'
-import { IconCustom, IconRightOutlined } from 'gupo-icons-vue3'
+import { IconCustom, IconLockOutlined, IconRightOutlined } from 'gupo-icons-vue3'
 import { groupBy } from 'gupo-utils'
 import { useMountedOrActivated } from 'gupo-utils/hooks'
 import { computed, defineComponent, onActivated, onMounted, ref } from 'vue'
@@ -53,6 +55,7 @@ export const Tasks = defineComponent(
                 await tasksGet()
                 loading.value = false
             })
+            const isFeatureDate = (date: ConfigType) => formatTime({ time: date, format: false }).isAfter(new Date(), 'day')
             return () => (
                 <div class={bem('tabsItem')}>
                     {
@@ -72,6 +75,7 @@ export const Tasks = defineComponent(
                                                     key={item.id}
                                                     class={bem('tabsItem-card')}
                                                     onClick={() => {
+                                                        if (isFeatureDate(item.plan_time)) return showToast({ message: '未到开始时间' })
                                                         const query = { instance_id: item.com_resource_id, status: item.status }
                                                         if (item.biz_com_id === COMPONENT_TYPE.MISSION) {
                                                             router.push({ name: 'TaskDetailMission', query })
@@ -84,9 +88,15 @@ export const Tasks = defineComponent(
                                                 >
                                                     <IconCustom icon="task/weight" />
                                                     <GpmTitle size="content">
-                                                        { (item.biz_com_id === COMPONENT_TYPE.MISSION && item.biz_params?.article_name ? `${item.task_name}：${item.biz_params?.article_name}` : item.task_name) || '-'}
+                                                        {item.com_name}
+                                                        ：
+                                                        { item.biz_params?.article_name || item.biz_params?.review_item || item.biz_params?.review_department || item.task_name || '-'}
                                                     </GpmTitle>
-                                                    <GpmCheckbox modelValue={item.status === TASK_STATUS.COMPLETED} />
+                                                    {
+                                                        isFeatureDate(item.plan_time)
+                                                            ? <IconLockOutlined />
+                                                            : <GpmCheckbox modelValue={item.status === TASK_STATUS.COMPLETED} />
+                                                    }
                                                 </div>
                                             ))
                                         }

@@ -33,19 +33,21 @@ export const HomeHeader = defineComponent(
                 <GlobalCard title={`管理周期：${formatTime({ time: taskInfo.value.finish_time, format: false }).diff(taskInfo.value.base_date, 'day')}天`} border>
                     <p class={bem('field')}>
                         <label>纳管时间：</label>
-                        { taskInfo.value.base_date }
+                        { formatTime({ time: taskInfo.value.base_date }) }
+                        {' '}
                         至
-                        { taskInfo.value.finish_time }
+                        {' '}
+                        { formatTime({ time: taskInfo.value.finish_time }) }
                     </p>
                     <p class={bem('field')}>
                         <label>纳管人：</label>
                         { taskInfo.value.manager_name }
                     </p>
-                    <ul class={bem('menu')}>
-                        <li>初始报告</li>
-                        <li>PDF管理报告</li>
-                        <li>总结报告</li>
-                    </ul>
+                    {/* <ul class={bem('menu')}> */}
+                    {/*    <li>初始报告</li> */}
+                    {/*    <li>PDF管理报告</li> */}
+                    {/*    <li>总结报告</li> */}
+                    {/* </ul> */}
                 </GlobalCard>
             </div>
         )

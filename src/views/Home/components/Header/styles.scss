@@ -4,7 +4,8 @@
         margin-bottom: $space1;
         label {
             color: $colorText3;
-            width: 5.5em;
+            width: 6.5em;
+            flex-shrink: 0;
         }
     }
     &__menu {

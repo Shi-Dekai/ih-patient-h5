@@ -88,14 +88,22 @@
         &-card {
             display: flex;
             align-items: center;
+            &:not(:last-child) {
+                margin-bottom: 10px;
+            }
             .gupoIcons {
                 font-size: 24px;
             }
             .gpm-title {
                 padding: 0 $space2;
             }
-            .van-checkbox {
+            .van-checkbox,
+            .gupoIcons-svg-lockOutlined {
                 margin-left: auto;
+            }
+            .gupoIcons-svg-lockOutlined {
+                font-size: 16px;
+                color: $colorText3;
             }
         }
     }

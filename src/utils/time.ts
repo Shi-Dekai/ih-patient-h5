@@ -1,4 +1,4 @@
-import type { Dayjs } from 'dayjs'
+import type { ConfigType, Dayjs } from 'dayjs'
 import dayjs from 'dayjs'
 import isBetween from 'dayjs/plugin/isBetween'
 import relativeTime from 'dayjs/plugin/relativeTime'
@@ -8,13 +8,13 @@ dayjs.extend(relativeTime)
 dayjs.extend(isBetween)
 dayjs.locale('zh-cn')
 
-export function formatTime(options: { format?: string, time?: string | number | Date | Dayjs }): string
-export function formatTime(options: { format?: boolean, time?: string | number | Date | Dayjs }): Dayjs
+export function formatTime(options: { format?: string, time?: ConfigType }): string
+export function formatTime(options: { format?: boolean, time?: ConfigType }): Dayjs
 export function formatTime({
     time = dayjs(),
     format = 'YYYY-MM-DD',
 }: {
-    time?: string | number | Date | Dayjs
+    time?: ConfigType
     format?: string | boolean
 }): string | Dayjs {
     const datetime = dayjs(time || dayjs()).locale('zh-cn')
