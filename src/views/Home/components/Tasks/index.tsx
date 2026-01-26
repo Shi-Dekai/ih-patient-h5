@@ -10,7 +10,7 @@ import { createNamespace } from '@src/utils/create.ts'
 import { formatTime, getCurrentWeekDates } from '@src/utils/time.ts'
 import { showToast } from '@src/utils/toast.ts'
 import { COMPONENT_TYPE, TASK_STATUS } from '@src/views/Home/dict.ts'
-import { getTaskCount, getTaskList } from '@src/views/Home/server.ts'
+import { getTaskCount, getTaskList, getTaskStatus } from '@src/views/Home/server.ts'
 import { IconCustom, IconLockOutlined, IconRightOutlined } from 'gupo-icons-vue3'
 import { groupBy } from 'gupo-utils'
 import { useMountedOrActivated } from 'gupo-utils/hooks'
@@ -34,12 +34,22 @@ export const Tasks = defineComponent(
             const { data } = await getTaskCount({ start_plan_time: `${currentDay.value} 00:00:00`, end_plan_time: `${currentDay.value} 23:59:59` })
             taskCount.value = data
         }
+        const taskStatus = ref<Record<string, boolean>>({})
+        const taskStatusGet = async () => {
+            const { data } = await getTaskStatus({ start_plan_time: `${formatTime({ format: false }).add(-12, 'month').format('YYYY-MM-DD')} 00:00:00`, end_plan_time: `${formatTime({ format: false }).add(12, 'month').format('YYYY-MM-DD')} 23:59:59`, page_size: 999, page_num: 1 })
+            const _groupDateData = groupBy(data.list || [], item => formatTime({ time: item.plan_time, format: 'YYYY-MM-DD' }))
+            taskStatus.value = Object.keys(_groupDateData).reduce((result, key) => {
+                result[key] = _groupDateData[key].every(v => v.status === TASK_STATUS.COMPLETED)
+                return result
+            }, {})
+        }
         const initTask = () => {
             pageKey.value += 1
             taskCountGet()
+            taskStatusGet()
         }
         onMounted(() => {
-            taskCountGet()
+            initTask()
         })
 
         const TaskTab = defineComponent((props) => {
@@ -88,9 +98,9 @@ export const Tasks = defineComponent(
                                                 >
                                                     <IconCustom icon="task/weight" />
                                                     <GpmTitle size="content">
-                                                        {item.com_name}
+                                                        {item.task_name}
                                                         ：
-                                                        { item.biz_params?.article_name || item.biz_params?.review_item || item.biz_params?.review_department || item.task_name || '-'}
+                                                        { item.remark || '-'}
                                                     </GpmTitle>
                                                     {
                                                         isFeatureDate(item.plan_time)
@@ -119,8 +129,9 @@ export const Tasks = defineComponent(
                             componentProps: {
                                 defaultDate: new Date(currentDay.value),
                                 title: '选择日期',
-                                switchMode: 'year-month',
-                                poppable: false,
+                                switchMode: 'month',
+                                minDate: formatTime({ format: false }).add(-12, 'month').toDate(),
+                                maxDate: formatTime({ format: false }).add(12, 'month').toDate(),
                                 onConfirm: (date) => {
                                     currentDay.value = formatTime({ time: date })
                                     weekDays.value = getCurrentWeekDates(date)
@@ -129,8 +140,9 @@ export const Tasks = defineComponent(
                                 },
                             },
                             componentSlots: {
-                                text: day => <em class={bem('calendarDay')}>{ day.text }</em>,
+                                text: day => <em class={bem('calendarDay', { [taskStatus.value[formatTime({ time: day.date })] === undefined ? 'empty' : (taskStatus.value[formatTime({ time: day.date })] ? 'finish' : 'unfinish')]: true })}>{ day.text }</em>,
                             },
+                            poppable: false,
                         })
                     }}
                     >
@@ -142,7 +154,7 @@ export const Tasks = defineComponent(
                     {
                         weekDays.value.map(v => (
                             <li
-                                class={{ active: currentDay.value === v.format }}
+                                class={{ active: currentDay.value === v.format, [taskStatus.value[v.format] === undefined ? 'empty' : (taskStatus.value[v.format] ? 'finish' : 'unfinish')]: true }}
                                 onClick={() => {
                                     currentDay.value = v.format
                                     initTask()

@@ -37,16 +37,18 @@
                     color: #fff;
                 }
             }
-            &::after {
-                display: none;
+            &.unfinish::after {
                 content: '';
                 position: absolute;
                 width: 4px;
                 height: 4px;
                 border-radius: 50%;
-                background-color: $colorMaster;
+                background-color: $colorText3;
                 left: 50%;
                 transform: translateX(-50%);
+            }
+            &.finish::after {
+                background-color: $colorSuccess;
             }
         }
         p {
@@ -109,17 +111,19 @@
     }
     &__calendarDay {
         position: relative;
-        &::after {
-            display: none;
+        &--unfinish::after {
             content: '';
             position: absolute;
             width: 4px;
             height: 4px;
             border-radius: 50%;
-            background-color: $colorMaster;
+            background-color: $colorText3;
             left: 50%;
             transform: translateX(-50%);
             bottom: -20px;
+        }
+        &--finish::after {
+            background-color: $colorSuccess;
         }
     }
 }

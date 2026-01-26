@@ -109,3 +109,10 @@ export const getTaskInfo = (data: any) =>
         method: 'post',
         data,
     })
+
+export const getTaskStatus = (data: any) =>
+    taskCenterApi<TaskInfo>({
+        url: '/taskManager/scheduleList?status',
+        method: 'post',
+        data,
+    })
