@@ -45,11 +45,10 @@ export const Tasks = defineComponent(
         }
         const initTask = () => {
             pageKey.value += 1
+        }
+        useMountedOrActivated(() => {
             taskCountGet()
             taskStatusGet()
-        }
-        onMounted(() => {
-            initTask()
         })
 
         const TaskTab = defineComponent((props) => {
