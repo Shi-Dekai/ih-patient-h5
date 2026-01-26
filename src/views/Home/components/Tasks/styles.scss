@@ -31,21 +31,24 @@
                 background-color: $colorMaster;
                 color: #fff;
                 &::after {
-                    background-color: #fff;
+                    background-color: #fff !important;
                 }
                 p {
                     color: #fff;
                 }
             }
-            &.unfinish::after {
+            &.unfinish::after,
+            &.finish::after {
                 content: '';
                 position: absolute;
                 width: 4px;
                 height: 4px;
                 border-radius: 50%;
-                background-color: $colorText3;
                 left: 50%;
                 transform: translateX(-50%);
+            }
+            &.unfinish::after {
+                background-color: $colorText3;
             }
             &.finish::after {
                 background-color: $colorSuccess;
@@ -102,6 +105,7 @@
             .van-checkbox,
             .gupoIcons-svg-lockOutlined {
                 margin-left: auto;
+                flex-shrink: 0;
             }
             .gupoIcons-svg-lockOutlined {
                 font-size: 16px;
@@ -111,16 +115,19 @@
     }
     &__calendarDay {
         position: relative;
-        &--unfinish::after {
+        &--unfinish::after,
+        &--finish::after {
             content: '';
             position: absolute;
             width: 4px;
             height: 4px;
             border-radius: 50%;
-            background-color: $colorText3;
             left: 50%;
             transform: translateX(-50%);
             bottom: -20px;
+        }
+        &--unfinish::after {
+            background-color: $colorText3;
         }
         &--finish::after {
             background-color: $colorSuccess;
