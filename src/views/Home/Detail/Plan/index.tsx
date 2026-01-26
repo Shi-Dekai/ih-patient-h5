@@ -195,7 +195,7 @@ export const TaskDetailPlan = defineComponent(
                         COMPONENT_TYPE.REVIEW === detail.value?.instance?.component_uuid
                             ? (
                                     <GlobalCard title="复查项目" border colorful>
-                                        <GpmRadioGroup class={bem('list')}>
+                                        <GpmRadioGroup v-model={formData.ITEMS} class={bem('list')}>
                                             {
                                                 detail.value?.instance?.runtime_params?.review_items?.map(v => (
                                                     <GpmRadio
@@ -229,7 +229,7 @@ export const TaskDetailPlan = defineComponent(
                                     </GlobalCard>
                                 ) : COMPONENT_TYPE.NURSING === detail.value?.instance?.component_uuid ? (
                                     <GlobalCard title="护理项目" border colorful>
-                                        <GpmRadioGroup class={bem('list')}>
+                                        <GpmRadioGroup v-model={formData.ITEMS} class={bem('list')}>
                                             {
                                                 detail.value?.instance?.runtime_params?.nursing_item_list?.map(v => (
                                                     <GpmRadio
@@ -288,7 +288,7 @@ export const TaskDetailPlan = defineComponent(
                                     </GlobalCard>
                                 ) : COMPONENT_TYPE.TREATMENT === detail.value?.instance?.component_uuid ? (
                                     <GlobalCard title="治疗项目" border colorful>
-                                        <GpmRadioGroup class={bem('list')}>
+                                        <GpmRadioGroup v-model={formData.ITEMS} class={bem('list')}>
                                             {
                                                 detail.value?.instance?.runtime_params?.treatment_plan_items?.map(v => (
                                                     <GpmRadio
