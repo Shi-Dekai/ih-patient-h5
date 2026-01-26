@@ -1,6 +1,7 @@
 .taskDetailPlan {
     &__list {
-        .van-radio {
+        .van-radio,
+        .van-checkbox {
             background-color: $colorPage;
             padding: 10px;
             border-radius: 10px;
@@ -8,7 +9,8 @@
                 margin-bottom: 10px;
             }
         }
-        .van-radio__label--left {
+        .van-radio__label--left,
+        .van-checkbox__label--left {
             flex: 1;
         }
         &-item {
@@ -23,7 +25,8 @@
         }
         &--disabled {
             pointer-events: none;
-            .van-radio__icon {
+            .van-radio__icon,
+            .van-checkbox__icon {
                 display: none;
             }
         }

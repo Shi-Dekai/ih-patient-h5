@@ -1,7 +1,18 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmBottomButton, GpmTitle } from '@gupo-mobile/ui'
 import { GlobalCard } from '@src/components/GlobalCard'
-import { GpmButton, GpmDatePicker, GpmEmpty, GpmField, GpmPickerGroup, GpmRadio, GpmRadioGroup, GpmTimePicker } from '@src/components/UI'
+import {
+    GpmButton,
+    GpmCheckbox,
+    GpmCheckboxGroup,
+    GpmDatePicker,
+    GpmEmpty,
+    GpmField,
+    GpmPickerGroup,
+    GpmRadio,
+    GpmRadioGroup,
+    GpmTimePicker,
+} from '@src/components/UI'
 import { showPopupCustom } from '@src/hooks/usePopup/functionCall.tsx'
 import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
@@ -195,10 +206,10 @@ export const TaskDetailPlan = defineComponent(
                         COMPONENT_TYPE.REVIEW === detail.value?.instance?.component_uuid
                             ? (
                                     <GlobalCard title="复查项目" border colorful>
-                                        <GpmRadioGroup v-model={formData.ITEMS} class={bem('list')}>
+                                        <GpmCheckboxGroup v-model={formData.ITEMS} class={bem('list')}>
                                             {
                                                 detail.value?.instance?.runtime_params?.review_items?.map(v => (
-                                                    <GpmRadio
+                                                    <GpmCheckbox
                                                         name={v.review_item_code}
                                                         icon-size="20"
                                                         label-position="left"
@@ -207,10 +218,10 @@ export const TaskDetailPlan = defineComponent(
                                                             <span><IconCustom size={24} icon="task/plan" /></span>
                                                             <em>{ v.review_item_name }</em>
                                                         </div>
-                                                    </GpmRadio>
+                                                    </GpmCheckbox>
                                                 ))
                                             }
-                                        </GpmRadioGroup>
+                                        </GpmCheckboxGroup>
                                         <div class={bem('form')}>
                                             <GpmField
                                                 labelWidth="7em"
@@ -229,10 +240,10 @@ export const TaskDetailPlan = defineComponent(
                                     </GlobalCard>
                                 ) : COMPONENT_TYPE.NURSING === detail.value?.instance?.component_uuid ? (
                                     <GlobalCard title="护理项目" border colorful>
-                                        <GpmRadioGroup v-model={formData.ITEMS} class={bem('list')}>
+                                        <GpmCheckboxGroup v-model={formData.ITEMS} class={bem('list')}>
                                             {
                                                 detail.value?.instance?.runtime_params?.nursing_item_list?.map(v => (
-                                                    <GpmRadio
+                                                    <GpmCheckbox
                                                         name={v.nursing_item_code}
                                                         icon-size="20"
                                                         label-position="left"
@@ -241,10 +252,10 @@ export const TaskDetailPlan = defineComponent(
                                                             <span><IconCustom size={24} icon="task/plan" /></span>
                                                             <em>{ v.nursing_item_name }</em>
                                                         </div>
-                                                    </GpmRadio>
+                                                    </GpmCheckbox>
                                                 ))
                                             }
-                                        </GpmRadioGroup>
+                                        </GpmCheckboxGroup>
                                         <div class={bem('form')}>
                                             <GpmField
                                                 labelWidth="7em"
@@ -288,10 +299,10 @@ export const TaskDetailPlan = defineComponent(
                                     </GlobalCard>
                                 ) : COMPONENT_TYPE.TREATMENT === detail.value?.instance?.component_uuid ? (
                                     <GlobalCard title="治疗项目" border colorful>
-                                        <GpmRadioGroup v-model={formData.ITEMS} class={bem('list')}>
+                                        <GpmCheckboxGroup v-model={formData.ITEMS} class={bem('list')}>
                                             {
                                                 detail.value?.instance?.runtime_params?.treatment_plan_items?.map(v => (
-                                                    <GpmRadio
+                                                    <GpmCheckbox
                                                         name={v.treatment_item_code}
                                                         icon-size="20"
                                                         label-position="left"
@@ -300,10 +311,10 @@ export const TaskDetailPlan = defineComponent(
                                                             <span><IconCustom size={24} icon="task/plan" /></span>
                                                             <em>{ v.treatment_item_name }</em>
                                                         </div>
-                                                    </GpmRadio>
+                                                    </GpmCheckbox>
                                                 ))
                                             }
-                                        </GpmRadioGroup>
+                                        </GpmCheckboxGroup>
                                         <div class={bem('form')}>
                                             <GpmField
                                                 labelWidth="7em"
