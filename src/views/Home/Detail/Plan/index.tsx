@@ -382,7 +382,6 @@ export const TaskDetailPlan = defineComponent(
                 } else if (detail.value?.instance?.component_uuid === COMPONENT_TYPE.TREATMENT) {
                     return detail.value?.task?.result_data?.actual_treatment_items?.map(v => ({ ...v, TEXT: v.treatment_item_name })) || []
                 } else if (detail.value?.instance?.component_uuid === COMPONENT_TYPE.REVISIT) {
-                    console.log(detail.value?.task?.result_data?.actual_revisit_items?.map(v => ({ ...v, TEXT: v.revisit_item_name })) || [], 11)
                     return detail.value?.task?.result_data?.actual_revisit_items?.map(v => ({ ...v, TEXT: v.revisit_item_name })) || []
                 } else {
                     return []
