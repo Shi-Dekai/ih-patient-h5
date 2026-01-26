@@ -69,7 +69,13 @@ export default (configEnv: ConfigEnv): UserConfig => {
             port: Number.parseInt(VITE_PORT),
             host: true,
             // 本地跨域代理 https://cn.vitejs.dev/config/server-options.html#server-proxy
-            proxy: {},
+            proxy: {
+                '/std-patient-api': {
+                    target: 'http://192.168.6.116:39994',
+                    changeOrigin: true,
+                    // rewrite: path => path.replace(/^\/std-patient-api, ''),
+                },
+            },
         },
     }
 }
