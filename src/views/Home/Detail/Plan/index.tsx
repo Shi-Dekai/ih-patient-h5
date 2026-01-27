@@ -35,7 +35,7 @@ type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 export const TaskDetailPlan = defineComponent(
     (props: ComponentProps) => {
         const routeQuery = router.currentRoute.value.query
-        const isPending = computed(() => Number(routeQuery.status) === TASK_STATUS.PENDING)
+        const isPending = computed(() => [TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT].includes(Number(routeQuery.status)))
         const formData = reactive({
             review_items: [],
             nursing_items: [],
