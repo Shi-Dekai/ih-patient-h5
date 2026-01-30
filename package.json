@@ -16,6 +16,7 @@
         "build": "vite build",
         "build:stage": "vite build --mode staging",
         "build:prod": "vite build --mode production",
+        "build:6196": "vite build --mode production",
         "report": "rimraf dist && vite build",
         "imagemin": "npx --yes gupo-imagemin",
         "preview": "npm run build && vite preview",
