@@ -45,6 +45,7 @@ export const Tasks = defineComponent(
         }
         const initTask = () => {
             pageKey.value += 1
+            taskCountGet()
         }
         useMountedOrActivated(() => {
             taskCountGet()
