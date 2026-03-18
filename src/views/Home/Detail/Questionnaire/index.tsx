@@ -1,6 +1,6 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmBottomButton } from '@gupo-mobile/ui'
-import { GpmTab, GpmTabs } from '@src/components/UI'
+import { GpmEmpty, GpmTab, GpmTabs } from '@src/components/UI'
 import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
 import { closeToast, showOverlayLoadingToast } from '@src/utils/toast.ts'
@@ -19,28 +19,29 @@ type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 export const TaskDetailQuestionnaire = defineComponent(
     (props: ComponentProps) => {
         const questionnaire = ref('')
-        const questionnaireGet = async () => {
+        const questionnaireDetailGet = async () => {
             showOverlayLoadingToast()
             const { data } = await getQuestionnaireDetail(router.currentRoute.value.query)
             questionnaire.value = data?.answer_url
             closeToast()
         }
-        const questionnaireGet2 = async () => {
+        const questionnaireSubmitGet = async () => {
             showOverlayLoadingToast()
             const { data } = await getQuestionnaireSubmit(router.currentRoute.value.query)
             questionnaire.value = data?.result_data?.answer_url
             closeToast()
         }
         onMounted(() => {
-            if (Number(router.currentRoute.value.query.status) === TASK_STATUS.PENDING) {
-                questionnaireGet2()
+            if ([TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT].includes(Number(router.currentRoute.value.query.status))) {
+                questionnaireSubmitGet()
             } else {
-                questionnaireGet()
+                questionnaireDetailGet()
             }
         })
         return () => (
             <div class={bem(undefined, undefined, 'normalFlexWithTabs')}>
-                <IframeQuestionnaire url={`${window.location.search.includes('debug') ? 'http://192.168.6.116:39994' : ''}${questionnaire.value}`} />
+                <IframeQuestionnaire v-if={questionnaire.value} url={`${window.location.search.includes('debug') ? 'http://192.168.6.116:39994' : ''}${questionnaire.value}`} />
+                <GpmEmpty v-else description="暂无数据" />
                 {/* <GpmTabs> */}
                 {/*    <GpmTab title="报告结果"> */}
                 {/*        <IframeQuestionnaire url={route.query.conclude_url} /> */}
