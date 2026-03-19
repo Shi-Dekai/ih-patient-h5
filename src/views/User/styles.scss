@@ -40,4 +40,26 @@
             }
         }
     }
+    &__shortcut {
+        display: flex;
+        margin: 0 $space4 $space4;
+        &-item {
+            background-color: #fff;
+            display: flex;
+            flex: 1;
+            border-radius: 10px;
+            padding: $space4;
+            box-shadow: $boxShadow;
+            align-items: center;
+            font-size: calc($fontSizeSubtitle - 1px);
+            font-weight: 600;
+            .gupoIcons {
+                font-size: 34px;
+                margin-right: $space2;
+            }
+            &:not(:last-child) {
+                margin-right: 10px;
+            }
+        }
+    }
 }

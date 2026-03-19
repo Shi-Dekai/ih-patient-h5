@@ -5,6 +5,7 @@ import { useStoreUser } from '@src/store/modules/user.ts'
 import { createNamespace } from '@src/utils/create'
 import { UserMenuCards } from '@src/views/User/components/MenuCards'
 import { UserMenuList } from '@src/views/User/components/MenuList'
+import { IconCustom } from 'gupo-icons-vue3'
 import { defineComponent } from 'vue'
 import './styles.scss'
 
@@ -22,7 +23,7 @@ export default defineComponent(
                 <div class={bem('header')}>
                     <div class={bem('header-info')}>
                         <div class="infoAvatar">
-                            <GlobalAvatar />
+                            <GlobalAvatar size={56} />
                         </div>
                         <div class="infoData">
                             <em>{storeUser.user.display_name}</em>
@@ -35,8 +36,18 @@ export default defineComponent(
                         </div>
                     </div>
                 </div>
-                {/* <UserMenuCards /> */}
-                <UserMenuList />
+                <div class={bem('shortcut')}>
+                    <div class={bem('shortcut-item')}>
+                        <IconCustom icon="user/shortcut-1" />
+                        <p>健康档案</p>
+                    </div>
+                    <div class={bem('shortcut-item')}>
+                        <IconCustom icon="user/shortcut-2" />
+                        <p>指标趋势</p>
+                    </div>
+                </div>
+                <UserMenuCards />
+                {/* <UserMenuList /> */}
                 <GlobalTabbar />
             </section>
         )

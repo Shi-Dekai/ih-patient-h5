@@ -1,0 +1,48 @@
+<svg width="69" height="68" viewBox="0 0 69 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 427321453">
+<g id="Group 762757" filter="url(#filter0_d_8674_8951)">
+<path id="Rectangle 23" d="M14 24.5781C14 19.0553 18.4772 14.5781 24 14.5781H55C60.5228 14.5781 65 19.0553 65 24.5781V49.5781C65 55.101 60.5228 59.5781 55 59.5781H24C18.4772 59.5781 14 55.101 14 49.5781V24.5781Z" fill="#D7DCF5"/>
+<path id="Rectangle 16" d="M10 19.5781C10 14.0553 14.4772 9.57812 20 9.57812H50C55.5228 9.57812 60 14.0553 60 19.5781V49.5781C60 55.101 55.5228 59.5781 50 59.5781H20C14.4772 59.5781 10 55.101 10 49.5781V19.5781Z" fill="white"/>
+<path id="Rectangle 17" d="M10 19.0039C10 13.4811 14.4772 9.00391 20 9.00391H50C55.5228 9.00391 60 13.4811 60 19.0039V28.0039H10V19.0039Z" fill="url(#paint0_linear_8674_8951)"/>
+<g id="Rectangle 13" filter="url(#filter1_d_8674_8951)">
+<rect x="4" y="31.0039" width="51" height="18" rx="5" fill="white"/>
+</g>
+<path id="Vector 2" d="M28.5283 12.087C27.7953 16.2715 20.6642 15.7676 22.3797 7.79144C24.5241 -2.1788 31.6307 2.95575 30.3637 6.58418" stroke="white" stroke-width="4" stroke-linecap="round"/>
+<path id="Vector 5" d="M46.9238 12.21C46.1908 16.3946 39.0597 15.8907 40.7752 7.91449C42.9196 -2.05575 50.0262 3.07879 48.7592 6.70722" stroke="white" stroke-width="4" stroke-linecap="round"/>
+</g>
+<line id="Line 153" x1="11" y1="45.5781" x2="11" y2="36.5781" stroke="#4A71FF" stroke-width="2" stroke-linecap="round"/>
+<line id="Line 155" x1="21" y1="45.5781" x2="21" y2="43.5781" stroke="#4A71FF" stroke-width="2" stroke-linecap="round"/>
+<line id="Line 159" x1="41" y1="45.5781" x2="41" y2="43.5781" stroke="#4A71FF" stroke-width="2" stroke-linecap="round"/>
+<line id="Line 160" x1="46" y1="45.5781" x2="46" y2="44.5781" stroke="#4A71FF" stroke-width="2" stroke-linecap="round"/>
+<line id="Line 156" x1="26" y1="45.5781" x2="26" y2="40.5781" stroke="#4A71FF" stroke-width="2" stroke-linecap="round"/>
+<line id="Line 157" x1="31" y1="45.5781" x2="31" y2="40.5781" stroke="#4A71FF" stroke-width="2" stroke-linecap="round"/>
+<line id="Line 158" x1="36" y1="45.5781" x2="36" y2="38.5781" stroke="#4A71FF" stroke-width="2" stroke-linecap="round"/>
+<path id="Line 154" d="M16 45.5781L16 38.5781" stroke="#4A71FF" stroke-width="2" stroke-linecap="round"/>
+</g>
+<defs>
+<filter id="filter0_d_8674_8951" x="0" y="0" width="69" height="67.5781" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0785417 0 0 0 0 0.201674 0 0 0 0 0.65 0 0 0 0.16 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_8674_8951"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_8674_8951" result="shape"/>
+</filter>
+<filter id="filter1_d_8674_8951" x="4" y="31.0039" width="59" height="26" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="4" dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.309804 0 0 0 0 0.415686 0 0 0 0 0.921569 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_8674_8951"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_8674_8951" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_8674_8951" x1="-3" y1="-1.422" x2="70.5" y2="27.578" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4E4EFE"/>
+<stop offset="1" stop-color="#00A3FF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

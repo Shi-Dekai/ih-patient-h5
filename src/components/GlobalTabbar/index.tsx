@@ -10,7 +10,7 @@ export const GlobalTabbar = defineComponent({
                 tabs={[
                     { name: 'Home', title: '任务' },
                     { name: 'HealthRemind', title: '消息' },
-                    // { name: 'User', title: '我的' },
+                    { name: 'User', title: '我的' },
                 ]}
             />
         )

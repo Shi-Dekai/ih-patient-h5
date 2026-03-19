@@ -19,40 +19,38 @@ export const UserMenuCards = defineComponent(
             <div class={bem()}>
                 {[
                     {
-                        title: '服务记录',
-                        key: 'doctorSign',
+                        title: '管理档案',
+                        key: 'file',
                         list: [
-                            { icon: 'sign', title: '签约订单', to: { name: 'DoctorSignOrder' } },
-                            { icon: 'servicePack', title: '服务包', to: { name: 'DoctorSignServicePack' } },
+                            { icon: '1', title: '个性化评估', to: { name: 'DoctorSignOrder' } },
+                            { icon: '2', title: '管理方案', to: { name: 'DoctorSignServicePack' } },
+                            { icon: '3', title: '饮食处方', to: { name: 'DoctorSignServicePack' } },
                         ],
                     },
                     {
-                        title: '常用服务',
-                        key: 'servers',
+                        title: '院内诊疗',
+                        key: 'hospital',
                         list: [
-                            { icon: 'sign', title: '家医签约', to: { name: 'DoctorSignRecord' } },
-                            { icon: 'family', title: '绑定亲属', to: { name: 'Family' } },
-                            { icon: 'valuation', title: '服务评价', to: { name: 'Frame', query: { url: `/bmo-part-mobile/#/auth?${getPartsParams({ routerName: 'Evaluate' })}` } } },
+                            { icon: '1', title: '检查检验', to: { name: 'DoctorSignRecord' } },
+                            { icon: '2', title: '药物处方', to: { name: 'Family' } },
+                            { icon: '3', title: '诊疗记录', to: { name: 'Frame', query: { url: `/bmo-part-mobile/#/auth?${getPartsParams({ routerName: 'Evaluate' })}` } } },
+                        ],
+                    },
+                    {
+                        title: '服务记录',
+                        key: 'server',
+                        list: [
+                            { icon: '1', title: '风险评估', to: { name: 'Questionnaire', query: { cancerCenter: 1 } } },
                         ],
                     },
                     // {
-                    //     title: '健康工具',
-                    //     key: 'tools',
+                    //     title: '系统设置',
+                    //     key: 'setting',
                     //     list: [
-                    //         { icon: 'access', title: '风险评估', to: { name: 'Questionnaire', query: { cancerCenter: 1 } } },
-                    //         { icon: 'further', title: '复诊提醒', to: { name: 'HealthRemind', query: { notice_type: 100 } } },
-                    //         { icon: 'dispensing', title: '配药提醒', to: { name: 'HealthRemind', query: { notice_type: 127 } } },
-                    //         { icon: 'check', title: '检查提醒', to: { name: 'HealthRemind', query: { notice_type: 101 } } },
+                    //         { icon: 'system', title: '设置', to: { name: 'UserSetting' } },
+                    //     // { icon: 'feedback', title: '留言反馈', to: { name: 'Feedback' } },
                     //     ],
                     // },
-                    {
-                        title: '系统设置',
-                        key: 'setting',
-                        list: [
-                            { icon: 'system', title: '设置', to: { name: 'UserSetting' } },
-                        // { icon: 'feedback', title: '留言反馈', to: { name: 'Feedback' } },
-                        ],
-                    },
                 ].map(card => (
                     <GlobalCard key={card.key} title={card.title}>
                         <div class={bem('content')}>
