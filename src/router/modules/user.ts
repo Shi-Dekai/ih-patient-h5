@@ -5,4 +5,5 @@ export default [
     { path: '/user/setting', name: 'UserSetting', meta: { title: '设置' }, component: () => import('@src/views/User/Setting') },
     { path: '/user/privacyAgreement', name: 'UserPrivacyAgreement', meta: { title: '用户隐私协议' }, component: () => import('@src/views/User/PrivacyAgreement') },
     { path: '/user/feedback', name: 'UserFeedback', meta: { title: '留言反馈' }, component: () => import('@src/views/User/Feedback') },
+    { path: '/user/personalizedAssessment', name: 'UserPersonalizedAssessment', meta: { title: '留言反馈' }, component: () => import('@src/views/User/PersonalizedAssessment') },
 ] as RouteRecordRaw[]
