@@ -1,0 +1,50 @@
+.manageProjectManageObjective {
+    .gpm-title {
+        margin: $space4 $space4 $space2;
+    }
+    .globalCard {
+        line-height: 1.5;
+    }
+    &__formItem {
+        display: flex;
+        justify-content: space-between;
+        &:not(:last-child) {
+            border-bottom: 1px solid $colorBorder;
+            padding-bottom: $space3;
+            margin-bottom: $space3;
+        }
+        label {
+            color: $colorText3;
+        }
+    }
+    &__table {
+        padding: 0 $space4;
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            text-align: center;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: $boxShadow;
+            &,
+            th,
+            td {
+                padding: 8px;
+                border: 1px solid $colorBorder;
+            }
+            th {
+                background-color: $colorMasterLight1;
+                color: $colorText3;
+                font-weight: 500;
+            }
+            td {
+                font-size: 0.93em;
+            }
+            th:first-child {
+                width: 8em;
+            }
+        }
+    }
+}

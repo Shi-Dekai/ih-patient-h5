@@ -23,7 +23,7 @@ export const UserMenuCards = defineComponent(
                         key: 'file',
                         list: [
                             { icon: '1', title: '个性化评估', to: { name: 'UserPersonalizedAssessment' } },
-                            { icon: '2', title: '管理方案', to: { name: 'DoctorSignServicePack' } },
+                            { icon: '2', title: '管理方案', to: { name: 'UserManageProject' } },
                             { icon: '3', title: '饮食处方', to: { name: 'DoctorSignServicePack' } },
                         ],
                     },

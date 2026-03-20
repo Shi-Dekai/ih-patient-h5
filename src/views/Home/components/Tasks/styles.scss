@@ -71,48 +71,6 @@
             background-color: transparent;
         }
     }
-    &__tabsItem {
-        margin-top: 10px;
-        .globalCard {
-            margin-left: 0;
-            margin-right: 0;
-        }
-        &-title {
-            position: relative;
-            display: inline-block;
-            &::after {
-                content: '';
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                height: 5px;
-                width: 100%;
-                background: linear-gradient(to right, rgba(78, 78, 254, 0.6) 0%, rgba(193, 219, 255, 0) 100%);
-            }
-        }
-        &-card {
-            display: flex;
-            align-items: center;
-            &:not(:last-child) {
-                margin-bottom: 10px;
-            }
-            .gupoIcons {
-                font-size: 24px;
-            }
-            .gpm-title {
-                padding: 0 $space2;
-            }
-            .van-checkbox,
-            .gupoIcons-svg-lockOutlined {
-                margin-left: auto;
-                flex-shrink: 0;
-            }
-            .gupoIcons-svg-lockOutlined {
-                font-size: 16px;
-                color: $colorText3;
-            }
-        }
-    }
     &__calendarDay {
         position: relative;
         &--unfinish::after,
@@ -131,6 +89,69 @@
         }
         &--finish::after {
             background-color: $colorSuccess;
+        }
+    }
+}
+.tasksList {
+    margin-top: 10px;
+    .globalCard {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    &__filter {
+        display: flex;
+        margin-bottom: $space4;
+        overflow-x: auto;
+        > li {
+            padding: 0.4em 0;
+            border-radius: 2em;
+            width: 6em;
+            font-size: $fontSizeTips;
+            border: 1px solid $colorBorder;
+            background-color: #fff;
+            transition: all 0.3s;
+            margin-right: $space2;
+            text-align: center;
+            flex-shrink: 0;
+            &.active {
+                color: $colorMaster;
+                background-color: $colorMasterLight1;
+            }
+        }
+    }
+    &__title {
+        position: relative;
+        display: inline-block;
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            width: 100%;
+            background: linear-gradient(to right, rgba(78, 78, 254, 0.6) 0%, rgba(193, 219, 255, 0) 100%);
+        }
+    }
+    &__card {
+        display: flex;
+        align-items: center;
+        &:not(:last-child) {
+            margin-bottom: 10px;
+        }
+        .gupoIcons {
+            font-size: 24px;
+        }
+        .gpm-title {
+            padding: 0 $space2;
+        }
+        .van-checkbox,
+        .gupoIcons-svg-lockOutlined {
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+        .gupoIcons-svg-lockOutlined {
+            font-size: 16px;
+            color: $colorText3;
         }
     }
 }

@@ -1,6 +1,7 @@
 import type { TaskInfo } from '@src/views/Home/server.ts'
 import type { ExtractPublicPropTypes } from 'vue'
 import { GlobalCard } from '@src/components/GlobalCard'
+import { useStoreUser } from '@src/store/modules/user.ts'
 import { createNamespace } from '@src/utils/create.ts'
 import { formatTime } from '@src/utils/time.ts'
 import { closeToast, showOverlayLoadingToast } from '@src/utils/toast.ts'
@@ -16,12 +17,14 @@ type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
 export const HomeHeader = defineComponent(
     (props: ComponentProps) => {
+        const storeUser = useStoreUser()
         const taskInfo = ref<Partial<TaskInfo>>({})
         const taskInfoGet = async () => {
             showOverlayLoadingToast()
             const { data } = await getTaskInfo()
             closeToast()
             taskInfo.value = data
+            storeUser.manageInfoGet(data)
         }
 
         onMounted(() => {

@@ -1,0 +1,11 @@
+.manageProjectWeekReview {
+    &__card {
+        &-footer {
+            margin-top: $space3;
+            button {
+                font-size: $fontSizeTips;
+                height: 28px;
+            }
+        }
+    }
+}

@@ -1,4 +1,5 @@
 import type { User } from '@src/store/types/user.ts'
+import type { TaskInfo } from '@src/views/Home/server.ts'
 import { getUser, loginByIdentify, loginByPassword, loginByWechatCode, loginByWechatOpenid, loginByYkb } from '@src/api/modules/auth.ts'
 import { useStoreConfig } from '@src/store/modules/config.ts'
 import { GENDER } from '@src/utils/dict.ts'
@@ -10,6 +11,7 @@ import { ref } from 'vue'
 
 export const useStoreUser = defineStore('user', () => {
     const user = useLocalStorage<Partial<User>>('user', {})
+    const manageInfo = useLocalStorage<Partial<TaskInfo>>('manageInfo', {})
     const token = useLocalStorage<string>('token', '')
 
     const userGet = async () => {
@@ -60,5 +62,7 @@ export const useStoreUser = defineStore('user', () => {
         tokenSet: (value: string) => token.value = value,
         userClear,
         logout,
+        manageInfo,
+        manageInfoGet: (value: TaskInfo) => manageInfo.value = value,
     }
 })

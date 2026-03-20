@@ -1,20 +1,16 @@
-import type { TaskList } from '@src/views/Home/server.ts'
-import type { ConfigType } from 'dayjs'
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmTitle } from '@gupo-mobile/ui'
-import { GlobalCard } from '@src/components/GlobalCard'
-import { GpmCalendar, GpmCheckbox, GpmEmpty, GpmLoading, GpmTab, GpmTabs } from '@src/components/UI'
+import { GpmCalendar, GpmTab, GpmTabs } from '@src/components/UI'
 import { showPopupCustom } from '@src/hooks/usePopup/functionCall.tsx'
-import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
 import { formatTime, getCurrentWeekDates } from '@src/utils/time.ts'
-import { showToast } from '@src/utils/toast.ts'
-import { COMPONENT_TYPE, TASK_STATUS } from '@src/views/Home/dict.ts'
-import { getTaskCount, getTaskList, getTaskStatus } from '@src/views/Home/server.ts'
-import { IconCustom, IconLockOutlined, IconRightOutlined } from 'gupo-icons-vue3'
+import { TasksList } from '@src/views/Home/components/Tasks/TasksList.tsx'
+import { TASK_STATUS } from '@src/views/Home/dict.ts'
+import { getTaskCount, getTaskStatus } from '@src/views/Home/server.ts'
+import { IconRightOutlined } from 'gupo-icons-vue3'
 import { groupBy } from 'gupo-utils'
 import { useMountedOrActivated } from 'gupo-utils/hooks'
-import { computed, defineComponent, onActivated, onMounted, ref } from 'vue'
+import { defineComponent, ref } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('Tasks')
@@ -38,7 +34,7 @@ export const Tasks = defineComponent(
         const taskStatusGet = async () => {
             const { data } = await getTaskStatus({ start_plan_time: `${formatTime({ format: false }).add(-12, 'month').format('YYYY-MM-DD')} 00:00:00`, end_plan_time: `${formatTime({ format: false }).add(12, 'month').format('YYYY-MM-DD')} 23:59:59`, page_size: 999, page_num: 1 })
             const _groupDateData = groupBy(data.list || [], item => formatTime({ time: item.plan_time, format: 'YYYY-MM-DD' }))
-            taskStatus.value = Object.keys(_groupDateData).reduce((result, key) => {
+            taskStatus.value = Object.keys(_groupDateData).reduce<Record<string, boolean>>((result, key) => {
                 result[key] = _groupDateData[key].every(v => v.status === TASK_STATUS.COMPLETED)
                 return result
             }, {})
@@ -52,73 +48,6 @@ export const Tasks = defineComponent(
             taskStatusGet()
         })
 
-        const TaskTab = defineComponent((props) => {
-            const tasks = ref<TaskList['list']>([])
-            const tasksGroup = computed(() => groupBy(tasks.value, item => formatTime({ time: item.plan_time, format: 'HH:mm' })))
-            const loading = ref(false)
-            const tasksGet = async () => {
-                const { data } = await getTaskList({ status: props.status, start_plan_time: `${currentDay.value} 00:00:00`, end_plan_time: `${currentDay.value} 23:59:59`, page_size: 999, page_num: 1 })
-                tasks.value = data.list || []
-            }
-            useMountedOrActivated(async (isMounted) => {
-                if (isMounted) loading.value = true
-                await tasksGet()
-                loading.value = false
-            })
-            const isFeatureDate = (date: ConfigType) => formatTime({ time: date, format: false }).isAfter(new Date(), 'day')
-            return () => (
-                <div class={bem('tabsItem')}>
-                    {
-                        loading.value
-                            ? (
-                                    <div g-flex g-items-center g-justify-center g-pt-1em>
-                                        <GpmLoading size="24px" vertical>加载中...</GpmLoading>
-                                    </div>
-                                )
-                            : tasks.value.length === 0 ? <GpmEmpty description="暂无数据" /> : Object.keys(tasksGroup.value).map(key => (
-                                <div key={key}>
-                                    <div class={bem('tabsItem-title')}>{ key }</div>
-                                    <GlobalCard>
-                                        {
-                                            tasksGroup.value[key].map(item => (
-                                                <div
-                                                    key={item.id}
-                                                    class={bem('tabsItem-card')}
-                                                    onClick={() => {
-                                                        if (isFeatureDate(item.plan_time)) return showToast({ message: '未到开始时间' })
-                                                        const query = { instance_id: item.com_resource_id, status: item.status }
-                                                        if (item.biz_com_id === COMPONENT_TYPE.MISSION) {
-                                                            router.push({ name: 'TaskDetailMission', query })
-                                                        } else if (item.biz_com_id?.includes('task:questionnaire')) {
-                                                            router.push({ name: 'TaskDetailQuestionnaire', query })
-                                                        } else {
-                                                            router.push({ name: 'TaskDetailPlan', query })
-                                                        }
-                                                    }}
-                                                >
-                                                    <IconCustom icon="task/weight" />
-                                                    <GpmTitle size="content">
-                                                        {item.task_name}
-                                                        ：
-                                                        { item.remark || '-'}
-                                                    </GpmTitle>
-                                                    {
-                                                        isFeatureDate(item.plan_time)
-                                                            ? <IconLockOutlined />
-                                                            : <GpmCheckbox modelValue={item.status === TASK_STATUS.COMPLETED} />
-                                                    }
-                                                </div>
-                                            ))
-                                        }
-                                    </GlobalCard>
-                                </div>
-                            ))
-
-                    }
-
-                </div>
-            )
-        }, { props: ['status'] })
         return () => (
             <div class={bem()}>
                 <GpmTitle>
@@ -170,7 +99,7 @@ export const Tasks = defineComponent(
                     {
                         [{ title: '全部', status: undefined }, { title: `已打卡(${taskCount.value[TASK_STATUS.COMPLETED] || 0})`, status: TASK_STATUS.COMPLETED }, { title: `未打卡(${taskCount.value[TASK_STATUS.PENDING] || 0})`, status: TASK_STATUS.PENDING }].map(v => (
                             <GpmTab title={v.title}>
-                                <TaskTab status={v.status} />
+                                <TasksList status={v.status} timeStart={currentDay.value} timeEnd={currentDay.value} />
                             </GpmTab>
                         ),
                         )

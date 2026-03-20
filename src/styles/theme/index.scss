@@ -105,6 +105,7 @@ $colorMaster: var(--color-master);
 $colorMasterLight1: var(--color-master-light1);
 $colorPage: var(--color-page);
 $colorDanger: var(--color-danger);
+$colorError: var(--color-danger);
 $colorSuccess: var(--color-success);
 $colorWarning: var(--color-warning);
 $colorText1: var(--color-text-1);
@@ -137,6 +138,18 @@ $space12: calc($space1 * 12);
 
 $boxShadow: var(--box-shadow);
 
+.colorMaster {
+    color: $colorMaster;
+}
+.colorError {
+    color: $colorError;
+}
+.colorWarning {
+    color: $colorWarning;
+}
+.colorSuccess {
+    color: $colorSuccess;
+}
 :export {
     colorMaster: $colorMaster;
 }
