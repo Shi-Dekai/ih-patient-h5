@@ -1,5 +1,5 @@
 import type { EVALUATION_STATUS } from '@src/views/User/PersonalizedAssessment/dict.ts'
-import { taskCenterApi } from '@src/api/modules/auth.ts'
+import { taskCenterApi, taskComponentApi } from '@src/api/modules/auth.ts'
 
 export interface Evaluation {
     biz_code: string
@@ -24,6 +24,34 @@ export interface Evaluation {
 export const getEvaluationList = (data: any) =>
     taskCenterApi<Evaluation[]>({
         url: '/evaluation/List',
+        method: 'post',
+        data,
+    })
+
+export const getEvaluationSubmit = (data: any) =>
+    taskComponentApi<{ answer_url: string }>({
+        url: '/v1/ecom/instance/touch',
+        method: 'post',
+        data,
+    })
+
+export const getEvaluationResult = (data: any) =>
+    taskComponentApi<{ result_url: string }>({
+        url: '/v1/ecom/instance/result',
+        method: 'post',
+        data,
+    })
+
+export const createInstanceId = (data: any) =>
+    taskComponentApi<{ instance_id: string }>({
+        url: '/v1/ecom/instance/create',
+        method: 'post',
+        data,
+    })
+
+export const relatedInstanceId = (data: any) =>
+    taskCenterApi({
+        url: '/patient/evaluation/updateComResourceId',
         method: 'post',
         data,
     })

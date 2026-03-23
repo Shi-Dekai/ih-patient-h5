@@ -1,0 +1,11 @@
+.globalFrame {
+    display: flex;
+    min-height: 100vh;
+    background-color: #fff;
+    flex-direction: column;
+
+    &__iframe {
+        width: 100%;
+        flex: 1;
+    }
+}
