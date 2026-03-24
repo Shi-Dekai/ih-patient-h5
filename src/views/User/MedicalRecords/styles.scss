@@ -1,0 +1,126 @@
+.userMedicalRecords {
+    padding-top: 10px;
+    height: 100vh;
+    &__cardTabs {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        > .van-tabs__wrap {
+            height: auto;
+            .van-tabs__nav {
+                padding: 4px;
+                background: #ecf0ff;
+                border: 0;
+                border-radius: 8px;
+                height: auto;
+                .van-tab {
+                    min-height: 32px;
+                    border-radius: 8px;
+                    font-size: 15px;
+                    color: #1c1c1c;
+                    line-height: 1;
+                    border: 0;
+                    font-weight: 400;
+                    &.van-tab--active {
+                        background: #fff;
+                        color: $colorMaster;
+                        font-weight: 500;
+                    }
+                }
+            }
+        }
+        > .van-tabs__content {
+            flex: 1;
+            .van-tab__panel {
+                height: 100%;
+            }
+        }
+    }
+    &__tabs {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        background: #f6f6f6;
+        .van-tabs__nav {
+            padding-right: 180px;
+        }
+        .van-tabs__content {
+            flex: 1;
+        }
+    }
+    &__tabItem {
+        position: relative;
+        height: 100%;
+        &-timeRange {
+            position: absolute;
+            top: 8px;
+            right: 16px;
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            background: #fff;
+            z-index: 1;
+            font-size: 12px;
+        }
+
+        .medical-record-item {
+            margin: 12px 16px 0;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 2px 5px 0 rgba(69, 69, 69, 0.16);
+            color: #1c1c1c;
+
+            .record-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 16px;
+                font-weight: 500;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .record-detail {
+                display: flex;
+                align-items: center;
+                padding: 10px 16px 0;
+
+                &:last-child {
+                    padding-bottom: 10px;
+                }
+
+                .detail-label {
+                    color: #999;
+                    margin-right: 4px;
+                }
+
+                .detail-value {
+                    color: #333;
+                }
+
+                .detail-divider {
+                    margin: 0 6px;
+                    color: #eee;
+                }
+
+                .type-tag {
+                    margin-left: 8px;
+                    padding: 2px 6px;
+                    border-radius: 4px;
+                    font-size: 12px;
+
+                    &.type-门诊 {
+                        background: #edf6ff;
+                        color: #00aaff;
+                        border: 1px solid #00aaff;
+                    }
+
+                    &.type-出院 {
+                        background: rgba(78, 78, 254, 0.1);
+                        color: $colorMaster;
+                        border: 1px solid $colorMaster;
+                    }
+                }
+            }
+        }
+    }
+}
