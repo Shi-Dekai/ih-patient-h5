@@ -31,7 +31,7 @@ export const UserMenuCards = defineComponent(
                         title: '院内诊疗',
                         key: 'hospital',
                         list: [
-                            { icon: '1', title: '检查检验', to: { name: 'DoctorSignRecord' } },
+                            { icon: '1', title: '检查检验', to: { name: 'Inspection' } },
                             { icon: '2', title: '药物处方', to: { name: 'Family' } },
                             { icon: '3', title: '诊疗记录', to: { name: 'Frame', query: { url: `/bmo-part-mobile/#/auth?${getPartsParams({ routerName: 'Evaluate' })}` } } },
                         ],
