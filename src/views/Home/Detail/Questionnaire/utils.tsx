@@ -39,3 +39,5 @@ export const IframeQuestionnaire = defineComponent((props) => {
         </div>
     )
 }, { props: ['url'] })
+
+export default IframeQuestionnaire

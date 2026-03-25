@@ -6,4 +6,5 @@ export default [
     { path: '/taskDetail/mission', name: 'TaskDetailMission', meta: { title: '宣教打卡' }, component: () => import('@src/views/Home/Detail/Mission') },
     { path: '/taskDetail/plan', name: 'TaskDetailPlan', meta: { title: '复查计划' }, component: () => import('@src/views/Home/Detail/Plan') },
     { path: '/healthProfile', name: 'HealthProfile', meta: { title: '健康画像' }, component: () => import('@src/views/HealthProfile') },
+    { path: '/questionnaire', name: 'Questionnaire', meta: { title: '问卷' }, component: () => import('@src/views/Home/Detail/Questionnaire/utils') },
 ] as RouteRecordRaw[]

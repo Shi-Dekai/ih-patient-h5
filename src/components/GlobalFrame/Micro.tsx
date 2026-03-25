@@ -1,19 +1,22 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import { router } from '@src/router'
+import { createNamespace } from '@src/utils/create.ts'
 import { showDialog } from '@src/utils/dialog'
 import { computed, defineComponent, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 
-export const microAppFrameProps = {
-    name: String,
+const [name, bem] = createNamespace('GlobalFrameMicro')
+
+const componentProps = {
     url: String,
+    name: String,
     data: Object,
 } as const
 
-export type MicroAppFrameProps = ExtractPublicPropTypes<typeof microAppFrameProps>
+type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
-export const MicroAppFrame = defineComponent(
-    (props: MicroAppFrameProps, context) => {
+export const GlobalFrameMicro = defineComponent(
+    (props: ComponentProps, context) => {
         const route = useRoute()
         const realName = computed(() => {
             const randomName = `microAppGuarantee`
@@ -23,22 +26,22 @@ export const MicroAppFrame = defineComponent(
 
         const microUrl = computed(() => {
             const data = decodeURIComponent(realUrl.value as string)
-            const url
-                = data?.indexOf('http') === 0
-                    ? data
-                    : `${
-                        !import.meta.env.VITE_APP_API_URL.includes('http')
-                            ? window.location.origin
-                            : ['staging', 'development'].includes(import.meta.env.mode)
-                                    ? 'https://demo.group-ds.com'
-                                    : new URL(import.meta.env.VITE_APP_API_URL).origin
-                    }${data}`
+            const url = data?.indexOf('http') === 0
+                ? data
+                : `${
+                    !import.meta.env.VITE_APP_API_URL.includes('http')
+                        ? window.location.origin
+                        : ['staging', 'development'].includes(import.meta.env.mode)
+                                ? 'https://demo.group-ds.com'
+                                : new URL(import.meta.env.VITE_APP_API_URL).origin
+                }${data}`
             const hash = new URL(url).hash
             return {
                 hash,
                 url: url.replace(hash, ''),
             }
         })
+
         const handleDataChange = (event: any) => {
             context.emit('datachange', event.detail?.data)
         }
@@ -49,6 +52,7 @@ export const MicroAppFrame = defineComponent(
         })
         return () => (
             <micro-app
+                class={bem()}
                 name={realName.value}
                 iframe
                 url={microUrl.value.url}
@@ -58,5 +62,7 @@ export const MicroAppFrame = defineComponent(
             />
         )
     },
-    { name: 'MicroAppFrame', props: microAppFrameProps },
+    { name, props: componentProps },
 )
+
+export default GlobalFrameMicro
