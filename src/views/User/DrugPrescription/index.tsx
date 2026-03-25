@@ -24,14 +24,14 @@ export const UserDrugPrescription = defineComponent(
                 <GpmDataList
                     key={keyword.value}
                     request={getDrugPrescriptionList}
-                    requestParams={{ keyword: keyword.value }}
+                    requestParams={{ drug_name: keyword.value }}
                     listItem={({ item }) => (
                         <div class={bem('card')}>
-                            <div class={bem('card-header')}>{item.drugName}</div>
+                            <div class={bem('card-header')}>{item.drug_name_spec}</div>
                             <div class={bem('card-content')}>
                                 <div class={bem('row')}>
                                     <span class={bem('label')}>用法:</span>
-                                    <span class={bem('value')}>{item.usage}</span>
+                                    <span class={bem('value')}>{item.usage_method}</span>
                                 </div>
                                 <div class={bem('row')}>
                                     <span class={bem('label')}>用量:</span>
@@ -43,11 +43,11 @@ export const UserDrugPrescription = defineComponent(
                                 </div>
                                 <div class={bem('row')}>
                                     <span class={bem('label')}>开始日期:</span>
-                                    <span class={bem('value')}>{item.startDate}</span>
+                                    <span class={bem('value')}>{item.start_date}</span>
                                 </div>
                                 <div class={bem('row')}>
                                     <span class={bem('label')}>停药日期:</span>
-                                    <span class={bem('value')}>{item.endDate}</span>
+                                    <span class={bem('value')}>{item.stop_date}</span>
                                 </div>
                             </div>
                         </div>
