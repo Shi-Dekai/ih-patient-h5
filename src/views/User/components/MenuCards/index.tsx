@@ -32,7 +32,7 @@ export const UserMenuCards = defineComponent(
                         key: 'hospital',
                         list: [
                             { icon: '1', title: '检查检验', to: { name: 'Inspection' } },
-                            { icon: '2', title: '药物处方', to: { name: 'Family' } },
+                            { icon: '2', title: '药物处方', to: { name: 'DrugPrescription' } },
                             { icon: '3', title: '诊疗记录', to: { name: 'MedicalRecords' } },
                         ],
                     },

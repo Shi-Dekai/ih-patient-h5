@@ -9,5 +9,6 @@ export default [
     { path: '/user/manageProject', name: 'UserManageProject', meta: { title: '管理方案' }, component: () => import('@src/views/User/ManageProject') },
     { path: '/user/inspection', name: 'Inspection', meta: { title: '检验检查' }, component: () => import('@src/views/User/Inspection') },
     { path: '/user/inspection/detail', name: 'InspectionDetail', meta: { title: '检验检查详情' }, component: () => import('@src/views/User/Inspection/Detail') },
+    { path: '/user/drugPrescription', name: 'DrugPrescription', meta: { title: '药物处方' }, component: () => import('@src/views/User/DrugPrescription') },
     { path: '/user/medicalRecords', name: 'MedicalRecords', meta: { title: '诊疗记录' }, component: () => import('@src/views/User/MedicalRecords') },
 ] as RouteRecordRaw[]
