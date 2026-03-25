@@ -1,6 +1,7 @@
 .userInspection {
     position: relative;
     height: 100vh;
+
     &__timeRange {
         position: absolute;
         top: 8px;
@@ -12,19 +13,23 @@
         z-index: 1;
         font-size: 12px;
     }
+
     &__tabs {
         height: 100%;
         display: flex;
         flex-direction: column;
         background: #f6f6f6;
+
         .van-tabs__nav {
             padding-right: 180px;
             background: #f6f6f6;
         }
+
         .van-tabs__content {
             flex: 1;
         }
     }
+
     .report-item {
         background-color: #fff;
         border-radius: 12px;
@@ -35,6 +40,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
             padding: 12px 16px;
             border-bottom: 1px solid #ddd;
         }
@@ -53,19 +59,21 @@
             border-radius: 4px;
             border: 1px solid;
 
-            &--检查 {
+            &--exam {
                 color: #7963f6;
                 border-color: #7963f6;
             }
 
-            &--检验 {
+            &--test {
                 color: #40a9ff;
                 border-color: #40a9ff;
             }
         }
 
         &__abnormal {
+            flex-shrink: 0;
             color: #333;
+            font-size: 12px;
 
             .abnormal-count {
                 color: #f53f3f;
@@ -91,23 +99,9 @@
                 color: #666;
             }
         }
+
         &__action {
             text-align: right;
-        }
-
-        &__detail-btn {
-            padding: 6px 16px;
-            border: 1px solid #7963f6;
-            border-radius: 6px;
-            background-color: #fff;
-            color: #7963f6;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.2s;
-
-            &:hover {
-                background-color: #f0eeff;
-            }
         }
     }
 }

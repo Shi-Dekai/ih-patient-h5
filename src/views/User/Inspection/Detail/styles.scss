@@ -4,7 +4,6 @@
     background-color: #fff;
 
     &__header {
-        // 顶部蓝色背景图
         background: url('../../../../assets/user/inspection_detail_bg.png') no-repeat center top;
         background-size: cover;
         padding: 24px 20px 40px;
@@ -16,15 +15,16 @@
         .header-top {
             display: flex;
             align-items: center;
+            gap: 12px;
             padding-bottom: 16px;
             margin-bottom: 16px;
-            border-bottom: 1px dashed #fff;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.7);
 
             .header-title {
                 font-size: 18px;
                 font-weight: 600;
                 margin: 0;
-                width: 90px;
+                flex: 1;
             }
 
             .header-type {
@@ -43,14 +43,11 @@
                 .info-label {
                     width: 90px;
                     opacity: 0.9;
-                }
-
-                .info-value {
+                    flex-shrink: 0;
                 }
             }
         }
 
-        // 底部圆角遮罩
         &::after {
             content: '';
             position: absolute;
@@ -72,6 +69,38 @@
         border-radius: 0 0 10px 10px;
         box-shadow: 0 2px 5px 0 rgba(69, 69, 69, 0.16);
         z-index: 1;
+    }
+
+    .detail-card {
+        padding: 8px 0 16px;
+
+        &__row {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px dashed #e5e7eb;
+
+            &:last-child {
+                border-bottom: none;
+            }
+        }
+
+        &__label {
+            color: #666;
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        &__value {
+            color: #333;
+            font-size: 14px;
+            line-height: 22px;
+            text-align: left;
+            white-space: normal;
+            word-break: break-word;
+        }
     }
 
     .test-table {

@@ -1,9 +1,11 @@
+import type { InspectionCardItem } from '@src/views/User/Inspection/server.ts'
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmDataList } from '@gupo-mobile/ui'
 import { GpmButton, GpmDatePicker, GpmIcon, GpmPickerGroup, GpmTab, GpmTabs } from '@src/components/UI'
 import { usePopup } from '@src/hooks/usePopup'
 import { createNamespace } from '@src/utils/create.ts'
 import { dayjs } from '@src/utils/time.ts'
+import { getReportInfoList } from '@src/views/User/Inspection/server.ts'
 import { computed, defineComponent, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import './styles.scss'
@@ -20,44 +22,37 @@ export const UserInspection = defineComponent(
         const formData = ref({
             startDate: [dayjs().year(), dayjs().month() + 1, dayjs().date()],
             endDate: [dayjs().year(), dayjs().month() + 1, dayjs().date()],
-            report_at_start: '',
-            report_at_end: '',
+            report_start_date: '',
+            report_end_date: '',
         })
-        const dateText = computed(() => formData.value.report_at_start && formData.value.report_at_end ? `${formData.value.report_at_start} - ${formData.value.report_at_end}` : '请选择时间')
+
+        const dateText = computed(() =>
+            formData.value.report_start_date && formData.value.report_end_date
+                ? `${formData.value.report_start_date} - ${formData.value.report_end_date}`
+                : '请选择时间',
+        )
+
         const endMinDate = computed(
             () => new Date(Number(formData.value.startDate?.[0]), Number(formData.value.startDate?.[1]) - 1, Number(formData.value.startDate?.[2])),
         )
 
         const tabs = [
-            { title: '全部', name: '0' },
+            { title: '全部', name: '' },
             { title: '检查', name: '1' },
             { title: '检验', name: '2' },
         ]
-        const reportList = [
-            {
-                title: '呼吸肌力测定',
-                type: '检查',
-                reportTime: '2025-02-12 12:12',
-            },
-            {
-                title: '血生化',
-                type: '检验',
-                abnormalCount: 2,
-                reportTime: '2025-02-11 11:12',
-            },
-            {
-                title: '血脂常规',
-                type: '检验',
-                reportTime: '2025-02-10 10:10',
-            },
-            {
-                title: '心肺运动试验',
-                type: '检查',
-                reportTime: '2025-02-09 09:12',
-            },
-        ]
 
         const router = useRouter()
+        const handleDetail = (item: InspectionCardItem) => {
+            router.push({
+                name: 'InspectionDetail',
+                query: {
+                    itemType: item.itemType,
+                    data: JSON.stringify(item.rawData),
+                },
+            })
+        }
+
         return () => (
             <div class={bem()}>
                 <div class={bem('timeRange')} onClick={() => showDatePopup()}>
@@ -68,30 +63,34 @@ export const UserInspection = defineComponent(
                     {tabs.map(tab => (
                         <GpmTab title={tab.title} name={tab.name} key={tab.name}>
                             <GpmDataList
-                                request={() => ({ data: reportList })}
-                                requestParams={{}}
+                                request={getReportInfoList}
+                                requestParams={{
+                                    report_start_date: formData.value.report_start_date,
+                                    report_end_date: formData.value.report_end_date,
+                                    report_type: tab.name,
+                                }}
                                 listItem={({ item }) => (
                                     <div class="report-item">
                                         <div class="report-item__header">
                                             <div class="report-item__title">
                                                 <span>{item.title}</span>
-                                                <span class={`report-item__type report-item__type--${item.type}`}>
-                                                    {item.type}
+                                                <span class={`report-item__type report-item__type--${item.itemType}`}>
+                                                    {item.typeLabel}
                                                 </span>
                                             </div>
-                                            {item.abnormalCount && (
+                                            {item.itemType === 'test' ? (
                                                 <div class="report-item__abnormal">
-                                                    共
+                                                    检验项目
                                                     {' '}
-                                                    <span class="abnormal-count">{item.abnormalCount}</span>
+                                                    <span class="abnormal-count">{item.abnormalCount || 0}</span>
                                                     {' '}
-                                                    项异常
+                                                    项
                                                 </div>
-                                            )}
+                                            ) : null}
                                         </div>
                                         <div class="report-item__content">
                                             <div class="report-item__row">
-                                                <span class="time-label">报告时间：</span>
+                                                <span class="time-label">报告时间:</span>
                                                 <span class="time-value">{item.reportTime}</span>
                                             </div>
                                             <div class="report-item__action">
@@ -99,7 +98,7 @@ export const UserInspection = defineComponent(
                                                     type="primary"
                                                     plain
                                                     class="g-h-28px"
-                                                    onClick={() => router.push({ name: 'InspectionDetail' })}
+                                                    onClick={() => handleDetail(item)}
                                                 >
                                                     查看详情
                                                 </GpmButton>
@@ -107,9 +106,7 @@ export const UserInspection = defineComponent(
                                         </div>
                                     </div>
                                 )}
-                            >
-
-                            </GpmDataList>
+                            />
                         </GpmTab>
                     ))}
                 </GpmTabs>
@@ -119,8 +116,8 @@ export const UserInspection = defineComponent(
                         tabs={['开始时间', '结束时间']}
                         next-step-text="下一步"
                         onConfirm={() => {
-                            formData.value.report_at_start = formData.value.startDate?.join('-')
-                            formData.value.report_at_end = formData.value.endDate?.join('-')
+                            formData.value.report_start_date = formData.value.startDate?.join('-')
+                            formData.value.report_end_date = formData.value.endDate?.join('-')
                             closeDatePopup()
                         }}
                         onCancel={() => closeDatePopup()}
