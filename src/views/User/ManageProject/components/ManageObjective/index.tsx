@@ -58,15 +58,11 @@ export const ManageProjectManageObjective = defineComponent(
                 <GlobalCard>
                     <div class={bem('formItem')}>
                         <label>起止时间：</label>
+
                         <p>
-                            {formatTime({ time: storeUser.manageInfo.base_date })}
-                            {' '}
-                            至
-                            {' '}
-                            {formatTime({ time: storeUser.manageInfo.finish_time })}
-                            (
-                            {formatTime({ time: storeUser.manageInfo.finish_time, format: false }).diff(storeUser.manageInfo.base_date, 'day') + 1}
-                            天)
+                            {
+                                storeUser.manageInfo.base_date ? `${formatTime({ time: storeUser.manageInfo.base_date })} 至 ${formatTime({ time: storeUser.manageInfo.finish_time })}(${formatTime({ time: storeUser.manageInfo.finish_time, format: false }).diff(storeUser.manageInfo.base_date, 'day') + 1}天)` : '-'
+                            }
                         </p>
                     </div>
                 </GlobalCard>
@@ -80,11 +76,11 @@ export const ManageProjectManageObjective = defineComponent(
                 <GlobalCard>
                     <div class={bem('formItem')}>
                         <label>纳管人：</label>
-                        <p>{ props.project.manager_name || '-' }</p>
+                        <p>{ props.project?.manager_name || '-' }</p>
                     </div>
                     <div class={bem('formItem')}>
                         <label>纳管日期：</label>
-                        <p>{formatTime({ time: props.project?.manager_time })}</p>
+                        <p>{props.project?.manager_time ? formatTime({ time: props.project?.manager_time }) : '-'}</p>
                     </div>
                 </GlobalCard>
             </div>
