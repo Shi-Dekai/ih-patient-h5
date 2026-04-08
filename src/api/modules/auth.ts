@@ -93,3 +93,9 @@ export const taskCenterApi = <T>(config: AxiosRequestConfig) =>
         '/api/sundry/chunan/relay-center',
         config,
     )
+
+export const residentApi = <T>(config: AxiosRequestConfig) =>
+    taskApi<T>(
+        '/api/sundry/chunan/relay-idc',
+        config,
+    )
