@@ -1,6 +1,7 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import { GlobalAvatar } from '@src/components/GlobalAvatar'
 import { GlobalTabbar } from '@src/components/GlobalTabbar'
+import { router } from '@src/router'
 import { useStoreUser } from '@src/store/modules/user.ts'
 import { createNamespace } from '@src/utils/create'
 import { UserMenuCards } from '@src/views/User/components/MenuCards'
@@ -41,7 +42,7 @@ export default defineComponent(
                         <IconCustom icon="user/shortcut-1" />
                         <p>健康档案</p>
                     </div>
-                    <div class={bem('shortcut-item')}>
+                    <div class={bem('shortcut-item')} onClick={() => router.push({ name: 'IndicatorDetail' })}>
                         <IconCustom icon="user/shortcut-2" />
                         <p>指标趋势</p>
                     </div>

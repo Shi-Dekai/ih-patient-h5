@@ -7,6 +7,7 @@ export default [
     { path: '/user/feedback', name: 'UserFeedback', meta: { title: '留言反馈' }, component: () => import('@src/views/User/Feedback') },
     { path: '/user/personalizedAssessment', name: 'UserPersonalizedAssessment', meta: { title: '个性化评估' }, component: () => import('@src/views/User/PersonalizedAssessment') },
     { path: '/user/manageProject', name: 'UserManageProject', meta: { title: '管理方案' }, component: () => import('@src/views/User/ManageProject') },
+    { path: '/user/indicatorDetail', name: 'IndicatorDetail', meta: { title: '指标趋势' }, component: () => import('@src/views/User/IndicatorTrends/index.vue') },
     { path: '/user/inspection', name: 'Inspection', meta: { title: '检验检查' }, component: () => import('@src/views/User/Inspection') },
     { path: '/user/inspection/detail', name: 'InspectionDetail', meta: { title: '检验检查详情' }, component: () => import('@src/views/User/Inspection/Detail') },
     { path: '/user/drugPrescription', name: 'DrugPrescription', meta: { title: '药物处方' }, component: () => import('@src/views/User/DrugPrescription') },
