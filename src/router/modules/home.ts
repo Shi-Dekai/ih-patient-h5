@@ -4,6 +4,7 @@ export default [
     { path: '/home', name: 'Home', meta: { title: '首页', tabBar: true, keepAlive: true }, component: () => import('@src/views/Home') },
     { path: '/taskDetail/questionnaire', name: 'TaskDetailQuestionnaire', meta: { title: '问卷打卡' }, component: () => import('@src/views/Home/Detail/Questionnaire') },
     { path: '/taskDetail/mission', name: 'TaskDetailMission', meta: { title: '宣教打卡' }, component: () => import('@src/views/Home/Detail/Mission') },
+    { path: '/taskDetail/bloodPressure', name: 'TaskDetailBloodPressure', meta: { title: '血压打卡' }, component: () => import('@src/views/Home/Detail/BloodPressure') },
     { path: '/taskDetail/plan', name: 'TaskDetailPlan', meta: { title: '复查计划' }, component: () => import('@src/views/Home/Detail/Plan') },
     { path: '/healthProfile', name: 'HealthProfile', meta: { title: '健康画像' }, component: () => import('@src/views/HealthProfile') },
     { path: '/questionnaire', name: 'Questionnaire', meta: { title: '问卷' }, component: () => import('@src/views/Home/Detail/Questionnaire/utils') },
