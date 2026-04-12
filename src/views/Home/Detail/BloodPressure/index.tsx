@@ -16,7 +16,6 @@ import { getBloodPressureRecord, submitBloodPressureRecord } from '@src/views/Ho
 import {
     createMockRecognizeResult,
     createPickerValue,
-    createTrendSource,
     formatPickerValue,
     formatTimeValues,
     getCurrentTimeValues,
@@ -60,6 +59,13 @@ export const TaskDetailBloodPressure = defineComponent(
         const isRecordedView = computed(() => Boolean(record.value) && !state.isRetaking)
         const currentImage = computed(() => state.imageList[0]?.url || state.imageList[0]?.content || '')
         const displayMeasureTime = computed(() => state.formData.measure_time.slice(0, 5))
+        const chartRequestParams = computed(() => ({
+            ...routeQuery,
+            date_range: [
+                formatPickerValue(state.range.startDate),
+                formatPickerValue(state.range.endDate),
+            ],
+        }))
         const dateRangeText = computed(() => {
             const start = formatPickerValue(state.range.startDate)
             const end = formatPickerValue(state.range.endDate)
@@ -67,29 +73,6 @@ export const TaskDetailBloodPressure = defineComponent(
         })
         const rangeEndMinDate = computed(() => new Date(state.range.startDate[0], state.range.startDate[1] - 1, state.range.startDate[2]))
         const guideTimeText = computed(() => dayjs().format('YYYY-MM-DD HH:mm'))
-        const trendSource = computed(() => createTrendSource(record.value || undefined))
-        const filteredChartData = computed(() => {
-            if (!isRecordedView.value) {
-                return [] as Array<Array<{ value: number, date: string, tag?: string }>>
-            }
-
-            const start = dayjs(formatPickerValue(state.range.startDate)).startOf('day')
-            const end = dayjs(formatPickerValue(state.range.endDate)).endOf('day')
-            const list = trendSource.value.filter(item => dayjs(item.fullDate).isBetween(start, end, 'day', '[]'))
-
-            return [
-                list.map(item => ({
-                    value: item.systolic,
-                    date: dayjs(item.fullDate).format('MM-DD'),
-                    tag: item.tag,
-                })),
-                list.map(item => ({
-                    value: item.diastolic,
-                    date: dayjs(item.fullDate).format('MM-DD'),
-                    tag: item.tag,
-                })),
-            ]
-        })
 
         const syncFormData = (data?: Partial<BloodPressureRecordData>) => {
             state.formData.systolic_pressure = data?.systolic_pressure || ''
@@ -218,7 +201,7 @@ export const TaskDetailBloodPressure = defineComponent(
                                                             descriptionText={DESCRIPTION_TEXT}
                                                             dateRangeText={dateRangeText.value}
                                                             guideTimeText={guideTimeText.value}
-                                                            chartData={filteredChartData.value}
+                                                            requestParams={chartRequestParams.value}
                                                             onOpenRangePicker={() => (state.rangePickerVisible = true)}
                                                         />
                                                     )

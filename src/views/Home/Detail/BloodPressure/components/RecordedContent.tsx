@@ -1,5 +1,6 @@
-import { GpmChartBloodPressure } from '@gupo-mobile/ui'
 import imageDoctorAvatar from '@src/assets/svg/avatar-doctor.svg'
+import { IndicatorTrendsChart } from '@src/components/IndicatorTrendsChart/index.tsx'
+import { getMetricTrendItems } from '@src/components/IndicatorTrendsChart/server.ts'
 import { createNamespace } from '@src/utils/create.ts'
 import { GUIDE_AUTHOR, GUIDE_ORGANIZATION, GUIDE_TEXT } from '../constants.ts'
 
@@ -11,7 +12,7 @@ interface RecordedContentProps {
     descriptionText: string
     dateRangeText: string
     guideTimeText: string
-    chartData: Array<Array<{ value: number, date: string, tag?: string }>>
+    requestParams: Record<string, any>
     onOpenRangePicker: () => void
 }
 
@@ -45,11 +46,13 @@ export const RecordedContent = (props: RecordedContentProps) => (
                     <span class={bem('rangeButtonArrow')} />
                 </button>
             </div>
-            {
-                props.chartData[0]?.length
-                    ? <GpmChartBloodPressure data={props.chartData} autoShowTip toolTipVisible={false} />
-                    : <div class={bem('chartEmpty')}>当前筛选范围暂无血压记录</div>
-            }
+            <IndicatorTrendsChart
+                group="血压"
+                name={['收缩压', '舒张压']}
+                type={['stlc_prs_rcd_stlc_prs', 'dtlc_prs_rcd_dtlc_prs']}
+                request={getMetricTrendItems}
+                requestParams={props.requestParams}
+            />
         </div>
 
         <div class={bem('guideCard')}>
