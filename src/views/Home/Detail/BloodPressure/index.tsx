@@ -1,5 +1,4 @@
 import type { GpmUploaderFileListItem } from '@src/components/UI'
-import type { BloodPressureRecordData } from '@src/views/Home/Detail/BloodPressure/server.ts'
 import type { PickerDateValue } from '@src/views/Home/Detail/BloodPressure/utils.ts'
 import { GpmButton, GpmDatePicker, GpmLoading, GpmPickerGroup, GpmPopup } from '@src/components/UI'
 import { router } from '@src/router'
@@ -12,7 +11,6 @@ import { EditContent } from '@src/views/Home/Detail/BloodPressure/components/Edi
 import { RecordedContent } from '@src/views/Home/Detail/BloodPressure/components/RecordedContent.tsx'
 import { TimePickerPopup } from '@src/views/Home/Detail/BloodPressure/components/TimePickerPopup.tsx'
 import { DESCRIPTION_TEXT } from '@src/views/Home/Detail/BloodPressure/constants.ts'
-import { getBloodPressureRecord, submitBloodPressureRecord } from '@src/views/Home/Detail/BloodPressure/server.ts'
 import {
     createMockRecognizeResult,
     createPickerValue,
@@ -21,19 +19,38 @@ import {
     getCurrentTimeValues,
     parseTimeValues,
 } from '@src/views/Home/Detail/BloodPressure/utils.ts'
+import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
 import { IconCustom } from 'gupo-icons-vue3'
 import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
 import './styles.scss'
+
+interface BloodPressureResultData {
+    bp_value?: string
+    diastolic_value?: number | string
+    systolic_value?: number | string
+    punch_time?: string
+}
 
 const [name, bem] = createNamespace('TaskDetailBloodPressure')
 
 const componentProps = {} as const
 
+const hasValueObject = (value?: Record<string, any> | null) => Boolean(value && Object.keys(value).length)
+
+const normalizeResultData = (resultData?: BloodPressureResultData | null) => {
+    const [systolicFromValue = '', diastolicFromValue = ''] = `${resultData?.bp_value || ''}`.split('/')
+    return {
+        systolic_pressure: `${resultData?.diastolic_value ?? systolicFromValue ?? ''}`.trim(),
+        diastolic_pressure: `${resultData?.systolic_value ?? diastolicFromValue ?? ''}`.trim(),
+        measure_time: resultData?.punch_time ? dayjs(resultData.punch_time).format('HH:mm:ss') : '',
+    }
+}
+
 export const TaskDetailBloodPressure = defineComponent(
     () => {
         const routeQuery = router.currentRoute.value.query
         const loading = ref(true)
-        const record = ref<BloodPressureRecordData | null>(null)
+        const detail = ref<any>({})
         const state = reactive({
             editVisible: false,
             timePickerVisible: false,
@@ -56,11 +73,14 @@ export const TaskDetailBloodPressure = defineComponent(
             },
         })
 
-        const isRecordedView = computed(() => Boolean(record.value) && !state.isRetaking)
+        const resultData = computed<BloodPressureResultData | null>(() => detail.value?.task?.result_data || null)
+        const reviewData = computed(() => detail.value?.review?.data || null)
+        const isRecordedView = computed(() => hasValueObject(resultData.value as Record<string, any> | null) && !state.isRetaking)
+        const showGuide = computed(() => hasValueObject(reviewData.value))
         const currentImage = computed(() => state.imageList[0]?.url || state.imageList[0]?.content || '')
         const displayMeasureTime = computed(() => state.formData.measure_time.slice(0, 5))
         const chartRequestParams = computed(() => ({
-            ...routeQuery,
+            instance_id: `${routeQuery.instance_id || ''}`,
             date_range: [
                 formatPickerValue(state.range.startDate),
                 formatPickerValue(state.range.endDate),
@@ -72,9 +92,14 @@ export const TaskDetailBloodPressure = defineComponent(
             return start && end ? `${start} ~ ${end}` : '请选择日期范围'
         })
         const rangeEndMinDate = computed(() => new Date(state.range.startDate[0], state.range.startDate[1] - 1, state.range.startDate[2]))
-        const guideTimeText = computed(() => dayjs().format('YYYY-MM-DD HH:mm'))
+        const guideTimeText = computed(() =>
+            detail.value?.review?.review_time
+            || detail.value?.review?.updated_at
+            || detail.value?.review?.created_at
+            || '',
+        )
 
-        const syncFormData = (data?: Partial<BloodPressureRecordData>) => {
+        const syncFormData = (data?: Partial<typeof state.formData>) => {
             state.formData.systolic_pressure = data?.systolic_pressure || ''
             state.formData.diastolic_pressure = data?.diastolic_pressure || ''
             state.formData.measure_time = data?.measure_time || formatTimeValues(state.timeValues)
@@ -88,20 +113,19 @@ export const TaskDetailBloodPressure = defineComponent(
             state.formData.measure_time = formatTimeValues(state.timeValues)
             state.popupFormData.systolic_pressure = ''
             state.popupFormData.diastolic_pressure = ''
+            state.imageList = []
         }
 
         const detailGet = async () => {
             loading.value = true
-            const { data } = await getBloodPressureRecord({
-                taskId: `${routeQuery.instance_id || ''}`,
-                status: routeQuery.status,
-                mockResult: routeQuery.mockResult,
-            })
-            record.value = data
-            state.isRetaking = false
-            syncFormData(data || undefined)
-            state.imageList = data?.image_url ? [{ url: data.image_url }] : []
-            loading.value = false
+            try {
+                const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
+                detail.value = data
+                state.isRetaking = false
+                syncFormData(isRecordedView.value ? normalizeResultData(data?.task?.result_data) : undefined)
+            } finally {
+                loading.value = false
+            }
         }
 
         const openEditPopup = () => {
@@ -129,37 +153,32 @@ export const TaskDetailBloodPressure = defineComponent(
 
         const handleDeleteImage = () => {
             state.imageList = []
-            if (!isRecordedView.value) {
-                state.formData.systolic_pressure = ''
-                state.formData.diastolic_pressure = ''
-            }
+            state.formData.systolic_pressure = ''
+            state.formData.diastolic_pressure = ''
         }
 
         const handleSubmit = async () => {
-            if (!state.formData.systolic_pressure || !state.formData.diastolic_pressure) {
+            const systolicPressure = state.formData.systolic_pressure.trim()
+            const diastolicPressure = state.formData.diastolic_pressure.trim()
+
+            if (!systolicPressure || !diastolicPressure) {
                 showToast({ message: '请填写收缩压和舒张压' })
                 return
             }
 
-            const payload: BloodPressureRecordData = {
-                task_id: `${routeQuery.instance_id || ''}`,
-                systolic_pressure: state.formData.systolic_pressure,
-                diastolic_pressure: state.formData.diastolic_pressure,
-                measure_time: state.formData.measure_time,
-                image_url: currentImage.value || undefined,
-            }
+            await confirmPlanDetail({
+                instance_id: `${routeQuery.instance_id || ''}`,
+                result_data: {
+                    bp_value: `${systolicPressure}/${diastolicPressure}`,
+                    diastolic_value: Number(systolicPressure),
+                    systolic_value: Number(diastolicPressure),
+                    punch_time: dayjs().format(`YYYY-MM-DD ${state.formData.measure_time}`),
+                },
+            })
 
-            const { data } = await submitBloodPressureRecord(payload)
-            record.value = data
-            state.isRetaking = false
             await showDialog({ title: '提示', message: '提交成功' })
-        }
-
-        const handleRetake = () => {
-            state.isRetaking = true
-            record.value = null
-            state.imageList = []
             resetFormData()
+            await detailGet()
         }
 
         const handleConfirmRange = () => {
@@ -176,6 +195,11 @@ export const TaskDetailBloodPressure = defineComponent(
         const previewImage = () => {
             if (currentImage.value)
                 showImagePreview([currentImage.value])
+        }
+
+        const handleRetake = () => {
+            state.isRetaking = true
+            resetFormData()
         }
 
         onMounted(detailGet)
@@ -200,7 +224,10 @@ export const TaskDetailBloodPressure = defineComponent(
                                                             diastolicPressure={state.formData.diastolic_pressure}
                                                             descriptionText={DESCRIPTION_TEXT}
                                                             dateRangeText={dateRangeText.value}
+                                                            showGuide={showGuide.value}
                                                             guideTimeText={guideTimeText.value}
+                                                            guideAuthor={reviewData.value?.operator_name}
+                                                            guideText={reviewData.value?.review_content}
                                                             requestParams={chartRequestParams.value}
                                                             onOpenRangePicker={() => (state.rangePickerVisible = true)}
                                                         />
@@ -222,24 +249,26 @@ export const TaskDetailBloodPressure = defineComponent(
                                         }
                                     </section>
 
-                                    <div class={bem('footer')}>
-                                        {
-                                            isRecordedView.value
-                                                ? <button class={bem('submitButton')} type="button" onClick={handleRetake}>重新打卡</button>
-                                                : (
-                                                        <>
-                                                            <button class={bem('timeButton')} type="button" onClick={() => (state.timePickerVisible = true)}>
-                                                                <div>
-                                                                    <IconCustom icon="task/blood-time" style="margin-right: 8px" size={19} />
-                                                                    <span>{displayMeasureTime.value}</span>
-                                                                </div>
-                                                                <span class={bem('timeButtonArrow')} />
-                                                            </button>
-                                                            <button class={bem('submitButton')} type="button" onClick={handleSubmit}>提交</button>
-                                                        </>
-                                                    )
-                                        }
-                                    </div>
+                                    {
+                                        isRecordedView.value
+                                            ? (
+                                                    <div class={bem('footer')}>
+                                                        <button class={bem('submitButton')} type="button" onClick={handleRetake}>重新打卡</button>
+                                                    </div>
+                                                )
+                                            : (
+                                                    <div class={bem('footer')}>
+                                                        <button class={bem('timeButton')} type="button" onClick={() => (state.timePickerVisible = true)}>
+                                                            <div>
+                                                                <IconCustom icon="task/blood-time" style="margin-right: 8px" size={19} />
+                                                                <span>{displayMeasureTime.value}</span>
+                                                            </div>
+                                                            <span class={bem('timeButtonArrow')} />
+                                                        </button>
+                                                        <button class={bem('submitButton')} type="button" onClick={handleSubmit}>提交</button>
+                                                    </div>
+                                                )
+                                    }
 
                                     <GpmPopup show={state.editVisible} position="bottom" round onUpdate:show={show => (state.editVisible = show)}>
                                         <div class={bem('popup')}>

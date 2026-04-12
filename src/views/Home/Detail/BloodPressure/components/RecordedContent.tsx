@@ -2,7 +2,6 @@ import imageDoctorAvatar from '@src/assets/svg/avatar-doctor.svg'
 import { IndicatorTrendsChart } from '@src/components/IndicatorTrendsChart/index.tsx'
 import { getMetricTrendItems } from '@src/components/IndicatorTrendsChart/server.ts'
 import { createNamespace } from '@src/utils/create.ts'
-import { GUIDE_AUTHOR, GUIDE_ORGANIZATION, GUIDE_TEXT } from '../constants.ts'
 
 const [, bem] = createNamespace('TaskDetailBloodPressure')
 
@@ -11,7 +10,10 @@ interface RecordedContentProps {
     diastolicPressure: string
     descriptionText: string
     dateRangeText: string
-    guideTimeText: string
+    showGuide?: boolean
+    guideTimeText?: string
+    guideAuthor?: string
+    guideText?: string
     requestParams: Record<string, any>
     onOpenRangePicker: () => void
 }
@@ -55,20 +57,23 @@ export const RecordedContent = (props: RecordedContentProps) => (
             />
         </div>
 
-        <div class={bem('guideCard')}>
-            <div class={bem('guideHeader')}>
-                <span class={bem('guideTitle')}>健康指导</span>
-                <span class={bem('guideTime')}>{props.guideTimeText}</span>
-            </div>
-            <div class={bem('guideBody')}>
-                <img class={bem('guideAvatar')} src={imageDoctorAvatar} alt="医生头像" />
-                <div class={bem('guideInfo')}>
-                    <div class={bem('guideAuthor')}>{GUIDE_AUTHOR}</div>
-                    <div class={bem('guideOrganization')}>{GUIDE_ORGANIZATION}</div>
+        {
+            props.showGuide && (
+                <div class={bem('guideCard')}>
+                    <div class={bem('guideHeader')}>
+                        <span class={bem('guideTitle')}>健康指导</span>
+                        {props.guideTimeText ? <span class={bem('guideTime')}>{props.guideTimeText}</span> : null}
+                    </div>
+                    <div class={bem('guideBody')}>
+                        <img class={bem('guideAvatar')} src={imageDoctorAvatar} alt="医生头像" />
+                        <div class={bem('guideInfo')}>
+                            <div class={bem('guideAuthor')}>{props.guideAuthor || '个案管理师'}</div>
+                        </div>
+                    </div>
+                    <div class={bem('guideText')}>{props.guideText}</div>
                 </div>
-            </div>
-            <div class={bem('guideText')}>{GUIDE_TEXT}</div>
-        </div>
+            )
+        }
     </>
 )
 
