@@ -20,6 +20,7 @@ import {
     parseTimeValues,
 } from '@src/views/Home/Detail/BloodPressure/utils.ts'
 import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
+import { TASK_STATUS } from '@src/views/Home/dict.ts'
 import { IconCustom } from 'gupo-icons-vue3'
 import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
 import './styles.scss'
@@ -73,9 +74,8 @@ export const TaskDetailBloodPressure = defineComponent(
             },
         })
 
-        const resultData = computed<BloodPressureResultData | null>(() => detail.value?.task?.result_data || null)
         const reviewData = computed(() => detail.value?.review?.data || null)
-        const isRecordedView = computed(() => hasValueObject(resultData.value as Record<string, any> | null) && !state.isRetaking)
+        const isRecordedView = computed(() => detail.value?.status === TASK_STATUS.COMPLETED && !state.isRetaking)
         const showGuide = computed(() => hasValueObject(reviewData.value))
         const currentImage = computed(() => state.imageList[0]?.url || state.imageList[0]?.content || '')
         const displayMeasureTime = computed(() => state.formData.measure_time.slice(0, 5))
