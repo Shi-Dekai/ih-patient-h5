@@ -33,7 +33,7 @@ export default defineComponent(
                                 <div class="healthRemind-list">
                                     <GpmDataList
                                         request={getHealthyRemindList}
-                                        requestParams={{ template_id: v === '待办任务' ? 'a' : undefined }}
+                                        requestParams={{ template_id: v === '待办任务' ? '44c1e72c6e094639b946a3c3aceaf777,942335cec51b452b817c362da0f1f532' : undefined }}
                                         listItem={({ item }) => (
                                             <RemindCard
                                                 {...getRealData(item)}
