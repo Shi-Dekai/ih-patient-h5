@@ -1,0 +1,58 @@
+.communityArticles {
+    &-card {
+        padding: 13px 18px;
+        margin: $space4;
+        color: $colorText1;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: $boxShadow;
+
+        &-title {
+            margin-bottom: 5px;
+            font-size: $fontSizeContent;
+            line-height: 1.4;
+        }
+
+        &-time {
+            display: flex;
+            margin-bottom: 6px;
+            font-size: $fontSizeTips;
+            color: $colorText3;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        &-image {
+            width: 100%;
+            height: 176px;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+
+        &-footer {
+            display: flex;
+            margin-top: 6px;
+            font-size: $fontSizeTips;
+            color: #bac7d1;
+            align-items: center;
+            justify-content: space-between;
+
+            svg {
+                font-size: 15px;
+                fill: #e4e4e5;
+            }
+
+            em {
+                font-size: calc($fontSizeContent - 1px);
+                font-style: normal;
+                color: $colorText3;
+
+                &.active {
+                    svg {
+                        fill: #1de1bc;
+                    }
+                }
+            }
+        }
+    }
+}

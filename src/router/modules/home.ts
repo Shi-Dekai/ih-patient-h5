@@ -9,4 +9,6 @@ export default [
     { path: '/taskDetail/plan', name: 'TaskDetailPlan', meta: { title: '复查计划' }, component: () => import('@src/views/Home/Detail/Plan') },
     { path: '/healthProfile', name: 'HealthProfile', meta: { title: '健康画像' }, component: () => import('@src/views/HealthProfile') },
     { path: '/questionnaire', name: 'Questionnaire', meta: { title: '问卷' }, component: () => import('@src/views/Home/Detail/Questionnaire/utils') },
+    { path: '/community', name: 'Community', meta: { title: '社区' }, component: () => import('@src/views/Community') },
+    { path: '/community/detail', name: 'CommunityDetail', meta: { title: '社区-详情' }, component: () => import('@src/views/Community/Detail/Article') },
 ] as RouteRecordRaw[]

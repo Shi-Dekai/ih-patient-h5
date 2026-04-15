@@ -1,0 +1,43 @@
+.articleCenterDetail {
+    min-height: 100vh;
+    background-color: #fff;
+
+    &-poster {
+        width: 100%;
+
+        img {
+            width: 100%;
+            vertical-align: middle;
+        }
+    }
+
+    &-content {
+        padding: 16px 23px;
+
+        &-title {
+            font-size: $fontSizeTitle;
+            color: $colorText1;
+        }
+
+        &-des {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 7px 0 20px;
+            font-size: $fontSizeTips;
+            color: #999;
+        }
+
+        &-main {
+            font-size: $fontSizeContent;
+            line-height: 1.4;
+            word-break: break-all;
+
+            img {
+                max-width: 100%;
+                height: auto;
+                vertical-align: middle;
+            }
+        }
+    }
+}
