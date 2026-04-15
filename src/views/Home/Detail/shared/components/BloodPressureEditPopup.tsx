@@ -23,26 +23,14 @@ export const BloodPressureEditPopup = (props: BloodPressureEditPopupProps) => (
                 <div class={props.bem('popupValueCard')}>
                     <div class={props.bem('popupValueLabel')}>收缩压（高压）</div>
                     <div class={props.bem('popupValueInputWrap')}>
-                        <input
-                            class={props.bem('popupValueInput')}
-                            inputmode="numeric"
-                            type="number"
-                            value={props.systolicPressure}
-                            onInput={event => props.onSystolicChange(sanitizeIntegerInput(`${(event.target as HTMLInputElement).value || ''}`))}
-                        />
+                        <input class={props.bem('popupValueInput')} inputmode="numeric" type="number" value={props.systolicPressure} onInput={event => props.onSystolicChange(sanitizeIntegerInput(`${(event.target as HTMLInputElement).value || ''}`))} />
                         <span class={props.bem('popupValueUnit')}>mmHg</span>
                     </div>
                 </div>
                 <div class={props.bem('popupValueCard')}>
                     <div class={props.bem('popupValueLabel')}>舒张压（低压）</div>
                     <div class={props.bem('popupValueInputWrap')}>
-                        <input
-                            class={props.bem('popupValueInput')}
-                            inputmode="numeric"
-                            type="number"
-                            value={props.diastolicPressure}
-                            onInput={event => props.onDiastolicChange(sanitizeIntegerInput(`${(event.target as HTMLInputElement).value || ''}`))}
-                        />
+                        <input class={props.bem('popupValueInput')} inputmode="numeric" type="number" value={props.diastolicPressure} onInput={event => props.onDiastolicChange(sanitizeIntegerInput(`${(event.target as HTMLInputElement).value || ''}`))} />
                         <span class={props.bem('popupValueUnit')}>mmHg</span>
                     </div>
                 </div>

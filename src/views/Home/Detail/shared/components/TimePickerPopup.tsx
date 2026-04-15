@@ -30,12 +30,9 @@ export const TimePickerPopup = defineComponent(
                             show-toolbar={false}
                             columns-type={['hour', 'minute', 'second']}
                             formatter={(type, option) => {
-                                if (type === 'hour')
-                                    option.text += '时'
-                                if (type === 'minute')
-                                    option.text += '分'
-                                if (type === 'second')
-                                    option.text += '秒'
+                                if (type === 'hour') option.text += '时'
+                                if (type === 'minute') option.text += '分'
+                                if (type === 'second') option.text += '秒'
                                 return option
                             }}
                         />

@@ -7,6 +7,7 @@ export default [
     { path: '/taskDetail/bloodPressure', name: 'TaskDetailBloodPressure', meta: { title: '血压打卡' }, component: () => import('@src/views/Home/Detail/BloodPressure') },
     { path: '/taskDetail/bloodGlucose', name: 'TaskDetailBloodGlucose', meta: { title: '血糖打卡' }, component: () => import('@src/views/Home/Detail/BloodGlucose') },
     { path: '/taskDetail/waistline', name: 'TaskDetailWaistline', meta: { title: '腰围打卡' }, component: () => import('@src/views/Home/Detail/Waistline') },
+    { path: '/taskDetail/weight', name: 'TaskDetailWeight', meta: { title: '体重体脂打卡' }, component: () => import('@src/views/Home/Detail/Weight') },
     { path: '/taskDetail/plan', name: 'TaskDetailPlan', meta: { title: '复查计划' }, component: () => import('@src/views/Home/Detail/Plan') },
     { path: '/healthProfile', name: 'HealthProfile', meta: { title: '健康画像' }, component: () => import('@src/views/HealthProfile') },
     { path: '/questionnaire', name: 'Questionnaire', meta: { title: '问卷' }, component: () => import('@src/views/Home/Detail/Questionnaire/utils') },
