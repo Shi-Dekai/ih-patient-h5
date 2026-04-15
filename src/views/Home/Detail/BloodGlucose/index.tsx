@@ -1,6 +1,6 @@
 import type { GpmUploaderFileListItem } from '@src/components/UI'
 import { GpmListSelect } from '@gupo-mobile/ui'
-import { GpmButton, GpmLoading, GpmPicker, GpmPopup } from '@src/components/UI'
+import { GpmLoading, GpmPicker, GpmPopup } from '@src/components/UI'
 import { router } from '@src/router'
 import { showImagePreview } from '@src/utils'
 import { createNamespace } from '@src/utils/create.ts'
@@ -13,6 +13,8 @@ import { TimePickerPopup } from '@src/views/Home/Detail/BloodGlucose/components/
 import { BLOOD_GLUCOSE_TYPE_OPTIONS, DESCRIPTION_TEXT, RANGE_PRESET_OPTIONS } from '@src/views/Home/Detail/BloodGlucose/constants.ts'
 import { createMockRecognizeResult, formatTimeValues, getCurrentTimeValues, parseTimeValues } from '@src/views/Home/Detail/BloodGlucose/utils.ts'
 import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
+import { SingleValueEditPopup } from '@src/views/Home/Detail/shared/components/SingleValueEditPopup.tsx'
+import { hasValueObject } from '@src/views/Home/Detail/shared/utils/form.ts'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
 import { IconCustom } from 'gupo-icons-vue3'
 import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
@@ -27,7 +29,6 @@ const [name, bem] = createNamespace('TaskDetailBloodGlucose')
 
 const componentProps = {} as const
 const DEFAULT_TYPE_VALUE = 'all'
-const hasValueObject = (value?: Record<string, any> | null) => Boolean(value && Object.keys(value).length)
 
 const normalizeTypeValues = (values?: Array<string | number>) => {
     const current = Array.isArray(values) ? values.map(value => `${value}`) : []
@@ -261,33 +262,16 @@ export const TaskDetailBloodGlucose = defineComponent(
                                                 )
                                     }
 
-                                    <GpmPopup show={state.editVisible} position="bottom" round onUpdate:show={show => (state.editVisible = show)}>
-                                        <div class={bem('popup')}>
-                                            <div class={bem('popupHeader')}>
-                                                <span>{recordTitle.value}</span>
-                                                <button class={bem('popupClose')} type="button" onClick={() => (state.editVisible = false)}>×</button>
-                                            </div>
-                                            <div class={bem('popupSingleField')}>
-                                                <div class={bem('popupSingleInputWrap')}>
-                                                    <input
-                                                        class={bem('popupSingleInput')}
-                                                        inputmode="decimal"
-                                                        type="number"
-                                                        step="0.1"
-                                                        value={state.popupFormData.blood_glucose}
-                                                        onInput={(event) => {
-                                                            const nextValue = `${(event.target as HTMLInputElement).value || ''}`
-                                                            state.popupFormData.blood_glucose = nextValue
-                                                                .replace(/[^\d.]/g, '')
-                                                                .replace(/\.(?=.*\.)/g, '')
-                                                        }}
-                                                    />
-                                                    <span class={bem('popupSingleUnit')}>mmol/L</span>
-                                                </div>
-                                            </div>
-                                            <GpmButton class={bem('popupSubmit')} type="primary" onClick={handleSaveEdit}>保存</GpmButton>
-                                        </div>
-                                    </GpmPopup>
+                                    <SingleValueEditPopup
+                                        bem={bem}
+                                        show={state.editVisible}
+                                        title={recordTitle.value}
+                                        value={state.popupFormData.blood_glucose}
+                                        unit="mmol/L"
+                                        onValueChange={value => (state.popupFormData.blood_glucose = value)}
+                                        onClose={() => (state.editVisible = false)}
+                                        onSubmit={handleSaveEdit}
+                                    />
 
                                     <GpmPopup show={state.rangePickerVisible} position="bottom" round onUpdate:show={show => (state.rangePickerVisible = show)}>
                                         <div class={bem('pickerPopup')}>

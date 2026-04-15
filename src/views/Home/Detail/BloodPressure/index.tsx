@@ -1,6 +1,6 @@
 import type { GpmUploaderFileListItem } from '@src/components/UI'
 import type { PickerDateValue } from '@src/views/Home/Detail/BloodPressure/utils.ts'
-import { GpmButton, GpmDatePicker, GpmLoading, GpmPickerGroup, GpmPopup } from '@src/components/UI'
+import { GpmDatePicker, GpmLoading, GpmPickerGroup, GpmPopup } from '@src/components/UI'
 import { router } from '@src/router'
 import { showImagePreview } from '@src/utils'
 import { createNamespace } from '@src/utils/create.ts'
@@ -20,6 +20,8 @@ import {
     parseTimeValues,
 } from '@src/views/Home/Detail/BloodPressure/utils.ts'
 import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
+import { BloodPressureEditPopup } from '@src/views/Home/Detail/shared/components/BloodPressureEditPopup.tsx'
+import { hasValueObject } from '@src/views/Home/Detail/shared/utils/form.ts'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
 import { IconCustom } from 'gupo-icons-vue3'
 import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
@@ -35,8 +37,6 @@ interface BloodPressureResultData {
 const [name, bem] = createNamespace('TaskDetailBloodPressure')
 
 const componentProps = {} as const
-
-const hasValueObject = (value?: Record<string, any> | null) => Boolean(value && Object.keys(value).length)
 
 const normalizeResultData = (resultData?: BloodPressureResultData | null) => {
     const [systolicFromValue = '', diastolicFromValue = ''] = `${resultData?.bp_value || ''}`.split('/')
@@ -182,9 +182,8 @@ export const TaskDetailBloodPressure = defineComponent(
             const start = dayjs(formatPickerValue(state.range.startDate))
             const end = dayjs(formatPickerValue(state.range.endDate))
 
-            if (end.isBefore(start)) {
+            if (end.isBefore(start))
                 state.range.endDate = [...state.range.startDate] as PickerDateValue
-            }
 
             state.rangePickerVisible = false
         }
@@ -267,48 +266,16 @@ export const TaskDetailBloodPressure = defineComponent(
                                                 )
                                     }
 
-                                    <GpmPopup show={state.editVisible} position="bottom" round onUpdate:show={show => (state.editVisible = show)}>
-                                        <div class={bem('popup')}>
-                                            <div class={bem('popupHeader')}>
-                                                <span>血压记录</span>
-                                                <button class={bem('popupClose')} type="button" onClick={() => (state.editVisible = false)}>×</button>
-                                            </div>
-                                            <div class={bem('popupGrid')}>
-                                                <div class={bem('popupValueCard')}>
-                                                    <div class={bem('popupValueLabel')}>收缩压（高压）</div>
-                                                    <div class={bem('popupValueInputWrap')}>
-                                                        <input
-                                                            class={bem('popupValueInput')}
-                                                            inputmode="numeric"
-                                                            type="number"
-                                                            value={state.popupFormData.systolic_pressure}
-                                                            onInput={event => state.popupFormData.systolic_pressure = `${(event.target as HTMLInputElement).value || ''}`.replace(/\D/g, '')}
-                                                        />
-                                                        <span class={bem('popupValueUnit')}>mmHg</span>
-                                                    </div>
-                                                </div>
-                                                <div class={bem('popupValueCard')}>
-                                                    <div class={bem('popupValueLabel')}>舒张压（低压）</div>
-                                                    <div class={bem('popupValueInputWrap')}>
-                                                        <input
-                                                            class={bem('popupValueInput')}
-                                                            inputmode="numeric"
-                                                            type="number"
-                                                            value={state.popupFormData.diastolic_pressure}
-                                                            onInput={event => state.popupFormData.diastolic_pressure = `${(event.target as HTMLInputElement).value || ''}`.replace(/\D/g, '')}
-                                                        />
-                                                        <span class={bem('popupValueUnit')}>mmHg</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class={bem('popupTip')}>
-                                                <div class={bem('popupTipTitle')}>温馨提示</div>
-                                                <div>收缩压（高压）输入范围：40-220mmHg</div>
-                                                <div>舒张压（低压）输入范围：40-120mmHg</div>
-                                            </div>
-                                            <GpmButton class={bem('popupSubmit')} type="primary" onClick={handleSaveEdit}>保存</GpmButton>
-                                        </div>
-                                    </GpmPopup>
+                                    <BloodPressureEditPopup
+                                        bem={bem}
+                                        show={state.editVisible}
+                                        systolicPressure={state.popupFormData.systolic_pressure}
+                                        diastolicPressure={state.popupFormData.diastolic_pressure}
+                                        onSystolicChange={value => (state.popupFormData.systolic_pressure = value)}
+                                        onDiastolicChange={value => (state.popupFormData.diastolic_pressure = value)}
+                                        onClose={() => (state.editVisible = false)}
+                                        onSubmit={handleSaveEdit}
+                                    />
 
                                     <GpmPopup show={state.rangePickerVisible} position="bottom" round onUpdate:show={show => (state.rangePickerVisible = show)}>
                                         <GpmPickerGroup
@@ -318,8 +285,18 @@ export const TaskDetailBloodPressure = defineComponent(
                                             onConfirm={handleConfirmRange}
                                             onCancel={() => (state.rangePickerVisible = false)}
                                         >
-                                            <GpmDatePicker v-model={state.range.startDate} />
-                                            <GpmDatePicker v-model={state.range.endDate} minDate={rangeEndMinDate.value} />
+                                            <GpmDatePicker
+                                                v-model={state.range.startDate}
+                                                minDate={createPickerValue(dayjs().subtract(1, 'year'))}
+                                                maxDate={createPickerValue(dayjs())}
+                                                columnsType={['year', 'month', 'day']}
+                                            />
+                                            <GpmDatePicker
+                                                v-model={state.range.endDate}
+                                                minDate={createPickerValue(rangeEndMinDate.value)}
+                                                maxDate={createPickerValue(dayjs())}
+                                                columnsType={['year', 'month', 'day']}
+                                            />
                                         </GpmPickerGroup>
                                     </GpmPopup>
 

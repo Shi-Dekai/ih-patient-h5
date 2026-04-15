@@ -1,17 +1,4 @@
-export const getCurrentTimeValues = (): number[] => {
-    const now = new Date()
-    return [now.getHours(), now.getMinutes(), now.getSeconds()]
-}
-
-export const formatTimeValues = (values: number[]) => values.map(value => `${value}`.padStart(2, '0')).join(':')
-
-export const parseTimeValues = (time?: string) => {
-    if (!time)
-        return getCurrentTimeValues()
-
-    const [hour = 0, minute = 0, second = 0] = time.split(':').map(value => Number(value) || 0)
-    return [hour, minute, second]
-}
+export { formatTimeValues, getCurrentTimeValues, parseTimeValues } from '@src/views/Home/Detail/shared/utils/punchTime.ts'
 
 export const createMockRecognizeResult = () => ({
     blood_glucose: '6.8',

@@ -1,5 +1,5 @@
 import type { GpmUploaderFileListItem } from '@src/components/UI'
-import { GpmButton, GpmLoading, GpmPicker, GpmPopup } from '@src/components/UI'
+import { GpmLoading, GpmPicker, GpmPopup } from '@src/components/UI'
 import { router } from '@src/router'
 import { showImagePreview } from '@src/utils'
 import { createNamespace } from '@src/utils/create.ts'
@@ -7,6 +7,8 @@ import { showDialog } from '@src/utils/dialog.ts'
 import { dayjs } from '@src/utils/time.ts'
 import { showToast } from '@src/utils/toast.ts'
 import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
+import { SingleValueEditPopup } from '@src/views/Home/Detail/shared/components/SingleValueEditPopup.tsx'
+import { hasValueObject } from '@src/views/Home/Detail/shared/utils/form.ts'
 import { EditContent } from '@src/views/Home/Detail/Waistline/components/EditContent.tsx'
 import { RecordedContent } from '@src/views/Home/Detail/Waistline/components/RecordedContent.tsx'
 import { TimePickerPopup } from '@src/views/Home/Detail/Waistline/components/TimePickerPopup.tsx'
@@ -25,7 +27,6 @@ interface WaistlineResultData {
 const [name, bem] = createNamespace('TaskDetailWaistline')
 
 const componentProps = {} as const
-const hasValueObject = (value?: Record<string, any> | null) => Boolean(value && Object.keys(value).length)
 
 const normalizeResultData = (resultData?: WaistlineResultData | null) => ({
     waistline_value: `${resultData?.value ?? ''}`.trim(),
@@ -231,33 +232,16 @@ export const TaskDetailWaistline = defineComponent(
                                                 )
                                     }
 
-                                    <GpmPopup show={state.editVisible} position="bottom" round onUpdate:show={show => (state.editVisible = show)}>
-                                        <div class={bem('popup')}>
-                                            <div class={bem('popupHeader')}>
-                                                <span>{RECORD_TITLE}</span>
-                                                <button class={bem('popupClose')} type="button" onClick={() => (state.editVisible = false)}>×</button>
-                                            </div>
-                                            <div class={bem('popupSingleField')}>
-                                                <div class={bem('popupSingleInputWrap')}>
-                                                    <input
-                                                        class={bem('popupSingleInput')}
-                                                        inputmode="decimal"
-                                                        type="number"
-                                                        step="0.1"
-                                                        value={state.popupFormData.waistline_value}
-                                                        onInput={(event) => {
-                                                            const nextValue = `${(event.target as HTMLInputElement).value || ''}`
-                                                            state.popupFormData.waistline_value = nextValue
-                                                                .replace(/[^\d.]/g, '')
-                                                                .replace(/\.(?=.*\.)/g, '')
-                                                        }}
-                                                    />
-                                                    <span class={bem('popupSingleUnit')}>cm</span>
-                                                </div>
-                                            </div>
-                                            <GpmButton class={bem('popupSubmit')} type="primary" onClick={handleSaveEdit}>保存</GpmButton>
-                                        </div>
-                                    </GpmPopup>
+                                    <SingleValueEditPopup
+                                        bem={bem}
+                                        show={state.editVisible}
+                                        title={RECORD_TITLE}
+                                        value={state.popupFormData.waistline_value}
+                                        unit="cm"
+                                        onValueChange={value => (state.popupFormData.waistline_value = value)}
+                                        onClose={() => (state.editVisible = false)}
+                                        onSubmit={handleSaveEdit}
+                                    />
 
                                     <GpmPopup show={state.rangePickerVisible} position="bottom" round onUpdate:show={show => (state.rangePickerVisible = show)}>
                                         <div class={bem('pickerPopup')}>

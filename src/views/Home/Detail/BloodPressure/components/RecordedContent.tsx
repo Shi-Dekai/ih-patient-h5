@@ -1,7 +1,7 @@
-import imageDoctorAvatar from '@src/assets/svg/avatar-doctor.svg'
-import { IndicatorTrendsChart } from '@src/components/IndicatorTrendsChart/index.tsx'
-import { getMetricTrendItems } from '@src/components/IndicatorTrendsChart/server.ts'
 import { createNamespace } from '@src/utils/create.ts'
+import { DoubleMetricSummaryCard } from '@src/views/Home/Detail/shared/components/DoubleMetricSummaryCard.tsx'
+import { GuideCard } from '@src/views/Home/Detail/shared/components/GuideCard.tsx'
+import { TrendChartCard } from '@src/views/Home/Detail/shared/components/TrendChartCard.tsx'
 
 const [, bem] = createNamespace('TaskDetailBloodPressure')
 
@@ -20,59 +20,35 @@ interface RecordedContentProps {
 
 export const RecordedContent = (props: RecordedContentProps) => (
     <>
-        <div class={bem('summaryCard')}>
-            <div class={bem('summaryCardHeader')}>
-                <div class={bem('summaryCardTitle')}>
-                    <span class={bem('summaryRequired')}>*</span>
-                    <span>血压记录</span>
-                    <span class={bem('recordInfo')}>i</span>
-                </div>
-                <strong class={bem('summaryCardValue')}>
-                    {props.systolicPressure || '--'}
-                    /
-                    {props.diastolicPressure || '--'}
-                    <small>mmHg</small>
-                </strong>
-            </div>
-            <p class={bem('summaryCardText')}>{props.descriptionText}</p>
-        </div>
-
-        <div class={bem('chartCard')}>
-            <div class={bem('chartHeader')}>
-                <div class={bem('chartTitle')}>
-                    <span>血压</span>
-                    <small>mmHg</small>
-                </div>
-                <button class={bem('rangeButton')} type="button" onClick={props.onOpenRangePicker}>
-                    <span>{props.dateRangeText}</span>
-                    <span class={bem('rangeButtonArrow')} />
-                </button>
-            </div>
-            <IndicatorTrendsChart
-                group="血压"
-                name={['收缩压', '舒张压']}
-                type={['stlc_prs_rcd_stlc_prs', 'dtlc_prs_rcd_dtlc_prs']}
-                request={getMetricTrendItems}
-                requestParams={props.requestParams}
-            />
-        </div>
-
+        <DoubleMetricSummaryCard
+            bem={bem}
+            title="血压记录"
+            descriptionText={props.descriptionText}
+            leftValue={props.systolicPressure}
+            rightValue={props.diastolicPressure}
+            unit="mmHg"
+        />
+        <TrendChartCard
+            bem={bem}
+            title="血压"
+            unit="mmHg"
+            group="血压"
+            names={['收缩压', '舒张压']}
+            types={['stlc_prs_rcd_stlc_prs', 'dtlc_prs_rcd_dtlc_prs']}
+            requestParams={props.requestParams}
+            actions={[{ text: props.dateRangeText, onClick: props.onOpenRangePicker }]}
+        />
         {
-            props.showGuide && (
-                <div class={bem('guideCard')}>
-                    <div class={bem('guideHeader')}>
-                        <span class={bem('guideTitle')}>健康指导</span>
-                        {props.guideTimeText ? <span class={bem('guideTime')}>{props.guideTimeText}</span> : null}
-                    </div>
-                    <div class={bem('guideBody')}>
-                        <img class={bem('guideAvatar')} src={imageDoctorAvatar} alt="医生头像" />
-                        <div class={bem('guideInfo')}>
-                            <div class={bem('guideAuthor')}>{props.guideAuthor || '个案管理师'}</div>
-                        </div>
-                    </div>
-                    <div class={bem('guideText')}>{props.guideText || '-'}</div>
-                </div>
-            )
+            props.showGuide
+                ? (
+                        <GuideCard
+                            bem={bem}
+                            guideTimeText={props.guideTimeText}
+                            guideAuthor={props.guideAuthor}
+                            guideText={props.guideText}
+                        />
+                    )
+                : null
         }
     </>
 )
