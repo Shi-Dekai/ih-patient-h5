@@ -17,7 +17,7 @@ export const ManageProjectTaskCalendar = defineComponent(
 
         return () => (
             <div class={bem()}>
-                <TasksList showFilter timeStart={storeUser.manageInfo.base_date} timeEnd={storeUser.manageInfo.finish_time} />
+                <TasksList isPlanTime showFilter timeStart={storeUser.manageInfo.base_date} timeEnd={storeUser.manageInfo.finish_time} />
             </div>
         )
     },
