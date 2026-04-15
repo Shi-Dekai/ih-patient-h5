@@ -101,6 +101,8 @@ export const TasksList = defineComponent(
                                                                             router.push({ name: 'TaskDetailBloodPressure', query })
                                                                         } else if (item.biz_com_id === COMPONENT_TYPE.BG) {
                                                                             router.push({ name: 'TaskDetailBloodGlucose', query: { ...query, task_name: item.task_name } })
+                                                                        } else if (item.biz_com_id === COMPONENT_TYPE.WAISTLINE) {
+                                                                            router.push({ name: 'TaskDetailWaistline', query })
                                                                         } else if (item.biz_com_id?.includes('task:questionnaire')) {
                                                                             router.push({ name: 'TaskDetailQuestionnaire', query })
                                                                         } else {
