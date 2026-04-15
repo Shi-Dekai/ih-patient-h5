@@ -40,8 +40,11 @@ export const TaskDetailQuestionnaire = defineComponent(
         })
         return () => (
             <div class={bem(undefined, undefined, 'normalFlexWithTabs')}>
-                <IframeQuestionnaire v-if={questionnaire.value} url={`${window.location.search.includes('debug') ? 'http://192.168.6.116:39994' : ''}${questionnaire.value}`} />
-                <GpmEmpty v-else description="暂无数据" />
+                {
+                    questionnaire.value
+                        ? <IframeQuestionnaire url={`${window.location.search.includes('debug') ? 'http://192.168.6.116:39994' : ''}${questionnaire.value}`} />
+                        : <GpmEmpty v-else description="暂无数据" />
+                }
                 {/* <GpmTabs> */}
                 {/*    <GpmTab title="报告结果"> */}
                 {/*        <IframeQuestionnaire url={route.query.conclude_url} /> */}
