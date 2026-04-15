@@ -75,7 +75,7 @@ export const TaskDetailBloodPressure = defineComponent(
         })
 
         const reviewData = computed(() => detail.value?.review?.data || null)
-        const isRecordedView = computed(() => detail.value?.status === TASK_STATUS.COMPLETED && !state.isRetaking)
+        const isRecordedView = computed(() => detail.value?.task?.status === TASK_STATUS.COMPLETED && !state.isRetaking)
         const showGuide = computed(() => hasValueObject(reviewData.value))
         const currentImage = computed(() => state.imageList[0]?.url || state.imageList[0]?.content || '')
         const displayMeasureTime = computed(() => state.formData.measure_time.slice(0, 5))
@@ -118,14 +118,11 @@ export const TaskDetailBloodPressure = defineComponent(
 
         const detailGet = async () => {
             loading.value = true
-            try {
-                const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
-                detail.value = data
-                state.isRetaking = false
-                syncFormData(isRecordedView.value ? normalizeResultData(data?.task?.result_data) : undefined)
-            } finally {
-                loading.value = false
-            }
+            const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
+            loading.value = false
+            detail.value = data
+            state.isRetaking = false
+            syncFormData(isRecordedView.value ? normalizeResultData(data?.task?.result_data) : undefined)
         }
 
         const openEditPopup = () => {

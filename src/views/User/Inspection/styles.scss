@@ -1,6 +1,7 @@
 .userInspection {
     position: relative;
     height: 100vh;
+    background: #f6f6f6;
 
     &__timeRange {
         position: absolute;
@@ -16,9 +17,6 @@
 
     &__tabs {
         height: 100%;
-        display: flex;
-        flex-direction: column;
-        background: #f6f6f6;
 
         .van-tabs__nav {
             padding-right: 180px;

@@ -73,7 +73,7 @@ export const UserInspectionDetail = defineComponent(
                                         </div>
                                         <div class="detail-card__row">
                                             <span class="detail-card__label">医学影像</span>
-                                            <span class="detail-card__value">-</span>
+                                            <span class="detail-card__value">{examData.value?.exam_rpt_rslt_objct || '-'}</span>
                                         </div>
                                     </div>
                                 </div>

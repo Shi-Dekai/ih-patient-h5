@@ -6,7 +6,7 @@ import { GpmTab, GpmTabs } from '@src/components/UI'
 import { getRealData, handleButtonClick } from '@src/utils/config'
 import RemindCard from '@src/views/HealthRemind/components/RemindCard'
 import { getHealthyRemindList } from '@src/views/HealthRemind/server'
-import { defineComponent } from 'vue'
+import { defineComponent, ref } from 'vue'
 import './styles.scss'
 
 const componentProps = {} as const
@@ -15,10 +15,17 @@ type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
 export default defineComponent(
     (props: ComponentProps) => {
+        const readState = ref<Record<string, boolean>>({})
+
+        const isRead = (data: any) => Boolean(data?.isRead) || Boolean(data?.noticeId && readState.value[data.noticeId])
+
         const handleCardClick = (data: any) => {
-            if (data.click.trigger) {
-                data.isRead = true
-                if (data.click.type === 'api') {
+            if (data?.click?.trigger) {
+                if (data?.noticeId) {
+                    readState.value[data.noticeId] = true
+                }
+
+                if (data?.click?.type === 'api') {
                     commonRequest(data.click.request)
                 }
             }
@@ -34,13 +41,17 @@ export default defineComponent(
                                     <GpmDataList
                                         request={getHealthyRemindList}
                                         requestParams={{ template_id: v === '待办任务' ? '44c1e72c6e094639b946a3c3aceaf777,942335cec51b452b817c362da0f1f532' : undefined }}
-                                        listItem={({ item }) => (
-                                            <RemindCard
-                                                {...getRealData(item)}
-                                                onButtonClick={handleButtonClick}
-                                                onClick={handleCardClick}
-                                            />
-                                        )}
+                                        listItem={({ item }) => {
+                                            const cardData = getRealData(item)
+                                            return (
+                                                <RemindCard
+                                                    {...cardData}
+                                                    isRead={isRead(cardData)}
+                                                    onButtonClick={handleButtonClick}
+                                                    onClick={() => handleCardClick(cardData)}
+                                                />
+                                            )
+                                        }}
                                     />
                                 </div>
                             </GpmTab>

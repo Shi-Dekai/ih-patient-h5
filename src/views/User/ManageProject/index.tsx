@@ -44,11 +44,11 @@ export const UserManageProject = defineComponent(
                     {/*    <ManageProjectWeekReview /> */}
                     {/* </GpmTab> */}
                 </GpmTabs>
-                <GpmBottomButton buttons={[
-                    { text: '历史管理方案' },
-                    { text: '查看PDF管理报告' },
-                ]}
-                />
+                {/* <GpmBottomButton buttons={[ */}
+                {/*    { text: '历史管理方案' }, */}
+                {/*    { text: '查看PDF管理报告' }, */}
+                {/* ]} */}
+                {/* /> */}
             </div>
         )
     },

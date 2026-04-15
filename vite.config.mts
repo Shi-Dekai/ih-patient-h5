@@ -71,10 +71,11 @@ export default (configEnv: ConfigEnv): UserConfig => {
             // 本地跨域代理 https://cn.vitejs.dev/config/server-options.html#server-proxy
             proxy: {
                 '/std-patient-api': {
-                    // target: 'http://192.168.6.116:39994', // 淳安
-                    target: 'http://192.168.6.116:32562', // 长兴
+                    // target: 'http://192.168.6.116:39994/std-patient-api', // 淳安
+                    // target: 'http://192.168.6.116:32562/std-patient-api', // 长兴
+                    target: 'https://uat-api.group-ds.com/std-patient-api-cx', // 测试
                     changeOrigin: true,
-                    // rewrite: path => path.replace(/^\/std-patient-api, ''),
+                    rewrite: path => path.replace(/^\/std-patient-api/, ''),
                 },
             },
         },
