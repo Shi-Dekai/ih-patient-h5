@@ -42,6 +42,7 @@ export const TaskDetailPlan = defineComponent(
             nursing_record: '',
             nursing_images: [],
             revisit_items: '',
+            recommend_dept: '',
             treatment_items: [],
             treatment_record: '',
             treatment_images: [],
@@ -284,6 +285,13 @@ export const TaskDetailPlan = defineComponent(
                                                 placeholder="请输入"
                                                 inputAlign="right"
                                                 v-model={formData.revisit_items}
+                                            />
+                                            <GpmField
+                                                labelWidth="7em"
+                                                label="复诊科室："
+                                                placeholder="请输入"
+                                                inputAlign="right"
+                                                v-model={formData.recommend_dept}
                                             />
                                             <GpmField
                                                 labelWidth="7em"

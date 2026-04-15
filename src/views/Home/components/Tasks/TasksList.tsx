@@ -111,8 +111,7 @@ export const TasksList = defineComponent(
                                                                     <IconCustom icon="task/weight" />
                                                                     <GpmTitle size="content">
                                                                         {item.task_name}
-                                                                        ：
-                                                                        { item.remark || '-'}
+                                                                        { item.remark ? `：${item.remark}` : ''}
                                                                     </GpmTitle>
                                                                     {
                                                                         isFeatureDate(item.plan_time)
