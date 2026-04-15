@@ -113,9 +113,12 @@ export const TaskDetailPlan = defineComponent(
                     review_items: detail.value.instance?.runtime_params?.review_items?.filter(v => formData.ITEMS.includes(v.review_item_code)),
                     nursing_items: detail.value.instance?.runtime_params?.nursing_item_list?.filter(v => formData.ITEMS.includes(v.nursing_item_code)),
                     treatment_items: detail.value.instance?.runtime_params?.treatment_plan_items?.filter(v => formData.ITEMS.includes(v.treatment_item_code)),
+                    actual_medication: detail.value.instance?.runtime_params?.medicine?.filter(v => formData.ITEMS.includes(v.medicine_code)),
+
                     actual_review_time: `${formData.TIME.join(' ')}:00`,
                     actual_revisit_time: `${formData.TIME.join(' ')}:00`,
                     treatment_date: `${formData.TIME.join(' ')}:00`,
+                    actual_medication_time: `${formData.TIME.join(' ')}:00`,
 
                     nursing_images: formData.IMAGES.map(v => v.key),
                     nursing_images_url: formData.IMAGES.map(v => v.url),
@@ -331,6 +334,38 @@ export const TaskDetailPlan = defineComponent(
                                             <GpmField labelWidth="7em" v-model={formData.remarks} type="textarea" placeholder="用文字记录您的治疗计划" />
                                         </div>
                                     </GlobalCard>
+                                ) : COMPONENT_TYPE.MEDICATION === detail.value?.instance?.component_uuid ? (
+                                    <GlobalCard title="用药计划" border colorful>
+                                        <GpmCheckboxGroup v-model={formData.ITEMS} class={bem('list')}>
+                                            {
+                                                detail.value?.instance?.runtime_params?.medicine?.map(v => (
+                                                    <GpmCheckbox
+                                                        name={v.medicine_code}
+                                                        icon-size="20"
+                                                        label-position="left"
+                                                    >
+                                                        <div class={bem('list-item')}>
+                                                            <span><IconCustom size={24} icon="task/plan" /></span>
+                                                            <em>{ v.medicine_name }</em>
+                                                        </div>
+                                                    </GpmCheckbox>
+                                                ))
+                                            }
+                                        </GpmCheckboxGroup>
+                                        <div class={bem('form')}>
+                                            <GpmField
+                                                labelWidth="7em"
+                                                label="实际打卡时间："
+                                                modelValue={formData.TIME.join(' ')}
+                                                placeholder="请选择"
+                                                isLink
+                                                inputAlign="right"
+                                                readonly
+                                                clickable
+                                                onClick={() => showTimePicker()}
+                                            />
+                                        </div>
+                                    </GlobalCard>
                                 ) : <GpmEmpty description="暂无数据" />
                     }
                     <GpmBottomButton
@@ -383,6 +418,8 @@ export const TaskDetailPlan = defineComponent(
                     return detail.value?.task?.result_data?.actual_treatment_items?.map(v => ({ ...v, TEXT: v.treatment_item_name })) || []
                 } else if (detail.value?.instance?.component_uuid === COMPONENT_TYPE.REVISIT) {
                     return detail.value?.task?.result_data?.actual_revisit_items?.map(v => ({ ...v, TEXT: v.revisit_item_name })) || []
+                } else if (detail.value?.instance?.component_uuid === COMPONENT_TYPE.MEDICATION) {
+                    return detail.value?.task?.result_data?.actual_medication?.map(v => ({ ...v, TEXT: v.medicine_name })) || []
                 } else {
                     return []
                 }
@@ -411,6 +448,11 @@ export const TaskDetailPlan = defineComponent(
                         // { label: '相关诊断', value: detail.value?.task?.result_data?.actual_revisit_items?.map(v => v.revisit_item_name).join('、') || '-' },
                         { label: '实际复诊时间', value: detail.value?.task?.result_data?.actual_revisit_time },
                         { label: '备注', value: detail.value?.task?.result_data?.remarks || '-' },
+                    ]
+                } else if (detail.value?.instance?.component_uuid === COMPONENT_TYPE.MEDICATION) {
+                    return [
+                        // { label: '药品项目', value: detail.value?.task?.result_data?.actual_medication?.map(v => v.medicine_name).join('、') || '-' },
+                        { label: '实际打卡时间', value: detail.value?.task?.result_data?.actual_medication_time },
                     ]
                 } else {
                     return []
