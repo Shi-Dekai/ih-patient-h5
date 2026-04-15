@@ -52,6 +52,7 @@ export const UserInspection = defineComponent(
                 },
             })
         }
+        const tabsKey = ref(0)
 
         return () => (
             <div class={bem()}>
@@ -59,7 +60,7 @@ export const UserInspection = defineComponent(
                     <span>{dateText.value}</span>
                     <GpmIcon name="arrow-down" color="#333" class="g-ml-2" />
                 </div>
-                <GpmTabs class={bem('tabs')}>
+                <GpmTabs class={bem('tabs')} key={tabsKey.value}>
                     {tabs.map(tab => (
                         <GpmTab title={tab.title} name={tab.name} key={tab.name}>
                             <GpmDataList
@@ -119,6 +120,7 @@ export const UserInspection = defineComponent(
                             formData.value.report_start_date = formData.value.startDate?.join('-')
                             formData.value.report_end_date = formData.value.endDate?.join('-')
                             closeDatePopup()
+                            tabsKey.value += 1
                         }}
                         onCancel={() => closeDatePopup()}
                     >

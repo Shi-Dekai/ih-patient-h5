@@ -68,7 +68,7 @@ export const TaskDetailBloodGlucose = defineComponent(
         })
 
         const reviewData = computed(() => detail.value?.review?.data || null)
-        const isRecordedView = computed(() => detail.value?.status === TASK_STATUS.COMPLETED && !state.isRetaking)
+        const isRecordedView = computed(() => detail.value?.task?.status === TASK_STATUS.COMPLETED && !state.isRetaking)
         const showGuide = computed(() => hasValueObject(reviewData.value))
         const currentImage = computed(() => state.imageList[0]?.url || state.imageList[0]?.content || '')
         const displayMeasureTime = computed(() => state.formData.measure_time.slice(0, 5))
