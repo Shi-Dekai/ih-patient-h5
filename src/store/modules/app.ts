@@ -4,10 +4,10 @@ import { watchEffect } from 'vue'
 
 export const useStoreApp = defineStore('app', () => {
     const elderMode = useLocalStorage('elderMode', false)
-    const diseaseParams = {
+    const diseaseParams = useLocalStorage('disease', {
         disease_code: 'LUNG',
         scene_code: 'LUNGCANCER',
-    } as const
+    })
 
     const elderModeSet = async (value: boolean) => {
         elderMode.value = value
@@ -20,6 +20,7 @@ export const useStoreApp = defineStore('app', () => {
     return {
         elderMode,
         diseaseParams,
+        setDiseaseParams: data => diseaseParams.value = data,
         elderModeSet,
     }
 })
