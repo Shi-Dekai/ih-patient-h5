@@ -64,6 +64,10 @@ export const TaskDetailPlan = defineComponent(
             showOverlayLoadingToast()
             const { data } = await getPlanDetail(routeQuery)
             detail.value = data
+            if (COMPONENT_TYPE.REVISIT === detail.value?.instance?.component_uuid) {
+                formData.revisit_items = detail.value.instance?.runtime_params?.revisit_items || ''
+                formData.recommend_dept = detail.value.instance?.runtime_params?.recommend_dept || ''
+            }
             closeToast()
         }
         const validate = () => {
