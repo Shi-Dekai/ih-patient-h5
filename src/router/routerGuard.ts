@@ -8,10 +8,10 @@ import { isNavigationFailure } from 'vue-router'
 
 router.beforeEach(async (to) => {
     await initCrypto({ baseURLs: [import.meta.env.VITE_APP_API_URL], debug: import.meta.env.VITE_APP_GM_DEBUG as any, log: false }) // 支持传入数组适配多个后端接口的情况： { baseURLs: [APP_API_URL, /*...*/] }
+    const storeApp = useStoreApp()
+    const { disease_code, scene_code } = to.query
     if (!to.meta.whiteList) {
         const storeUser = useStoreUser()
-        const storeApp = useStoreApp()
-        const { disease_code, scene_code } = to.query
         if (disease_code && scene_code) {
             storeApp.setDiseaseParams({ disease_code, scene_code })
         }
