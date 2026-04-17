@@ -7,7 +7,7 @@ import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
 import { closeToast, showLoadingToast } from '@src/utils/toast.ts'
 import { EVALUATION_STATUS } from '@src/views/User/PersonalizedAssessment/dict.ts'
-import { createInstanceId, getEvaluationList, getEvaluationResult, getEvaluationSubmit, relatedInstanceId } from '@src/views/User/PersonalizedAssessment/server.ts'
+import { getEvaluationList, getEvaluationResult, getEvaluationSubmit, relatedInstanceId } from '@src/views/User/PersonalizedAssessment/server.ts'
 import { defineComponent } from 'vue'
 import './styles.scss'
 
@@ -21,11 +21,9 @@ export const UserPersonalizedAssessment = defineComponent(
     (props: ComponentProps) => {
         const handleQuestionSubmit = async (item: Evaluation) => {
             showLoadingToast()
-            const { data } = await createInstanceId({ component_uuid: item.biz_code })
-            await relatedInstanceId({ com_resource_id: data.instance_id })
-            const { data: dataSubmit } = await getEvaluationSubmit({ instance_id: data.instance_id })
+            const { data } = await getEvaluationSubmit({ instance_id: item.com_resource_id })
             closeToast()
-            router.push({ name: 'Questionnaire', query: { url: dataSubmit.answer_url } })
+            router.push({ name: 'Questionnaire', query: { url: data.answer_url } })
         }
         const handleQuestionResult = async (item: Evaluation) => {
             showLoadingToast()
