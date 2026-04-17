@@ -343,7 +343,7 @@ export const TaskDetailPlan = defineComponent(
                                                 onClick={() => showTimePicker()}
                                             />
                                             <GpmTitle icon="task/plan" size="content" text="备注说明" />
-                                            <GpmField labelWidth="7em" v-model={formData.remarks} type="textarea" placeholder="用文字记录您的治疗计划" />
+                                            <GpmField labelWidth="7em" v-model={formData.treatment_record} type="textarea" placeholder="用文字记录您的治疗计划" />
                                         </div>
                                     </GlobalCard>
                                 ) : COMPONENT_TYPE.MEDICATION === detail.value?.instance?.component_uuid ? (
