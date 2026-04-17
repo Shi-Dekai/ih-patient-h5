@@ -78,7 +78,7 @@ export const RecordedContent = (props: RecordedContentProps) => (
                             <div class={bem('guideAuthor')}>{props.guideAuthor || '个案管理师'}</div>
                         </div>
                     </div>
-                    <div class={bem('guideText')}>{props.guideText}</div>
+                    <div class={bem('guideText')}>{props.guideText || '-'}</div>
                 </div>
             )
         }

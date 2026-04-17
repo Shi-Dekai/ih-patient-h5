@@ -111,7 +111,10 @@ export const ChartLine = defineComponent({
          */
         const getChart = () => {
             myChart.value = markRaw(echarts.init(eChart.value))
-            myChart.value.setOption(getBaseOptions())
+            myChart.value.setOption(getBaseOptions(props.option?.series?.slice(-1)[0]?.itemStyle?.color), true)
+            if (props.option?.series?.length) {
+                myChart.value.setOption(props.option)
+            }
         }
         const resizeChart = () => {
             myChart.value.resize()
@@ -120,6 +123,7 @@ export const ChartLine = defineComponent({
         watch(
             () => props.option,
             () => {
+                if (!(myChart.value && props.option?.series?.length)) return
                 // @ts-expect-error any
                 myChart.value.setOption(getBaseOptions(props.option?.series?.slice(-1)[0]?.itemStyle?.color), true)
                 myChart.value.setOption(props.option)
@@ -136,6 +140,7 @@ export const ChartLine = defineComponent({
             },
             {
                 deep: true,
+                immediate: true,
             },
         )
         watch(
