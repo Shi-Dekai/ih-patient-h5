@@ -47,7 +47,7 @@ const pageLoading = ref(false)
 const chartsLoading = ref(false)
 const customPopupVisible = ref(false)
 const tabsOffsetTop = 62
-const activeRangeType = ref<typeof quickRanges[number]['value'] | 'custom'>('7')
+const activeRangeType = ref<typeof quickRanges[number]['value'] | 'custom'>(quickRanges[0].value)
 const pickerState = ref({
     startDate: createPickerValue(dayjs().subtract(6, 'day')),
     endDate: createPickerValue(dayjs()),
@@ -152,13 +152,6 @@ const setQuickRange = (value: typeof quickRanges[number]['value']) => {
 }
 
 const handleConfirmCustomRange = () => {
-    const start = dayjs(formatPickerValue(pickerState.value.startDate))
-    const end = dayjs(formatPickerValue(pickerState.value.endDate))
-
-    if (end.isBefore(start)) {
-        pickerState.value.endDate = [...pickerState.value.startDate]
-    }
-
     activeRangeType.value = 'custom'
     customPopupVisible.value = false
 }
@@ -302,6 +295,7 @@ onMounted(() => {
                                 </div>
                             </div>
                             <div v-if="chartDataMap[indicator.metric_id]?.length" :class="bem('chart')">
+                                <span v-show="false">{{ chartDataMap[indicator.metric_id].length }}</span>
                                 <ChartLine :option="buildChartOptions(indicator, chartDataMap[indicator.metric_id])" />
                             </div>
                             <div v-else :class="bem('cardEmpty')">

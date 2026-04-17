@@ -30,7 +30,7 @@ type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
 export const TasksList = defineComponent(
     (props: ComponentProps) => {
-        const filters = [{ label: '全部', value: '' }].concat(Object.keys(COMPONENT_TYPE.label).map(key => ({ label: COMPONENT_TYPE.label[key], value: key })))
+        const filters = [{ label: '全部', value: '' }].concat(Object.keys(COMPONENT_TYPE.label).map(key => ({ label: COMPONENT_TYPE.label[key], value: key }))).filter(v => ![COMPONENT_TYPE.FLOW_CONTRACT, COMPONENT_TYPE.FLOW_ARCHIVE, COMPONENT_TYPE.MONITOR_ARCHIVE].includes(v.value))
         const activeFilter = ref(filters[0].value)
 
         const tasks = ref<TaskList['list']>([])
@@ -115,8 +115,7 @@ export const TasksList = defineComponent(
                                                                     <IconCustom icon="task/weight" />
                                                                     <GpmTitle size="content">
                                                                         {item.task_name}
-                                                                        ：
-                                                                        { item.remark || '-'}
+                                                                        { item.remark ? `：${item.remark}` : ''}
                                                                     </GpmTitle>
                                                                     {
                                                                         isFeatureDate(item.plan_time)

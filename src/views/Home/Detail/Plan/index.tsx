@@ -42,6 +42,7 @@ export const TaskDetailPlan = defineComponent(
             nursing_record: '',
             nursing_images: [],
             revisit_items: '',
+            recommend_dept: '',
             treatment_items: [],
             treatment_record: '',
             treatment_images: [],
@@ -63,6 +64,10 @@ export const TaskDetailPlan = defineComponent(
             showOverlayLoadingToast()
             const { data } = await getPlanDetail(routeQuery)
             detail.value = data
+            if (COMPONENT_TYPE.REVISIT === detail.value?.instance?.component_uuid) {
+                formData.revisit_items = detail.value.instance?.runtime_params?.revisit_items || ''
+                formData.recommend_dept = detail.value.instance?.runtime_params?.recommend_dept || ''
+            }
             closeToast()
         }
         const validate = () => {
@@ -287,6 +292,13 @@ export const TaskDetailPlan = defineComponent(
                                             />
                                             <GpmField
                                                 labelWidth="7em"
+                                                label="复诊科室："
+                                                placeholder="请输入"
+                                                inputAlign="right"
+                                                v-model={formData.recommend_dept}
+                                            />
+                                            <GpmField
+                                                labelWidth="7em"
                                                 label="实际复诊时间："
                                                 modelValue={formData.TIME.join(' ')}
                                                 placeholder="请选择"
@@ -331,7 +343,7 @@ export const TaskDetailPlan = defineComponent(
                                                 onClick={() => showTimePicker()}
                                             />
                                             <GpmTitle icon="task/plan" size="content" text="备注说明" />
-                                            <GpmField labelWidth="7em" v-model={formData.remarks} type="textarea" placeholder="用文字记录您的治疗计划" />
+                                            <GpmField labelWidth="7em" v-model={formData.treatment_record} type="textarea" placeholder="用文字记录您的治疗计划" />
                                         </div>
                                     </GlobalCard>
                                 ) : COMPONENT_TYPE.MEDICATION === detail.value?.instance?.component_uuid ? (

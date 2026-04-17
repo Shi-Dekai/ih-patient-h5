@@ -145,7 +145,6 @@ export const IndicatorTrendsChart = defineComponent(
 
                 if (currentSequence !== requestSequence)
                     return
-
                 list.value = entries
             }
             finally {
