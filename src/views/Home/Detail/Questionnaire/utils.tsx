@@ -1,11 +1,13 @@
 import { GpmSkeleton } from '@src/components/UI'
 import { router } from '@src/router'
 import { defineComponent, nextTick, onMounted, onUnmounted, ref, shallowRef } from 'vue'
+import { useRoute } from 'vue-router'
 import './styles.scss'
 
 export const IframeQuestionnaire = defineComponent((props) => {
     const iframeRef = shallowRef()
     const iframeVisible = ref(false)
+    const route = useRoute()
 
     interface IframeMessageData {
         type: 'submit'
@@ -35,7 +37,7 @@ export const IframeQuestionnaire = defineComponent((props) => {
     return () => (
         <div class="iframeQuestionnaire">
             <GpmSkeleton loading={!iframeVisible.value} row={10} />
-            <iframe v-show={iframeVisible.value} src={decodeURIComponent(props.url)} class="iframeQuestionnaire-frame" ref={iframeRef}></iframe>
+            <iframe v-show={iframeVisible.value} src={decodeURIComponent(props.url || route.query.url)} class="iframeQuestionnaire-frame" ref={iframeRef}></iframe>
         </div>
     )
 }, { props: ['url'] })
