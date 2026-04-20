@@ -23,13 +23,13 @@ export const UserPersonalizedAssessment = defineComponent(
             showLoadingToast()
             const { data } = await getEvaluationSubmit({ instance_id: item.com_resource_id })
             closeToast()
-            router.push({ name: 'Questionnaire', query: { url: data.answer_url } })
+            router.push({ name: 'Questionnaire', query: { url: encodeURIComponent(data.answer_url) } })
         }
         const handleQuestionResult = async (item: Evaluation) => {
             showLoadingToast()
             const { data } = await getEvaluationResult({ instance_id: item.com_resource_id })
             closeToast()
-            router.push({ name: 'Questionnaire', query: { url: data.result_url } })
+            router.push({ name: 'Questionnaire', query: { url: encodeURIComponent(data.result_url) } })
         }
         return () => (
             <div class={bem()}>
