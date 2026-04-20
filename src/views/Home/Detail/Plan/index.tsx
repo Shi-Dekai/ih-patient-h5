@@ -41,8 +41,8 @@ export const TaskDetailPlan = defineComponent(
             nursing_items: [],
             nursing_record: '',
             nursing_images: [],
-            revisit_items: '',
-            recommend_dept: '',
+            revisit_result: '',
+            actual_recommend_dept: '',
             treatment_items: [],
             treatment_record: '',
             treatment_images: [],
@@ -65,8 +65,8 @@ export const TaskDetailPlan = defineComponent(
             const { data } = await getPlanDetail(routeQuery)
             detail.value = data
             if (COMPONENT_TYPE.REVISIT === detail.value?.instance?.component_uuid) {
-                formData.revisit_items = detail.value.instance?.runtime_params?.revisit_items || ''
-                formData.recommend_dept = detail.value.instance?.runtime_params?.recommend_dept || ''
+                formData.revisit_result = detail.value.instance?.runtime_params?.revisit_items || ''
+                formData.actual_recommend_dept = detail.value.instance?.runtime_params?.recommend_dept || ''
             }
             closeToast()
         }
@@ -86,7 +86,7 @@ export const TaskDetailPlan = defineComponent(
                     throw new ErrorToast('请选择护理执行时间')
                 }
             } else if (COMPONENT_TYPE.REVISIT === detail.value?.instance?.component_uuid) {
-                if (formData.revisit_items === '') {
+                if (formData.revisit_result === '') {
                     throw new ErrorToast('请输入相关诊断')
                 }
                 if (formData.TIME.length === 0) {
@@ -288,14 +288,14 @@ export const TaskDetailPlan = defineComponent(
                                                 label="相关诊断："
                                                 placeholder="请输入"
                                                 inputAlign="right"
-                                                v-model={formData.revisit_items}
+                                                v-model={formData.revisit_result}
                                             />
                                             <GpmField
                                                 labelWidth="7em"
                                                 label="复诊科室："
                                                 placeholder="请输入"
                                                 inputAlign="right"
-                                                v-model={formData.recommend_dept}
+                                                v-model={formData.actual_recommend_dept}
                                             />
                                             <GpmField
                                                 labelWidth="7em"
