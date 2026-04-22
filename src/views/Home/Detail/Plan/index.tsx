@@ -309,7 +309,7 @@ export const TaskDetailPlan = defineComponent(
                                                 onClick={() => showTimePicker()}
                                             />
                                             <GpmTitle icon="task/plan" size="content" text="备注说明" />
-                                            <GpmField labelWidth="7em" v-model={formData.remarks} type="textarea" placeholder="用文字记录您的复诊计划" />
+                                            <GpmField labelWidth="7em" v-model={formData.revisit_result} type="textarea" placeholder="用文字记录您的复诊计划" />
                                         </div>
                                     </GlobalCard>
                                 ) : COMPONENT_TYPE.TREATMENT === detail.value?.instance?.component_uuid ? (
@@ -458,8 +458,9 @@ export const TaskDetailPlan = defineComponent(
                 } else if (detail.value?.instance?.component_uuid === COMPONENT_TYPE.REVISIT) {
                     return [
                         // { label: '相关诊断', value: detail.value?.task?.result_data?.actual_revisit_items?.map(v => v.revisit_item_name).join('、') || '-' },
+                        { label: '复诊科室', value: `${detail.value?.task?.result_data?.actual_recommend_dept}` },
                         { label: '实际复诊时间', value: detail.value?.task?.result_data?.actual_revisit_time },
-                        { label: '备注', value: detail.value?.task?.result_data?.remarks || '-' },
+                        { label: '备注', value: detail.value?.task?.result_data?.revisit_result || '-' },
                     ]
                 } else if (detail.value?.instance?.component_uuid === COMPONENT_TYPE.MEDICATION) {
                     return [
@@ -493,7 +494,7 @@ export const TaskDetailPlan = defineComponent(
                                             >
                                                 <div class={bem('list-item')}>
                                                     <span><IconCustom size={24} icon="task/plan" /></span>
-                                                    <em>{ v.TEXT }</em>
+                                                    <em>{ v.TEXT || '-' }</em>
                                                 </div>
                                             </GpmRadio>
                                         ))
@@ -503,7 +504,7 @@ export const TaskDetailPlan = defineComponent(
                         }
                         <div class={bem('form')}>
                             {
-                                fields.value.map(v => <GpmField labelWidth="7em" inputAlign="right" readonly modelValue={v.value || '-'} label={v.label} placeholder="暂无描述" />)
+                                fields.value.map(v => <GpmField autosize type="textarea" labelWidth="7em" inputAlign="right" readonly modelValue={v.value || '-'} label={v.label} placeholder="暂无描述" />)
                             }
                             {
                                 detail.value?.task?.status === TASK_STATUS.DELETE && (
