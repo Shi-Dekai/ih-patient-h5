@@ -45,7 +45,7 @@ export const ManageProjectManageObjective = defineComponent(
                                         </td>
                                         <td>
                                             需
-                                            <span class="colorError">{item.target_change_val}</span>
+                                            <span class="colorError">{item.target_change_val || '-'}</span>
                                         </td>
                                     </tr>
                                 ),
