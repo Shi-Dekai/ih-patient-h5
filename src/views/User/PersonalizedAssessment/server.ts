@@ -38,7 +38,7 @@ export const getEvaluationSubmit = (data: any) =>
 export const getEvaluationResult = (data: any) =>
     taskComponentApi<{ result_url: string }>({
         url: '/v1/ecom/instance/result',
-        method: 'post',
+        method: 'get',
         data,
     })
 
