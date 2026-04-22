@@ -429,7 +429,8 @@ export const TaskDetailPlan = defineComponent(
                 } else if (detail.value?.instance?.component_uuid === COMPONENT_TYPE.TREATMENT) {
                     return detail.value?.task?.result_data?.actual_treatment_items?.map(v => ({ ...v, TEXT: v.treatment_item_name })) || []
                 } else if (detail.value?.instance?.component_uuid === COMPONENT_TYPE.REVISIT) {
-                    return detail.value?.task?.result_data?.actual_revisit_items?.map(v => ({ ...v, TEXT: v.revisit_item_name })) || []
+                    // return detail.value?.task?.result_data?.actual_revisit_items?.map(v => ({ ...v, TEXT: v.revisit_item_name })) || [{TEXT: detail.value?.task?.result_data?.result_data}]
+                    return [{ TEXT: detail.value?.task?.result_data?.revisit_result }]
                 } else if (detail.value?.instance?.component_uuid === COMPONENT_TYPE.MEDICATION) {
                     return detail.value?.task?.result_data?.actual_medication?.map(v => ({ ...v, TEXT: v.medicine_name })) || []
                 } else {
