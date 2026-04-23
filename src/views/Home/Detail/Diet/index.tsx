@@ -18,6 +18,7 @@ import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/se
 import { TimePickerPopup } from '@src/views/Home/Detail/shared/components/TimePickerPopup.tsx'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
 import { getRecipeList, uploadBase64 } from '@src/views/Home/server.ts'
+import { IconCustom } from 'gupo-icons-vue3'
 import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
 import { normalizeRecommendFoods, recommendFoodIconMap } from './recommend'
 import './styles.scss'
@@ -38,16 +39,25 @@ interface FoodSelectOption {
     protein?: number | string
     fat?: number | string
     carbohydrates?: number | string
+    introduction?: string
 }
 
 interface IngredientListItem {
     id?: string | number
     code?: string | number
     name?: string
+    introduction?: string
     pic_address?: string
     pic_view_address?: string
     type?: number | string
     type_name?: string
+    category_id?: number | string
+    classfiy_name?: string
+    recipe_category?: {
+        id?: number | string
+        name?: string
+    }
+    food_recipes_type?: string
     weight?: number | string
     weight_unit?: string
     unit_name?: string
@@ -119,8 +129,8 @@ const normalizeFoodOptions = (runtimeParams?: Record<string, any>) => {
             categoryId: item?.recipe_category?.id || item?.category_id || item?.type,
             categoryName: `${item?.recipe_category?.name || item?.category_name || item?.type_name || ''}`.trim(),
             recipeType: `${item?.food_recipes_type || item?.recipe_type || item?.type_code || item?.type || ''}`.trim(),
-            defaultQuantity: `${getValueByKeys(item, ['weight', 'amount', 'quantity', 'count']) || ''}`.trim(),
-            defaultUnit: `${getValueByKeys(item, ['unit_name', 'weight_unit', 'unit', 'count_unit']) || ''}`.trim(),
+            defaultQuantity: '1',
+            defaultUnit: `${getValueByKeys(item, ['unit_name', 'unit', 'count_unit', 'weight_unit']) || ''}`.trim(),
             calorie: item?.calorie,
             protein: item?.protein,
             fat: item?.fat,
@@ -152,12 +162,14 @@ const normalizeIngredientRows = (rows?: IngredientListItem[]) => {
             value: `${item?.code || item?.id || index + 1}`,
             code: `${item?.code || item?.id || index + 1}`,
             id: `${item?.id || item?.code || index + 1}`,
-            desc: formatIngredientDesc(item),
-            image: `${item?.pic_view_address || ''}`.trim(),
-            categoryId: item?.type,
-            categoryName: `${item?.type_name || ''}`.trim(),
-            defaultQuantity: `${item?.weight ?? ''}`.trim(),
-            defaultUnit: `${item?.unit_name || item?.weight_unit || 'g' || ''}`.trim(),
+            desc: `${item?.introduction || formatIngredientDesc(item) || ''}`.trim(),
+            image: `${item?.pic_view_address || item?.pic_address || ''}`.trim(),
+            categoryId: item?.recipe_category?.id || item?.category_id || item?.type,
+            categoryName: `${item?.recipe_category?.name || item?.classfiy_name || item?.type_name || ''}`.trim(),
+            introduction: `${item?.introduction || ''}`.trim(),
+            recipeType: `${item?.food_recipes_type || 'recipe'}`.trim(),
+            defaultQuantity: '1',
+            defaultUnit: `${item?.unit || item?.unit_name || item?.weight_unit || '份' || ''}`.trim(),
             calorie: item?.calorie,
             protein: item?.protein,
             fat: item?.fat,
@@ -229,7 +241,6 @@ export const TaskDetailDiet = defineComponent(
             editingFoodIndex: -1,
             quantityEditingIndex: -1,
             quantityInput: '',
-            unitInput: '',
             ingredientOptions: [] as FoodSelectOption[],
             formData: {
                 selectedFoods: [] as SelectedFoodItem[],
@@ -262,7 +273,6 @@ export const TaskDetailDiet = defineComponent(
             state.editingFoodIndex = -1
             state.quantityEditingIndex = -1
             state.quantityInput = ''
-            state.unitInput = ''
         }
 
         const loadIngredientOptions = async () => {
@@ -271,7 +281,7 @@ export const TaskDetailDiet = defineComponent(
 
             state.ingredientLoading = true
             try {
-                const res = await getRecipeList({ page_number: 1, page_size: 99999 })
+                const res = await getRecipeList({ page_number: 1, page_size: 99 })
                 state.ingredientOptions = normalizeIngredientRows(res?.data?.rows)
                 ingredientLoaded.value = true
             }
@@ -306,7 +316,6 @@ export const TaskDetailDiet = defineComponent(
 
             state.quantityEditingIndex = foodIndex
             state.quantityInput = currentFood.quantity || ''
-            state.unitInput = currentFood.unit || ''
             state.quantityPopupVisible = true
         }
 
@@ -314,7 +323,6 @@ export const TaskDetailDiet = defineComponent(
             state.quantityPopupVisible = false
             state.quantityEditingIndex = -1
             state.quantityInput = ''
-            state.unitInput = ''
         }
 
         const detailGet = async () => {
@@ -355,7 +363,15 @@ export const TaskDetailDiet = defineComponent(
             if (state.editingFoodIndex > -1) {
                 const duplicateIndex = state.formData.selectedFoods.findIndex((item, index) => item.value === currentOption.value && index !== state.editingFoodIndex)
                 if (duplicateIndex > -1) {
-                    showToast({ message: '该食谱已添加，请直接编辑数量' })
+                    const duplicateFood = state.formData.selectedFoods[duplicateIndex]
+                    const nextQuantity = (toNumber(duplicateFood?.quantity) ?? 1) + 1
+                    state.formData.selectedFoods.splice(duplicateIndex, 1, {
+                        ...duplicateFood,
+                        quantity: `${nextQuantity}`,
+                    })
+                    state.formData.selectedFoods.splice(state.editingFoodIndex, 1)
+                    showToast({ message: '已合并到已有食谱，份数+1' })
+                    closeFoodPopup()
                     return
                 }
 
@@ -369,7 +385,13 @@ export const TaskDetailDiet = defineComponent(
             else {
                 const duplicateIndex = state.formData.selectedFoods.findIndex(item => item.value === currentOption.value)
                 if (duplicateIndex > -1) {
-                    showToast({ message: '该食谱已添加，请直接编辑数量' })
+                    const duplicateFood = state.formData.selectedFoods[duplicateIndex]
+                    const nextQuantity = (toNumber(duplicateFood?.quantity) ?? 1) + 1
+                    state.formData.selectedFoods.splice(duplicateIndex, 1, {
+                        ...duplicateFood,
+                        quantity: `${nextQuantity}`,
+                    })
+                    showToast({ message: '已增加1份' })
                     closeFoodPopup()
                     return
                 }
@@ -455,10 +477,10 @@ export const TaskDetailDiet = defineComponent(
 
         const handleSaveQuantity = () => {
             const quantity = state.quantityInput.trim()
-            const unit = state.unitInput.trim()
+            const quantityNumber = toNumber(quantity)
 
-            if (!quantity) {
-                showToast({ message: '请输入数量' })
+            if (!quantity || quantityNumber === undefined || quantityNumber < 1 || !Number.isInteger(quantityNumber)) {
+                showToast({ message: '请输入大于等于1的整数份数' })
                 return
             }
 
@@ -467,8 +489,7 @@ export const TaskDetailDiet = defineComponent(
 
             state.formData.selectedFoods[state.quantityEditingIndex] = {
                 ...state.formData.selectedFoods[state.quantityEditingIndex],
-                quantity,
-                unit: unit || '份',
+                quantity: `${quantityNumber}`,
             }
             closeQuantityPopup()
         }
@@ -501,28 +522,31 @@ export const TaskDetailDiet = defineComponent(
                 const protein = toNumber(item.protein)
                 const fat = toNumber(item.fat)
                 const carbohydrates = toNumber(item.carbohydrates)
+                const foodRecipesId = toNumber(item.id)
+                const categoryId = toNumber(item.categoryId)
+                const actualCalorie = calorie !== undefined ? Number((calorie * quantity).toFixed(2)) : undefined
 
                 return {
-                    quantity: item.quantity,
-                    ...(calorie !== undefined ? { actual_calorie: Number((calorie * (quantity || 1)).toFixed(2)) } : {}),
-                    ...(toNumber(item.id || item.value) !== undefined ? { food_recipes_id: toNumber(item.id || item.value) } : {}),
-                    ...(item.categoryId || item.categoryName
+                    ...(foodRecipesId !== undefined ? { food_recipes_id: foodRecipesId } : {}),
+                    food_recipes_uuid: `${item.code || ''}`.trim(),
+                    ...(item.categoryName || categoryId !== undefined
                         ? {
                                 recipe_category: {
-                                    ...(toNumber(item.categoryId) !== undefined ? { id: toNumber(item.categoryId) } : {}),
+                                    ...(categoryId !== undefined ? { id: categoryId } : {}),
                                     ...(item.categoryName ? { name: item.categoryName } : {}),
                                 },
                             }
                         : {}),
-                    ...(fat !== undefined ? { food_recipes_fat: fat } : {}),
-                    food_recipes_desc: item.desc || null,
+                    food_recipes_type: `${item.recipeType || 'recipe'}`.trim(),
                     food_recipes_name: item.text,
-                    ...(item.recipeType ? { food_recipes_type: item.recipeType } : {}),
+                    food_recipes_desc: item.introduction || item.desc || null,
                     food_recipes_unit: item.unit || '',
-                    food_recipes_uuid: `${item.code || item.value || ''}`.trim(),
                     ...(calorie !== undefined ? { food_recipes_calorie: calorie } : {}),
                     ...(protein !== undefined ? { food_recipes_protein: protein } : {}),
+                    ...(fat !== undefined ? { food_recipes_fat: fat } : {}),
                     ...(carbohydrates !== undefined ? { food_recipes_carbohydrates: carbohydrates } : {}),
+                    quantity: item.quantity,
+                    ...(actualCalorie !== undefined ? { actual_calorie: actualCalorie } : {}),
                 }
             })
 
@@ -612,7 +636,20 @@ export const TaskDetailDiet = defineComponent(
                                                                         </div>
                                                                         <div class={bem('foodCardContent')}>
                                                                             <div class={bem('foodCardTop')}>
-                                                                                <div class={bem('foodCardTitle')}>{food.text}</div>
+                                                                                <div class={bem('foodCardTitleRow')}>
+                                                                                    <div class={bem('foodCardTitle')}>{food.text}</div>
+                                                                                    <span class={bem('foodCardAmount')}>{`x${food.quantity}${food.unit}`}</span>
+                                                                                    <button
+                                                                                        class={bem('foodCardEdit')}
+                                                                                        type="button"
+                                                                                        onClick={(event) => {
+                                                                                            event.stopPropagation()
+                                                                                            openQuantityPopup(index)
+                                                                                        }}
+                                                                                    >
+                                                                                        <img class={bem('foodCardEditIcon')} src={imageEdit} alt="编辑数量" />
+                                                                                    </button>
+                                                                                </div>
                                                                                 <button
                                                                                     class={bem('foodCardDelete')}
                                                                                     type="button"
@@ -625,22 +662,6 @@ export const TaskDetailDiet = defineComponent(
                                                                                 </button>
                                                                             </div>
                                                                             <div class={bem('foodCardDesc')}>{food.desc || '已添加到本次饮食打卡'}</div>
-                                                                            <div class={bem('foodCardMeta')}>
-                                                                                <span class={bem('foodCardAmount')}>
-                                                                                    {food.quantity}
-                                                                                    {food.unit}
-                                                                                </span>
-                                                                                <button
-                                                                                    class={bem('foodCardEdit')}
-                                                                                    type="button"
-                                                                                    onClick={(event) => {
-                                                                                        event.stopPropagation()
-                                                                                        openQuantityPopup(index)
-                                                                                    }}
-                                                                                >
-                                                                                    <img class={bem('foodCardEditIcon')} src={imageEdit} alt="编辑数量" />
-                                                                                </button>
-                                                                            </div>
                                                                         </div>
                                                                     </button>
                                                                 ))
@@ -717,7 +738,7 @@ export const TaskDetailDiet = defineComponent(
                                         <div class={bem('footerInner')}>
                                             <button class={bem('timeButton')} type="button" onClick={() => (state.timePickerVisible = true)}>
                                                 <div class={bem('timeButtonContent')}>
-                                                    <img class={bem('timeIcon')} src={foodType04} alt="" />
+                                                    <IconCustom icon="task/blood-time" style="margin-right: 8px" size={19} />
                                                     <span>{displayMeasureTime.value}</span>
                                                 </div>
                                                 <span class={bem('timeButtonArrow')} />
@@ -811,23 +832,11 @@ export const TaskDetailDiet = defineComponent(
                                                         class={bem('quantityInput')}
                                                         value={state.quantityInput}
                                                         type="number"
-                                                        min="0"
-                                                        step="0.1"
+                                                        min="1"
+                                                        step="1"
                                                         placeholder="请输入数量"
                                                         onInput={(event) => {
                                                             state.quantityInput = (event.target as HTMLInputElement).value
-                                                        }}
-                                                    />
-                                                </div>
-                                                <div class={bem('quantityField')}>
-                                                    <span class={bem('quantityLabel')}>单位</span>
-                                                    <input
-                                                        class={bem('quantityInput')}
-                                                        value={state.unitInput}
-                                                        maxlength={10}
-                                                        placeholder="请输入单位"
-                                                        onInput={(event) => {
-                                                            state.unitInput = (event.target as HTMLInputElement).value
                                                         }}
                                                     />
                                                 </div>

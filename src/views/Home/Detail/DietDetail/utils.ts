@@ -160,7 +160,7 @@ const buildAmountText = (item: Record<string, any>, index = 0) => {
         return `${quantity}`.trim()
 
     const count = pickValue([item], ['count', 'quantity', 'amount', 'num'])
-    const unit = pickValue([item], ['unit', 'portion_unit', 'count_unit'])
+    const unit = pickValue([item], ['unit', 'food_recipes_unit', 'portion_unit', 'count_unit'])
     if (hasValue(count) || hasValue(unit))
         return `x${count ?? ''}${unit ?? ''}`.trim()
 
@@ -168,19 +168,20 @@ const buildAmountText = (item: Record<string, any>, index = 0) => {
 }
 
 const buildFoodDesc = (item: Record<string, any>) => {
-    const kcal = toNumber(pickValue([item], ['kcal', 'energy', 'calorie', 'energy_kcal']))
+    const kcal = toNumber(pickValue([item], ['kcal', 'energy', 'calorie', 'food_recipes_calorie', 'energy_kcal']))
     if (kcal !== undefined) {
         const unit = `${pickValue([item], ['desc_prefix', 'energy_prefix']) || '每份'}`.trim()
         return `${unit}${formatDecimal(kcal)}kcal`
     }
 
-    const desc = pickValue([item], ['desc', 'food_desc', 'energy_desc', 'remark'])
+    const desc = pickValue([item], ['desc', 'food_recipes_desc', 'food_desc', 'energy_desc', 'remark'])
     return `${desc || ''}`.trim()
 }
 
 const normalizeFoods = (detail: any): DietFoodItem[] => {
     const resultData = detail?.task?.result_data || {}
     const listSource = [
+        resultData.food_recipe_list,
         resultData.food_list,
         resultData.foods,
         resultData.dish_list,
@@ -191,10 +192,10 @@ const normalizeFoods = (detail: any): DietFoodItem[] => {
 
     const foods = toArray<Record<string, any>>(listSource)
         .map((item, index) => ({
-            title: `${pickValue([item], ['title', 'food_name', 'dish_name', 'name', 'text']) || ''}`.trim(),
+            title: `${pickValue([item], ['title', 'food_recipes_name', 'food_name', 'dish_name', 'name', 'text']) || ''}`.trim(),
             amountText: buildAmountText(item, index),
             desc: buildFoodDesc(item),
-            image: `${pickValue([item], ['image', 'img', 'pic', 'cover', 'food_image', 'dish_image']) || ingredientDefault}`.trim(),
+            image: `${pickValue([item], ['image', 'img', 'pic', 'cover', 'food_image', 'dish_image', 'pic_view_address']) || ingredientDefault}`.trim(),
         }))
         .filter(item => item.title)
 
