@@ -1,13 +1,6 @@
 import type { GpmUploaderFileListItem } from '@src/components/UI'
-import imageCamera from '@src/assets/home/blood-camera.png'
-import imageEdit from '@src/assets/svg/task/blood-edit.svg'
-import foodType04 from '@src/assets/task/food-type_04.png'
-import ingredientAdd from '@src/assets/task/ingredient-add.png'
-import ingredientDefault from '@src/assets/task/ingredient-default.png'
-import ingredientDishLibrary from '@src/assets/task/ingredient-dish-library.png'
-import ingredientExplain from '@src/assets/task/ingredient-explain.png'
-import ingredientReplace from '@src/assets/task/ingredient-replace.png'
-import { GpmLoading, GpmPopup } from '@src/components/UI'
+import type { FoodSelectOption, IngredientListItem, SelectedFoodItem, UploadedImageResult } from './types'
+import { GpmLoading } from '@src/components/UI'
 import { router } from '@src/router'
 import { showImagePreview } from '@src/utils'
 import { createNamespace } from '@src/utils/create.ts'
@@ -18,65 +11,14 @@ import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/se
 import { TimePickerPopup } from '@src/views/Home/Detail/shared/components/TimePickerPopup.tsx'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
 import { getRecipeList, uploadBase64 } from '@src/views/Home/server.ts'
-import { IconCustom } from 'gupo-icons-vue3'
 import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
-import { normalizeRecommendFoods, recommendFoodIconMap } from './recommend'
+import { DietFooter } from './components/DietFooter'
+import { DietFormSection } from './components/DietFormSection'
+import { FoodSelectPopup } from './components/FoodSelectPopup'
+import { QuantityEditPopup } from './components/QuantityEditPopup'
+import { RecommendSection } from './components/RecommendSection'
+import { normalizeRecommendFoods } from './recommend'
 import './styles.scss'
-
-interface FoodSelectOption {
-    text: string
-    value: string
-    desc?: string
-    image?: string
-    code?: string
-    id?: string
-    categoryId?: number | string
-    categoryName?: string
-    recipeType?: string
-    defaultQuantity?: string
-    defaultUnit?: string
-    calorie?: number | string
-    protein?: number | string
-    fat?: number | string
-    carbohydrates?: number | string
-    introduction?: string
-}
-
-interface IngredientListItem {
-    id?: string | number
-    code?: string | number
-    name?: string
-    introduction?: string
-    pic_address?: string
-    pic_view_address?: string
-    type?: number | string
-    type_name?: string
-    category_id?: number | string
-    classfiy_name?: string
-    recipe_category?: {
-        id?: number | string
-        name?: string
-    }
-    food_recipes_type?: string
-    weight?: number | string
-    weight_unit?: string
-    unit_name?: string
-    calorie?: number | string
-    protein?: number | string
-    fat?: number | string
-    carbohydrates?: number | string
-}
-
-interface SelectedFoodItem extends FoodSelectOption {
-    quantity: string
-    unit: string
-}
-
-interface UploadedImageResult {
-    file_id?: string | number
-    file_path: string
-    visit_url: string
-}
 
 const [name, bem] = createNamespace('TaskDetailDiet')
 
@@ -580,270 +522,64 @@ export const TaskDetailDiet = defineComponent(
                         : (
                                 <>
                                     <div class={bem('inner')}>
-                                        <section class={bem('recommendCard')}>
-                                            <div class={bem('recommendHeader')}>
-                                                <span class={bem('recommendTitle')}>推荐食材</span>
-                                                <button class={bem('recommendLink')} type="button" onClick={handleOpenRecommendDetail}>
-                                                    <span>详情</span>
-                                                    <span class={bem('recommendLinkArrow')} />
-                                                </button>
-                                            </div>
-                                            <div class={bem('recommendBody')}>
-                                                {
-                                                    recommendFoods.value.map((item, index) => (
-                                                        <div class={bem('recommendItem')} key={`${item.category}-${index}`}>
-                                                            <div class={bem('recommendItemTop')}>
-                                                                <img class={bem('recommendIcon')} src={recommendFoodIconMap[item.category] || recommendFoodIconMap['主食类']} alt={item.category} />
-                                                                <span class={bem('recommendItemTitle')}>{item.category}</span>
-                                                            </div>
-                                                            <p class={bem('recommendItemText')}>{item.content}</p>
-                                                        </div>
-                                                    ))
-                                                }
-                                            </div>
-                                        </section>
-
-                                        <section class={bem('dietCard')}>
-                                            <div class={bem('dietHeader')}>
-                                                <span class={bem('dietTitle')}>饮食打卡</span>
-                                                <span class={bem('dietSubtitle')}>建议从菜品库中选择哦，营养分析更全面</span>
-                                            </div>
-                                            <div class={bem('dietBody')}>
-                                                <div class={bem('sectionRow')}>
-                                                    <div class={bem('sectionLabel')}>
-                                                        <img class={bem('sectionIcon')} src={ingredientDishLibrary} alt="菜品库" />
-                                                        <span>菜品库</span>
-                                                    </div>
-                                                    <button class={bem('addFoodButton')} type="button" onClick={() => openFoodPopup()}>
-                                                        <img class={bem('addFoodButtonIcon')} src={ingredientAdd} alt="添加" />
-                                                        <span>添加</span>
-                                                    </button>
-                                                </div>
-
-                                                {
-                                                    !!state.formData.selectedFoods.length && (
-                                                        <div class={bem('foodCardList')}>
-                                                            {
-                                                                state.formData.selectedFoods.map((food, index) => (
-                                                                    <button class={bem('foodCard')} type="button" key={`${food.value}-${index}`} onClick={() => openFoodPopup(index)}>
-                                                                        <div class={bem('foodCardThumb', { placeholder: !food.image })}>
-                                                                            {
-                                                                                food.image
-                                                                                    ? <img class={bem('foodCardImage')} src={food.image} alt={food.text} />
-                                                                                    : <img class={bem('foodCardPlaceholder')} src={ingredientDefault} alt="默认食材图" />
-                                                                            }
-                                                                            <img class={bem('foodCardReplace')} src={ingredientReplace} alt="替换" />
-                                                                        </div>
-                                                                        <div class={bem('foodCardContent')}>
-                                                                            <div class={bem('foodCardTop')}>
-                                                                                <div class={bem('foodCardTitleRow')}>
-                                                                                    <div class={bem('foodCardTitle')}>{food.text}</div>
-                                                                                    <span class={bem('foodCardAmount')}>{`x${food.quantity}${food.unit}`}</span>
-                                                                                    <button
-                                                                                        class={bem('foodCardEdit')}
-                                                                                        type="button"
-                                                                                        onClick={(event) => {
-                                                                                            event.stopPropagation()
-                                                                                            openQuantityPopup(index)
-                                                                                        }}
-                                                                                    >
-                                                                                        <img class={bem('foodCardEditIcon')} src={imageEdit} alt="编辑数量" />
-                                                                                    </button>
-                                                                                </div>
-                                                                                <button
-                                                                                    class={bem('foodCardDelete')}
-                                                                                    type="button"
-                                                                                    onClick={(event) => {
-                                                                                        event.stopPropagation()
-                                                                                        handleDeleteFood(index)
-                                                                                    }}
-                                                                                >
-                                                                                    ×
-                                                                                </button>
-                                                                            </div>
-                                                                            <div class={bem('foodCardDesc')}>{food.desc || '已添加到本次饮食打卡'}</div>
-                                                                        </div>
-                                                                    </button>
-                                                                ))
-                                                            }
-                                                        </div>
-                                                    )
-                                                }
-
-                                                <div class={bem('sectionRow', { textarea: true })}>
-                                                    <div class={bem('sectionLabel')}>
-                                                        <img class={bem('sectionIcon')} src={ingredientExplain} alt="菜品说明" />
-                                                        <span>菜品说明</span>
-                                                    </div>
-                                                </div>
-                                                <textarea
-                                                    class={bem('textarea')}
-                                                    value={state.formData.description}
-                                                    placeholder="用文字记录您的饮食内容"
-                                                    maxlength={200}
-                                                    onInput={(event) => {
-                                                        state.formData.description = (event.target as HTMLTextAreaElement).value
-                                                    }}
-                                                />
-
-                                                <input
-                                                    ref={cameraInput}
-                                                    class={bem('cameraInput')}
-                                                    type="file"
-                                                    accept="image/*"
-                                                    capture="environment"
-                                                    multiple
-                                                    onChange={handleFileChange}
-                                                />
-
-                                                {
-                                                    state.imageList.length
-                                                        ? (
-                                                                <div class={bem('photoGrid')}>
-                                                                    {
-                                                                        state.imageList.map((item, index) => (
-                                                                            <div class={bem('photoItem')} key={`${item.name || 'image'}-${index}`}>
-                                                                                <img
-                                                                                    class={bem('photoImage')}
-                                                                                    src={`${item.url || item.content || ''}`}
-                                                                                    alt={`饮食打卡图片${index + 1}`}
-                                                                                    onClick={() => handlePreviewImage(index)}
-                                                                                />
-                                                                                <button class={bem('photoDelete')} type="button" onClick={() => handleDeleteImage(index)}>−</button>
-                                                                            </div>
-                                                                        ))
-                                                                    }
-                                                                    {
-                                                                        canAddImage.value && (
-                                                                            <button class={bem('photoAddButton')} type="button" onClick={handleOpenCamera}>
-                                                                                <img class={bem('cameraIcon')} src={imageCamera} alt="" />
-                                                                                <span class={bem('photoAddText')}>拍照打卡</span>
-                                                                            </button>
-                                                                        )
-                                                                    }
-                                                                </div>
-                                                            )
-                                                        : (
-                                                                <button class={bem('emptyUpload')} type="button" onClick={handleOpenCamera}>
-                                                                    <img class={bem('cameraIcon')} src={imageCamera} alt="" />
-                                                                    <span class={bem('emptyUploadText')}>拍照打卡</span>
-                                                                </button>
-                                                            )
-                                                }
-                                            </div>
-                                        </section>
+                                        <RecommendSection bem={bem} foods={recommendFoods.value} onViewDetail={handleOpenRecommendDetail} />
+                                        <DietFormSection
+                                            bem={bem}
+                                            cameraInput={cameraInput}
+                                            selectedFoods={state.formData.selectedFoods}
+                                            description={state.formData.description}
+                                            imageList={state.imageList}
+                                            canAddImage={canAddImage.value}
+                                            onOpenFoodPopup={openFoodPopup}
+                                            onOpenQuantityPopup={openQuantityPopup}
+                                            onDeleteFood={handleDeleteFood}
+                                            onDescriptionInput={(value) => {
+                                                state.formData.description = value
+                                            }}
+                                            onFileChange={handleFileChange}
+                                            onPreviewImage={handlePreviewImage}
+                                            onDeleteImage={handleDeleteImage}
+                                            onOpenCamera={handleOpenCamera}
+                                        />
                                     </div>
 
-                                    <div class={bem('footer')}>
-                                        <div class={bem('footerInner')}>
-                                            <button class={bem('timeButton')} type="button" onClick={() => (state.timePickerVisible = true)}>
-                                                <div class={bem('timeButtonContent')}>
-                                                    <IconCustom icon="task/blood-time" style="margin-right: 8px" size={19} />
-                                                    <span>{displayMeasureTime.value}</span>
-                                                </div>
-                                                <span class={bem('timeButtonArrow')} />
-                                            </button>
-                                            <button class={bem('submitButton')} type="button" onClick={handleSubmit}>提交</button>
-                                        </div>
-                                    </div>
+                                    <DietFooter
+                                        bem={bem}
+                                        measureTime={displayMeasureTime.value}
+                                        onOpenTimePicker={() => (state.timePickerVisible = true)}
+                                        onSubmit={handleSubmit}
+                                    />
 
-                                    <GpmPopup show={state.foodPopupVisible} position="bottom" round onUpdate:show={show => !show && closeFoodPopup()}>
-                                        <div class={bem('foodPopup')}>
-                                            <div class={bem('foodPopupHeader')}>
-                                                <span class={bem('foodPopupTitle')}>{state.editingFoodIndex > -1 ? '替换食谱' : '添加食谱'}</span>
-                                                <button class={bem('foodPopupClose')} type="button" onClick={closeFoodPopup}>×</button>
-                                            </div>
-                                            <div class={bem('foodSearchRow')}>
-                                                <div class={bem('foodSearchBox')}>
-                                                    <span class={bem('foodSearchIcon')}>⌕</span>
-                                                    <input
-                                                        class={bem('foodSearchInput')}
-                                                        value={state.keyword}
-                                                        placeholder="请输入食谱名称"
-                                                        onInput={(event) => {
-                                                            state.keyword = (event.target as HTMLInputElement).value
-                                                        }}
-                                                    />
-                                                    {
-                                                        state.keyword && (
-                                                            <button
-                                                                class={bem('foodSearchClear')}
-                                                                type="button"
-                                                                onClick={() => {
-                                                                    state.keyword = ''
-                                                                }}
-                                                            >
-                                                                ×
-                                                            </button>
-                                                        )
-                                                    }
-                                                </div>
-                                                <button class={bem('foodSearchButton')} type="button">搜索</button>
-                                            </div>
-                                            <div class={bem('foodList')}>
-                                                {
-                                                    state.ingredientLoading && (
-                                                        <div class={bem('foodEmpty')}>食谱加载中...</div>
-                                                    )
-                                                }
-                                                {
-                                                    !state.ingredientLoading && filteredFoodOptions.value.map((item) => {
-                                                        const active = state.pendingFoodValue === item.value
-                                                        return (
-                                                            <button class={bem('foodOption', { active })} type="button" key={item.value} onClick={() => (state.pendingFoodValue = item.value)}>
-                                                                <div class={bem('foodOptionThumb', { placeholder: !item.image })}>
-                                                                    {
-                                                                        item.image
-                                                                            ? <img class={bem('foodOptionImage')} src={item.image} alt={item.text} />
-                                                                            : <img class={bem('foodOptionPlaceholder')} src={ingredientDefault} alt="默认食材图" />
-                                                                    }
-                                                                </div>
-                                                                <div class={bem('foodOptionContent')}>
-                                                                    <div class={bem('foodOptionTitle')}>{item.text}</div>
-                                                                    <div class={bem('foodOptionDesc')}>{item.desc || '暂无营养说明'}</div>
-                                                                </div>
-                                                                <span class={bem('foodOptionRadio', { active })}>
-                                                                    { active ? '✓' : '' }
-                                                                </span>
-                                                            </button>
-                                                        )
-                                                    })
-                                                }
-                                                {
-                                                    !state.ingredientLoading && !filteredFoodOptions.value.length && (
-                                                        <div class={bem('foodEmpty')}>暂无匹配食谱</div>
-                                                    )
-                                                }
-                                            </div>
-                                            <button class={bem('foodPopupConfirm', { disabled: !canConfirmFood.value })} type="button" onClick={handleConfirmFood}>确认</button>
-                                        </div>
-                                    </GpmPopup>
+                                    <FoodSelectPopup
+                                        bem={bem}
+                                        show={state.foodPopupVisible}
+                                        isEditing={state.editingFoodIndex > -1}
+                                        keyword={state.keyword}
+                                        ingredientLoading={state.ingredientLoading}
+                                        options={filteredFoodOptions.value}
+                                        pendingFoodValue={state.pendingFoodValue}
+                                        canConfirm={canConfirmFood.value}
+                                        onClose={closeFoodPopup}
+                                        onKeywordChange={(value) => {
+                                            state.keyword = value
+                                        }}
+                                        onSelect={(value) => {
+                                            state.pendingFoodValue = value
+                                        }}
+                                        onConfirm={handleConfirmFood}
+                                    />
 
-                                    <GpmPopup show={state.quantityPopupVisible} position="bottom" round onUpdate:show={show => !show && closeQuantityPopup()}>
-                                        <div class={bem('popup')}>
-                                            <div class={bem('popupHeader')}>
-                                                <span>{currentQuantityFood.value?.text ? `编辑${currentQuantityFood.value.text}数量` : '编辑数量'}</span>
-                                                <button class={bem('popupClose')} type="button" onClick={closeQuantityPopup}>×</button>
-                                            </div>
-                                            <div class={bem('quantityForm')}>
-                                                <div class={bem('quantityField')}>
-                                                    <span class={bem('quantityLabel')}>数量</span>
-                                                    <input
-                                                        class={bem('quantityInput')}
-                                                        value={state.quantityInput}
-                                                        type="number"
-                                                        min="1"
-                                                        step="1"
-                                                        placeholder="请输入数量"
-                                                        onInput={(event) => {
-                                                            state.quantityInput = (event.target as HTMLInputElement).value
-                                                        }}
-                                                    />
-                                                </div>
-                                            </div>
-                                            <button class={bem('popupSubmit')} type="button" onClick={handleSaveQuantity}>保存</button>
-                                        </div>
-                                    </GpmPopup>
+                                    <QuantityEditPopup
+                                        bem={bem}
+                                        show={state.quantityPopupVisible}
+                                        title={currentQuantityFood.value?.text ? `编辑${currentQuantityFood.value.text}数量` : '编辑数量'}
+                                        quantity={state.quantityInput}
+                                        onClose={closeQuantityPopup}
+                                        onQuantityChange={(value) => {
+                                            state.quantityInput = value
+                                        }}
+                                        onSubmit={handleSaveQuantity}
+                                    />
 
                                     <TimePickerPopup
                                         show={state.timePickerVisible}
