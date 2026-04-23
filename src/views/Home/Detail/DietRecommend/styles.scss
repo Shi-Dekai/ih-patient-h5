@@ -1,0 +1,142 @@
+.taskDetailDietRecommend {
+    min-height: 100vh;
+    background: #f7f7f7;
+    box-sizing: border-box;
+    font-size: 14px;
+    line-height: 1.4;
+
+    &__loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 120px;
+    }
+
+    &__inner {
+        width: 100%;
+        max-width: 375px;
+        margin: 0 auto;
+        padding: 16px 15px 28px;
+        box-sizing: border-box;
+    }
+
+    &__timeCard,
+    &__recommendCard,
+    &__quantityCard {
+        overflow: hidden;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 4px 16px rgb(34 39 47 / 10%);
+    }
+
+    &__timeCard {
+        display: flex;
+        align-items: center;
+        padding: 18px 28px;
+        margin-bottom: 16px;
+    }
+
+    &__timeLabel,
+    &__timeValue {
+        color: #252525;
+        line-height: 24px;
+    }
+
+    &__timeLabel {
+        margin-right: 8px;
+        font-size: 14px;
+    }
+
+    &__timeValue {
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    &__recommendCard {
+        padding: 10px 16px;
+        margin-bottom: 16px;
+    }
+
+    &__recommendItem {
+        padding: 18px 0 20px;
+
+        &:not(:last-child) {
+            border-bottom: 1px solid #ececec;
+        }
+    }
+
+    &__recommendHead {
+        display: flex;
+        align-items: center;
+        margin-bottom: 14px;
+    }
+
+    &__recommendIcon {
+        width: 24px;
+        height: 24px;
+        margin-right: 10px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    &__recommendTitle {
+        color: #252525;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 20px;
+    }
+
+    &__recommendText {
+        margin: 0;
+        color: #252525;
+        font-size: 14px;
+        line-height: 24px;
+        word-break: break-word;
+    }
+
+    &__quantityCard {
+        background: #f3f1ff;
+    }
+
+    &__quantityHeader {
+        padding: 18px 16px;
+        color: #252525;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 20px;
+    }
+
+    &__quantityBody {
+        padding: 6px 16px 12px;
+        background: #fff;
+    }
+
+    &__quantityItem {
+        display: flex;
+        align-items: center;
+        padding: 14px 0;
+
+        &:not(:last-child) {
+            margin-bottom: 4px;
+        }
+    }
+
+    &__quantityImage {
+        width: 58px;
+        height: 58px;
+        margin-right: 18px;
+        border: 1px solid #8f8cff;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        background: #fff;
+    }
+
+    &__quantityText {
+        margin: 0;
+        color: #252525;
+        font-size: 14px;
+        line-height: 24px;
+        word-break: break-word;
+    }
+}

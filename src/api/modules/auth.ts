@@ -99,3 +99,9 @@ export const residentApi = <T>(config: AxiosRequestConfig) =>
         '/api/sundry/chunan/relay-idc',
         config,
     )
+
+export const contentApi = <T>(config: AxiosRequestConfig) =>
+    taskApi<T>(
+        '/api/sundry/chunan/relay-content',
+        config,
+    )

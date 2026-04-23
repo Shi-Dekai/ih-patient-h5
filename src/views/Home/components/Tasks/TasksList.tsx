@@ -101,6 +101,12 @@ export const TasksList = defineComponent(
                                                                             router.push({ name: 'TaskDetailBloodPressure', query })
                                                                         } else if (item.biz_com_id === COMPONENT_TYPE.BG) {
                                                                             router.push({ name: 'TaskDetailBloodGlucose', query: { ...query, task_name: item.task_name } })
+                                                                        } else if (item.biz_com_id === COMPONENT_TYPE.INGREDIENTS) {
+                                                                            if ([TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.DOING].includes(item.status)) {
+                                                                                router.push({ name: 'TaskDetailDiet', query })
+                                                                            } else {
+                                                                                router.push({ name: 'TaskDetailDietDetail', query })
+                                                                            }
                                                                         } else if (item.biz_com_id === COMPONENT_TYPE.WAISTLINE) {
                                                                             router.push({ name: 'TaskDetailWaistline', query })
                                                                         } else if (item.biz_com_id === COMPONENT_TYPE.WEIGHT) {

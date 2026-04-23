@@ -1,5 +1,5 @@
 import type { TASK_STATUS } from '@src/views/Home/dict.ts'
-import { taskCenterApi } from '@src/api/modules/auth.ts'
+import { contentApi, taskCenterApi, taskComponentApi } from '@src/api/modules/auth.ts'
 
 interface TaskListListBizParams {
     biz_com_id: string
@@ -113,6 +113,20 @@ export const getTaskInfo = (data: any) =>
 export const getTaskStatus = (data: any) =>
     taskCenterApi<TaskList>({
         url: '/taskManager/scheduleList?status',
+        method: 'post',
+        data,
+    })
+
+export const getRecipeList = (data: any) =>
+    contentApi<any>({
+        url: '/foodRecipes/page',
+        method: 'post',
+        data,
+    })
+
+export const uploadBase64 = (data: any) =>
+    taskComponentApi<any>({
+        url: '/v1/utils/file/upload-base64',
         method: 'post',
         data,
     })
