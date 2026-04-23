@@ -1,7 +1,7 @@
 import type { RecommendFoodItem } from '../Diet/recommend'
 import ingredientDefault from '@src/assets/task/ingredient-default.png'
 import { dayjs } from '@src/utils/time.ts'
-import { fallbackRecommendFoods, normalizeMealTime, normalizeRecommendFoods } from '../Diet/recommend'
+import { normalizeMealTime, normalizeRecommendFoods } from '../Diet/recommend'
 
 export interface NutritionMacroItem {
     title: string
@@ -46,33 +46,28 @@ export interface DietDetailPageData {
     mealTime: string
 }
 
-const SUMMARY_FALLBACK: NutritionSummary = {
-    targetKcal: 1072,
-    actualKcal: 139,
-    remainingKcal: 933,
-    macros: [
-        { title: '碳水化合物', intake: 21, target: 81, color: '#6A63FF' },
-        { title: '蛋白质', intake: 10, target: 84, color: '#FFB69A' },
-        { title: '脂肪', intake: 0, target: 45, color: '#FFD84F' },
-    ],
+export interface DietNutritionResponseData {
+    target_calorie?: number | string
+    target_fat?: number | string
+    target_protein?: number | string
+    target_carbohydrate?: number | string
+    actual_calorie?: number | string
+    actual_fat?: number | string
+    actual_protein?: number | string
+    actual_carbohydrate?: number | string
 }
 
-const GUIDE_FALLBACK: DietGuideData = {
-    timeText: '2025-08-15 16:16',
-    author: '个案管理师-王璐璐',
-    organization: '小古健康',
-    content: '你好呀！看到你今天晚上吃了西红柿炒鸡蛋、番茄土豆牛腩，还有肉包和小米粥。\n\n西红柿炒鸡蛋和牛腩这些荤素搭配挺好的，能提供蛋白质和蔬菜。不过呢，考虑到你目前 BMI 有点超重，还有家族糖尿病病史，晚餐里肉包和小米粥的碳水化合物可能会有点多，再加上西红柿炒鸡蛋如果油放多了，脂肪摄入也会高一些哦。\n\n咱们减重增肌和管理血糖，晚餐尤其要控制好总能量和碳水化合物。建议下次可以把肉包换成杂粮主食，小米粥可以减量或者换成更多蔬菜，炒鸡蛋的时候少放点油就行。\n\n这样会更符合你清淡少油的饮食原则，对你的健康目标也更有帮助呢！',
-}
-
-const RECORD_FALLBACK: DietRecordData = {
-    foods: [
-        { title: '至膳益生四合一综合营养粉', amountText: 'x1袋', desc: '每袋139.2kcal', image: ingredientDefault },
-        { title: '酱冬瓜', amountText: 'x1份', desc: '每份0kcal', image: ingredientDefault },
-        { title: '莲子瘦肉汤', amountText: 'x1大份', desc: '每份0kcal', image: ingredientDefault },
-    ],
-    description: '我还吃了包子、一碗小米粥',
-    images: [],
-    punchTime: '',
+export interface NextMealResponseData {
+    time?: string
+    resource_data?: {
+        time?: string
+        items?: Array<{
+            type?: string
+            notes?: string
+            type_name?: string
+            content?: string
+        }>
+    }
 }
 
 const toArray = <T = any>(value: unknown): T[] => {
@@ -116,30 +111,29 @@ const createMacro = (
     color: string,
     intake: number | undefined,
     target: number | undefined,
-    fallback: NutritionMacroItem,
 ): NutritionMacroItem => ({
     title,
     color,
-    intake: intake ?? fallback.intake,
-    target: target ?? fallback.target,
+    intake: intake ?? 0,
+    target: target ?? 0,
 })
 
-const normalizeSummary = (detail: any): NutritionSummary => {
-    const sources = [detail?.task?.result_data, detail?.review?.data, detail?.review, detail?.instance?.runtime_params]
+const normalizeSummary = (summaryData?: DietNutritionResponseData | null): NutritionSummary => {
+    const sources = [summaryData]
 
-    const targetKcal = toNumber(pickValue(sources, ['target_kcal', 'target_calorie', 'target_calories', 'target_energy', 'nutrition.target_kcal']))
-    const actualKcal = toNumber(pickValue(sources, ['actual_kcal', 'intake_kcal', 'consumed_kcal', 'diet_kcal', 'energy_kcal', 'nutrition.actual_kcal']))
-    const remainingRaw = toNumber(pickValue(sources, ['remaining_kcal', 'rest_kcal', 'balance_kcal', 'nutrition.remaining_kcal']))
+    const targetKcal = toNumber(pickValue(sources, ['target_calorie', 'target_kcal', 'target_calories', 'target_energy']))
+    const actualKcal = toNumber(pickValue(sources, ['actual_calorie', 'actual_kcal', 'intake_kcal', 'consumed_kcal', 'diet_kcal', 'energy_kcal']))
+    const remainingRaw = toNumber(pickValue(sources, ['remaining_kcal', 'rest_kcal', 'balance_kcal']))
 
-    const carbIntake = toNumber(pickValue(sources, ['carbohydrate_intake', 'carb_intake', 'carbohydrate.actual', 'nutrition.carbohydrate.actual']))
-    const carbTarget = toNumber(pickValue(sources, ['carbohydrate_target', 'carb_target', 'carbohydrate.target', 'nutrition.carbohydrate.target']))
-    const proteinIntake = toNumber(pickValue(sources, ['protein_intake', 'protein.actual', 'nutrition.protein.actual']))
-    const proteinTarget = toNumber(pickValue(sources, ['protein_target', 'protein.target', 'nutrition.protein.target']))
-    const fatIntake = toNumber(pickValue(sources, ['fat_intake', 'fat.actual', 'nutrition.fat.actual']))
-    const fatTarget = toNumber(pickValue(sources, ['fat_target', 'fat.target', 'nutrition.fat.target']))
+    const carbIntake = toNumber(pickValue(sources, ['actual_carbohydrate', 'carbohydrate_intake', 'carb_intake']))
+    const carbTarget = toNumber(pickValue(sources, ['target_carbohydrate', 'carbohydrate_target', 'carb_target']))
+    const proteinIntake = toNumber(pickValue(sources, ['actual_protein', 'protein_intake']))
+    const proteinTarget = toNumber(pickValue(sources, ['target_protein', 'protein_target']))
+    const fatIntake = toNumber(pickValue(sources, ['actual_fat', 'fat_intake']))
+    const fatTarget = toNumber(pickValue(sources, ['target_fat', 'fat_target']))
 
-    const normalizedTargetKcal = targetKcal ?? SUMMARY_FALLBACK.targetKcal
-    const normalizedActualKcal = actualKcal ?? SUMMARY_FALLBACK.actualKcal
+    const normalizedTargetKcal = targetKcal ?? 0
+    const normalizedActualKcal = actualKcal ?? 0
     const normalizedRemainingKcal = remainingRaw ?? Math.max(normalizedTargetKcal - normalizedActualKcal, 0)
 
     return {
@@ -147,9 +141,9 @@ const normalizeSummary = (detail: any): NutritionSummary => {
         actualKcal: normalizedActualKcal,
         remainingKcal: normalizedRemainingKcal,
         macros: [
-            createMacro('碳水化合物', '#6A63FF', carbIntake, carbTarget, SUMMARY_FALLBACK.macros[0]),
-            createMacro('蛋白质', '#FFB69A', proteinIntake, proteinTarget, SUMMARY_FALLBACK.macros[1]),
-            createMacro('脂肪', '#FFD84F', fatIntake, fatTarget, SUMMARY_FALLBACK.macros[2]),
+            createMacro('碳水化合物', '#6A63FF', carbIntake, carbTarget),
+            createMacro('蛋白质', '#FFB69A', proteinIntake, proteinTarget),
+            createMacro('脂肪', '#FFD84F', fatIntake, fatTarget),
         ],
     }
 }
@@ -164,13 +158,14 @@ const buildAmountText = (item: Record<string, any>, index = 0) => {
     if (hasValue(count) || hasValue(unit))
         return `x${count ?? ''}${unit ?? ''}`.trim()
 
-    return index === 0 ? 'x1份' : ''
+    return ''
 }
 
 const buildFoodDesc = (item: Record<string, any>) => {
     const kcal = toNumber(pickValue([item], ['kcal', 'energy', 'calorie', 'food_recipes_calorie', 'energy_kcal']))
     if (kcal !== undefined) {
-        const unit = `${pickValue([item], ['desc_prefix', 'energy_prefix']) || '每份'}`.trim()
+        const foodUnit = `${pickValue([item], ['unit', 'food_recipes_unit', 'portion_unit', 'count_unit']) || ''}`.trim()
+        const unit = `${pickValue([item], ['desc_prefix', 'energy_prefix']) || (foodUnit ? `每${foodUnit}` : '每份')}`.trim()
         return `${unit}${formatDecimal(kcal)}kcal`
     }
 
@@ -195,29 +190,17 @@ const normalizeFoods = (detail: any): DietFoodItem[] => {
             title: `${pickValue([item], ['title', 'food_recipes_name', 'food_name', 'dish_name', 'name', 'text']) || ''}`.trim(),
             amountText: buildAmountText(item, index),
             desc: buildFoodDesc(item),
-            image: `${pickValue([item], ['image', 'img', 'pic', 'cover', 'food_image', 'dish_image', 'pic_view_address']) || ingredientDefault}`.trim(),
+            image: `${pickValue([item], ['image', 'img', 'pic', 'cover', 'food_image', 'dish_image', 'pic_view_address', 'pic_address']) || ingredientDefault}`.trim(),
         }))
         .filter(item => item.title)
 
-    if (foods.length)
-        return foods
-
-    const singleTitle = `${pickValue([resultData], ['food_name', 'dish_name', 'name']) || ''}`.trim()
-    if (singleTitle) {
-        return [{
-            title: singleTitle,
-            amountText: `${pickValue([resultData], ['amount_text', 'quantity_text']) || 'x1份'}`.trim(),
-            desc: buildFoodDesc(resultData) || `${pickValue([resultData], ['food_desc']) || '已添加到本次饮食打卡'}`.trim(),
-            image: `${pickValue([resultData], ['image', 'img', 'pic', 'food_image']) || ingredientDefault}`.trim(),
-        }]
-    }
-
-    return RECORD_FALLBACK.foods
+    return foods
 }
 
 const normalizeImages = (detail: any) => {
     const resultData = detail?.task?.result_data || {}
     const source = [
+        resultData.image_list,
         resultData.diet_images,
         resultData.diet_images_url,
         resultData.image_urls,
@@ -225,8 +208,12 @@ const normalizeImages = (detail: any) => {
         resultData.pics,
     ].find(value => Array.isArray(value))
 
-    return toArray<string>(source)
-        .map(item => `${item || ''}`.trim())
+    return toArray<any>(source)
+        .map((item) => {
+            if (typeof item === 'string')
+                return `${item || ''}`.trim()
+            return `${item?.visit_url || item?.url || item?.file_url || item?.download_url || item?.path || ''}`.trim()
+        })
         .filter(Boolean)
 }
 
@@ -234,7 +221,7 @@ const normalizeRecord = (detail: any): DietRecordData => {
     const resultData = detail?.task?.result_data || {}
     return {
         foods: normalizeFoods(detail),
-        description: `${pickValue([resultData], ['diet_desc', 'description', 'remark', 'food_desc']) || RECORD_FALLBACK.description}`.trim(),
+        description: `${pickValue([resultData], ['diet_desc', 'description', 'remark', 'food_desc']) || ''}`.trim(),
         images: normalizeImages(detail),
         punchTime: `${pickValue([resultData], ['punch_time', 'measure_time', 'created_at']) || ''}`.trim(),
     }
@@ -242,28 +229,50 @@ const normalizeRecord = (detail: any): DietRecordData => {
 
 const normalizeGuide = (detail: any): DietGuideData => {
     const review = detail?.review || {}
-    const timeText = `${pickValue([review], ['review_time', 'updated_at', 'created_at']) || GUIDE_FALLBACK.timeText}`.trim()
-    const author = `${pickValue([review], ['operator_name', 'author_name', 'doctor_name']) || GUIDE_FALLBACK.author}`.trim()
-    const organization = `${pickValue([review], ['organization_name', 'org_name', 'operator_org_name', 'team_name']) || GUIDE_FALLBACK.organization}`.trim()
-    const content = `${pickValue([review], ['review_content', 'content', 'suggestion']) || GUIDE_FALLBACK.content}`.trim()
+    const reviewData = detail?.review?.data || {}
+    const timeText = `${pickValue([reviewData, review], ['operate_at', 'review_time', 'updated_at', 'created_at']) || ''}`.trim()
+    const author = `${pickValue([reviewData, review], ['operator_name', 'author_name', 'doctor_name']) || ''}`.trim()
+    const organization = `${pickValue([reviewData, review], ['organization_name', 'org_name', 'operator_org_name', 'team_name']) || ''}`.trim()
+    const content = `${pickValue([reviewData, review], ['review_content', 'content', 'suggestion']) || ''}`.trim()
 
     return {
-        timeText: timeText && dayjs(timeText).isValid() ? dayjs(timeText).format('YYYY-MM-DD HH:mm') : timeText || GUIDE_FALLBACK.timeText,
+        timeText: timeText && dayjs(timeText).isValid() ? dayjs(timeText).format('YYYY-MM-DD HH:mm') : timeText,
         author,
         organization,
         content,
     }
 }
 
-export const normalizeDietDetailData = (detail: any): DietDetailPageData => {
+const normalizeRecommendFoodsFromApi = (nextMealData?: NextMealResponseData | null) => {
+    const items = toArray(nextMealData?.resource_data?.items)
+        .map((item: any) => ({
+            category: `${item?.type || item?.type_name || ''}`.trim(),
+            content: `${item?.notes || item?.content || ''}`.trim(),
+        }))
+        .filter(item => item.category && item.content)
+
+    return items
+}
+
+export const normalizeDietDetailData = (
+    detail: any,
+    summaryData?: DietNutritionResponseData | null,
+    nextMealData?: NextMealResponseData | null,
+): DietDetailPageData => {
     const runtimeParams = detail?.instance?.runtime_params || {}
-    const recommendFoods = normalizeRecommendFoods(runtimeParams)
+    const recommendFoods = normalizeRecommendFoodsFromApi(nextMealData)
+    const runtimeRecommendFoods = normalizeRecommendFoods(runtimeParams)
+    const mealTime = normalizeMealTime({
+        ...runtimeParams,
+        suggest_time: nextMealData?.time,
+        meal_time: nextMealData?.resource_data?.time || nextMealData?.time,
+    })
 
     return {
-        summary: normalizeSummary(detail),
+        summary: normalizeSummary(summaryData),
         record: normalizeRecord(detail),
         guide: normalizeGuide(detail),
-        recommendFoods: recommendFoods.length ? recommendFoods : fallbackRecommendFoods,
-        mealTime: normalizeMealTime(runtimeParams),
+        recommendFoods: recommendFoods.length ? recommendFoods : runtimeRecommendFoods,
+        mealTime,
     }
 }

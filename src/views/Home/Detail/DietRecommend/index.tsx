@@ -16,16 +16,18 @@ const [name, bem] = createNamespace('TaskDetailDietRecommend')
 const componentProps = {} as const
 
 const quantityGuideList = [
-    { image: quantity01, text: '\u4E00\u62F3\u5927\u5C0F\u7684\u4E3B\u98DF\u5927\u7EA6\u4E3A100g' },
-    { image: quantity02, text: '\u4E00\u638C\u5927\u5C0F\u7684\u8089\u719F\u91CD\u5927\u7EA6\u0031\u0030\u0030\u0067' },
-    { image: quantity03, text: '\u4E00\u6367\u5927\u5C0F\u7684\u7EFF\u53F6\u852C\u83DC\u5927\u7EA6\u0031\u0030\u0030\u0067' },
-    { image: quantity04, text: '\u4E00\u6C64\u5319\u7684\u70F9\u996A\u7528\u6CB9\u5927\u7EA6\u4E3A\u0031\u0030\u0067' },
+    { image: quantity01, text: '一拳大小的主食大约为100g' },
+    { image: quantity02, text: '一掌大小的肉熟重大约100g' },
+    { image: quantity03, text: '一捧大小的绿叶蔬菜大约100g' },
+    { image: quantity04, text: '一汤匙的烹饪用油大约为10g' },
 ]
 
 export const TaskDetailDietRecommend = defineComponent(
     () => {
         const routeQuery = router.currentRoute.value.query
-        const loading = ref(true)
+        const instanceId = `${routeQuery.instance_id || ''}`.trim()
+        const hasInstanceId = computed(() => !!instanceId)
+        const loading = ref(hasInstanceId.value)
         const detail = ref<any>({})
 
         const runtimeParams = computed(() => detail.value?.instance?.runtime_params || {})
@@ -33,9 +35,13 @@ export const TaskDetailDietRecommend = defineComponent(
         const mealTime = computed(() => normalizeMealTime(runtimeParams.value))
 
         const detailGet = async () => {
+            if (!hasInstanceId.value) {
+                loading.value = false
+                return
+            }
             loading.value = true
             try {
-                const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
+                const { data } = await getPlanDetail({ instance_id: instanceId })
                 if (![TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.DOING].includes(Number(data?.task?.status))) {
                     router.replace({ name: 'TaskDetailPlan', query: routeQuery })
                     return
@@ -55,32 +61,40 @@ export const TaskDetailDietRecommend = defineComponent(
                     loading.value
                         ? (
                                 <div class={bem('loading')}>
-                                    <GpmLoading size="24px" vertical>{'\u52A0\u8F7D\u4E2D...'}</GpmLoading>
+                                    <GpmLoading size="24px" vertical>加载中...</GpmLoading>
                                 </div>
                             )
                         : (
                                 <div class={bem('inner')}>
-                                    <section class={bem('timeCard')}>
-                                        <span class={bem('timeLabel')}>{'\u5EFA\u8BAE\u5C31\u9910\u65F6\u95F4\uFF1A'}</span>
-                                        <span class={bem('timeValue')}>{mealTime.value}</span>
-                                    </section>
+                                    {
+                                        hasInstanceId.value
+                                            ? (
+                                                    <>
+                                                        <section class={bem('timeCard')}>
+                                                            <span class={bem('timeLabel')}>建议就餐时间：</span>
+                                                            <span class={bem('timeValue')}>{mealTime.value}</span>
+                                                        </section>
 
-                                    <section class={bem('recommendCard')}>
-                                        {
-                                            recommendFoods.value.map((item, index) => (
-                                                <div class={bem('recommendItem')} key={`${item.category}-${index}`}>
-                                                    <div class={bem('recommendHead')}>
-                                                        <img class={bem('recommendIcon')} src={recommendFoodIconMap[item.category] || recommendFoodIconMap['\u4E3B\u98DF\u7C7B']} alt={item.category} />
-                                                        <span class={bem('recommendTitle')}>{item.category}</span>
-                                                    </div>
-                                                    <p class={bem('recommendText')}>{item.content}</p>
-                                                </div>
-                                            ))
-                                        }
-                                    </section>
+                                                        <section class={bem('recommendCard')}>
+                                                            {
+                                                                recommendFoods.value.map((item, index) => (
+                                                                    <div class={bem('recommendItem')} key={`${item.category}-${index}`}>
+                                                                        <div class={bem('recommendHead')}>
+                                                                            <img class={bem('recommendIcon')} src={recommendFoodIconMap[item.category] || recommendFoodIconMap['主食类']} alt={item.category} />
+                                                                            <span class={bem('recommendTitle')}>{item.category}</span>
+                                                                        </div>
+                                                                        <p class={bem('recommendText')}>{item.content}</p>
+                                                                    </div>
+                                                                ))
+                                                            }
+                                                        </section>
+                                                    </>
+                                                )
+                                            : null
+                                    }
 
                                     <section class={bem('quantityCard')}>
-                                        <div class={bem('quantityHeader')}>{'\u4EFD\u91CF\u793A\u610F'}</div>
+                                        <div class={bem('quantityHeader')}>分量示意</div>
                                         <div class={bem('quantityBody')}>
                                             {
                                                 quantityGuideList.map(item => (

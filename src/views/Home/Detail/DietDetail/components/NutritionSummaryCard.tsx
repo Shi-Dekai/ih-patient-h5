@@ -4,6 +4,7 @@ interface NutritionSummaryCardProps {
     bem: (element?: string, mods?: Record<string, boolean>) => string
     summary: NutritionSummary
     onTipClick: () => void
+    showTip: boolean
 }
 
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value))
@@ -12,8 +13,8 @@ export const NutritionSummaryCard = (props: NutritionSummaryCardProps) => {
     const progress = clamp(props.summary.targetKcal ? props.summary.actualKcal / props.summary.targetKcal : 0)
     const angle = Math.PI - progress * Math.PI
     const centerX = 134
-    const centerY = 154
-    const radius = 92
+    const centerY = 146
+    const radius = 102
     const dotX = centerX + radius * Math.cos(angle)
     const dotY = centerY - radius * Math.sin(angle)
 
@@ -21,7 +22,11 @@ export const NutritionSummaryCard = (props: NutritionSummaryCardProps) => {
         <section class={props.bem('summaryCard')}>
             <div class={props.bem('summaryHeader')}>
                 <span class={props.bem('summaryTitle')}>全天宏量营养素摄入情况</span>
-                <button class={props.bem('summaryTip')} type="button" onClick={props.onTipClick}>摄入量都是0?</button>
+                {
+                    props.showTip
+                        ? <button class={props.bem('summaryTip')} type="button" onClick={props.onTipClick}>摄入量都是0?</button>
+                        : null
+                }
             </div>
             <div class={props.bem('summaryBody')}>
                 <div class={props.bem('summaryKcal')}>
@@ -39,25 +44,34 @@ export const NutritionSummaryCard = (props: NutritionSummaryCardProps) => {
                                 <stop offset="0%" stop-color="#8F9BFF" />
                                 <stop offset="100%" stop-color="#4B44FF" />
                             </linearGradient>
+                            <radialGradient id="diet-summary-fill" cx="50%" cy="68%" r="62%">
+                                <stop offset="0%" stop-color="rgb(110 123 255 / 22%)" />
+                                <stop offset="65%" stop-color="rgb(110 123 255 / 8%)" />
+                                <stop offset="100%" stop-color="rgb(110 123 255 / 0%)" />
+                            </radialGradient>
                             <radialGradient id="diet-summary-glow" cx="50%" cy="45%" r="72%">
                                 <stop offset="0%" stop-color="rgb(96 85 255 / 28%)" />
                                 <stop offset="100%" stop-color="rgb(96 85 255 / 0%)" />
                             </radialGradient>
                         </defs>
                         <path
+                            class={props.bem('summaryGaugeFill')}
+                            d="M 32 146 A 102 102 0 0 1 236 146 L 134 146 Z"
+                        />
+                        <path
                             class={props.bem('summaryGaugeTrack')}
-                            d="M 42 154 A 92 92 0 0 1 226 154"
+                            d="M 32 146 A 102 102 0 0 1 236 146"
                             pathLength={100}
                         />
                         <path
                             class={props.bem('summaryGaugeProgress')}
-                            d="M 42 154 A 92 92 0 0 1 226 154"
+                            d="M 32 146 A 102 102 0 0 1 236 146"
                             pathLength={100}
                             style={{ strokeDasharray: `${progress * 100} 100` }}
                         />
                         <circle class={props.bem('summaryGaugeHalo')} cx={dotX} cy={dotY} r="12" />
                         <circle class={props.bem('summaryGaugeDot')} cx={dotX} cy={dotY} r="6" />
-                        <path class={props.bem('summaryGaugeGlow')} d="M 74 154 A 60 60 0 0 1 194 154" />
+                        <path class={props.bem('summaryGaugeGlow')} d="M 78 146 A 56 56 0 0 1 190 146" />
                     </svg>
                     <div class={props.bem('summaryGaugeValue')}>{props.summary.remainingKcal}</div>
                 </div>

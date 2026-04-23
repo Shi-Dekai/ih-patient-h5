@@ -22,12 +22,12 @@ export const recommendFoodIconMap: Record<string, string> = {
 
 export const fallbackRecommendFoods: RecommendFoodItem[] = [
     {
-        category: '\u4E3B\u98DF\u7C7B',
-        content: '\u4EE5\u7EA2\u85AF\u3001\u571F\u8C46\u4E3A\u4F8B 80 \u514B\uFF0C\u82E5\u6362\u6210\u7C73\u996D\u3001\u9982\u5934\u7EA6\u4E3A 50 \u514B\uFF0C\u82E5\u6362\u6210\u9762\u6761\u7EA6\u4E3A 30 \u514B\u3002',
+        category: '主食类',
+        content: '以红薯、土豆为例 80 克，若换成米饭、馒头约为 50 克，若换成面条约为 30 克。',
     },
     {
-        category: '\u8089\u86CB\u7C7B',
-        content: '\u91CC\u810A\u8089\u7EA6 110g\uFF0C\u6216\u4E94\u82B1\u8089 140g\uFF0C\u6216\u9C7C\u8089 200g\uFF0C\u6216\u867E\u8089 180g\uFF0C\u6362\u6210\u9E21\u86CB\u7EA6 4 \u4E2A\u3002',
+        category: '肉蛋类',
+        content: '里脊肉约 110g，或五花肉 140g，或鱼肉 200g，或虾肉 180g，换成鸡蛋约 4 个。',
     },
 ]
 

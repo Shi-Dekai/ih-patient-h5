@@ -2,9 +2,10 @@ import { GpmLoading } from '@src/components/UI'
 import { router } from '@src/router'
 import { showImagePreview } from '@src/utils'
 import { createNamespace } from '@src/utils/create.ts'
-import { showToast } from '@src/utils/toast.ts'
+import { showDialog } from '@src/utils/dialog.ts'
 import { getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
+import { dietTaskDetailsGet, nextMealSuggestionsGet } from '@src/views/Home/server.ts'
 import { computed, defineComponent, onMounted, ref } from 'vue'
 import DietRecordPanel from './components/DietRecordPanel.tsx'
 import HealthGuidePanel from './components/HealthGuidePanel.tsx'
@@ -22,20 +23,35 @@ export const TaskDetailDietDetail = defineComponent(
         const routeQuery = router.currentRoute.value.query
         const loading = ref(true)
         const detail = ref<any>({})
+        const summaryData = ref<any>({})
+        const nextMealData = ref<any>({})
         const activeTab = ref<'guide' | 'record'>('guide')
 
-        const pageData = computed(() => normalizeDietDetailData(detail.value))
+        const pageData = computed(() => normalizeDietDetailData(detail.value, summaryData.value, nextMealData.value))
+        const hasGuide = computed(() => !!pageData.value.guide.content?.trim())
+        const showSummaryTip = computed(() => pageData.value.summary.macros.every(item => !item.intake))
+        const tabs = computed(() => [
+            { key: 'guide' as const, label: '健康指导' },
+            { key: 'record' as const, label: '打卡记录' },
+        ])
 
         const detailGet = async () => {
             loading.value = true
             try {
-                const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
+                const instanceId = `${routeQuery.instance_id || ''}`
+                const [{ data }, summaryRes, nextMealRes] = await Promise.all([
+                    getPlanDetail({ instance_id: instanceId }),
+                    dietTaskDetailsGet({ instance_id: instanceId }),
+                    nextMealSuggestionsGet({ instance_id: instanceId }),
+                ])
                 if ([TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.DOING].includes(Number(data?.task?.status))) {
                     router.replace({ name: 'TaskDetailDiet', query: routeQuery })
                     return
                 }
                 detail.value = data
-                activeTab.value = data?.review?.review_content ? 'guide' : 'record'
+                summaryData.value = summaryRes?.data || {}
+                nextMealData.value = nextMealRes?.data || {}
+                activeTab.value = 'guide'
             }
             finally {
                 loading.value = false
@@ -45,7 +61,6 @@ export const TaskDetailDietDetail = defineComponent(
         const handleOpenRecommendDetail = () => {
             router.push({
                 name: 'TaskDetailDietRecommend',
-                query: routeQuery,
             })
         }
 
@@ -68,8 +83,11 @@ export const TaskDetailDietDetail = defineComponent(
             })
         }
 
-        const handleSummaryTip = () => {
-            showToast({ message: '摄入量以营养分析结果为准' })
+        const handleSummaryTip = async () => {
+            await showDialog({
+                title: '提示',
+                message: '您可能没有通过我们的食谱库添加打卡菜品，因此没有营养素数据哦',
+            })
         }
 
         onMounted(detailGet)
@@ -86,24 +104,22 @@ export const TaskDetailDietDetail = defineComponent(
                         : (
                                 <>
                                     <div class={bem('inner')}>
-                                        <NutritionSummaryCard bem={bem} summary={pageData.value.summary} onTipClick={handleSummaryTip} />
+                                        <NutritionSummaryCard bem={bem} summary={pageData.value.summary} showTip={showSummaryTip.value} onTipClick={handleSummaryTip} />
 
                                         <section class={bem('tabsCard')}>
                                             <div class={bem('tabs')}>
-                                                <button
-                                                    class={bem('tabButton', { active: activeTab.value === 'guide' })}
-                                                    type="button"
-                                                    onClick={() => (activeTab.value = 'guide')}
-                                                >
-                                                    健康指导
-                                                </button>
-                                                <button
-                                                    class={bem('tabButton', { active: activeTab.value === 'record' })}
-                                                    type="button"
-                                                    onClick={() => (activeTab.value = 'record')}
-                                                >
-                                                    打卡记录
-                                                </button>
+                                                {
+                                                    tabs.value.map(tab => (
+                                                        <button
+                                                            key={tab.key}
+                                                            class={bem('tabButton', { active: activeTab.value === tab.key })}
+                                                            type="button"
+                                                            onClick={() => (activeTab.value = tab.key)}
+                                                        >
+                                                            {tab.label}
+                                                        </button>
+                                                    ))
+                                                }
                                             </div>
 
                                             <div class={bem('tabPanel')}>
@@ -111,7 +127,7 @@ export const TaskDetailDietDetail = defineComponent(
                                                     activeTab.value === 'guide'
                                                         ? (
                                                                 <>
-                                                                    <HealthGuidePanel bem={bem} guide={pageData.value.guide} />
+                                                                    {hasGuide.value ? <HealthGuidePanel bem={bem} guide={pageData.value.guide} /> : null}
                                                                     <NextMealRecommendCard
                                                                         bem={bem}
                                                                         mealTime={pageData.value.mealTime}

@@ -130,3 +130,17 @@ export const uploadBase64 = (data: any) =>
         method: 'post',
         data,
     })
+
+export const dietTaskDetailsGet = (params: any) =>
+    taskComponentApi<any>({
+        url: '/comsrv/diet-prescription-v2/day-nutritional-intake',
+        method: 'post',
+        data: params,
+    })
+
+export const nextMealSuggestionsGet = (data: any) =>
+    taskComponentApi<any>({
+        url: '/comsrv/diet-prescription-v2/next-meal-suggestions',
+        method: 'post',
+        data,
+    })
