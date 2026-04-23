@@ -1,3 +1,4 @@
+import abnormalTips from '@src/assets/home/abnormal-tips.png'
 import imageDoctorAvatar from '@src/assets/svg/avatar-doctor.svg'
 import { IndicatorTrendsChart } from '@src/components/IndicatorTrendsChart/index.tsx'
 import { getMetricTrendItems } from '@src/components/IndicatorTrendsChart/server.ts'
@@ -5,10 +6,15 @@ import { createNamespace } from '@src/utils/create.ts'
 
 const [, bem] = createNamespace('TaskDetailBloodGlucose')
 
+type MetricStatus = 'high' | 'low' | 'normal' | 'unknown'
+
 interface RecordedContentProps {
     bloodGlucose: string
     recordTitle: string
     descriptionText: string
+    showAlert?: boolean
+    alertText?: string
+    metricStatus?: MetricStatus
     dateRangeText: string
     typeFilterText: string
     chartNames: string[]
@@ -24,6 +30,19 @@ interface RecordedContentProps {
 
 export const RecordedContent = (props: RecordedContentProps) => (
     <>
+        {
+            props.showAlert && props.alertText
+                ? (
+                        <div class={bem('alertCard')}>
+                            <div class={bem('alertTitle')}>
+                                <img width="15" height="15" src={abnormalTips} alt="" />
+                                <span>异常提醒</span>
+                            </div>
+                            <div class={bem('alertText')}>{props.alertText}</div>
+                        </div>
+                    )
+                : null
+        }
         <div class={bem('summaryCard')}>
             <div class={bem('summaryCardHeader')}>
                 <div class={bem('summaryCardTitle')}>
@@ -32,7 +51,9 @@ export const RecordedContent = (props: RecordedContentProps) => (
                     <span class={bem('recordInfo')}>i</span>
                 </div>
                 <strong class={bem('summaryCardValue')}>
-                    {props.bloodGlucose || '--'}
+                    <span class={bem('metricValue', { abnormal: props.metricStatus === 'high' || props.metricStatus === 'low' })}>
+                        {props.bloodGlucose || '--'}
+                    </span>
                     <small>mmol/L</small>
                 </strong>
             </div>

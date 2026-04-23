@@ -1,3 +1,4 @@
+import abnormalTips from '@src/assets/home/abnormal-tips.png'
 import imageDoctorAvatar from '@src/assets/svg/avatar-doctor.svg'
 import { IndicatorTrendsChart } from '@src/components/IndicatorTrendsChart/index.tsx'
 import { getMetricTrendItems } from '@src/components/IndicatorTrendsChart/server.ts'
@@ -5,10 +6,16 @@ import { createNamespace } from '@src/utils/create.ts'
 
 const [, bem] = createNamespace('TaskDetailBloodPressure')
 
+type MetricStatus = 'high' | 'low' | 'normal' | 'unknown'
+
 interface RecordedContentProps {
     systolicPressure: string
     diastolicPressure: string
     descriptionText: string
+    showAlert?: boolean
+    alertText?: string
+    systolicStatus?: MetricStatus
+    diastolicStatus?: MetricStatus
     dateRangeText: string
     showGuide?: boolean
     guideTimeText?: string
@@ -20,6 +27,19 @@ interface RecordedContentProps {
 
 export const RecordedContent = (props: RecordedContentProps) => (
     <>
+        {
+            props.showAlert && props.alertText
+                ? (
+                        <div class={bem('alertCard')}>
+                            <div class={bem('alertTitle')}>
+                                <img width="15" height="15" src={abnormalTips} alt="" />
+                                <span>异常提醒</span>
+                            </div>
+                            <div class={bem('alertText')}>{props.alertText}</div>
+                        </div>
+                    )
+                : null
+        }
         <div class={bem('summaryCard')}>
             <div class={bem('summaryCardHeader')}>
                 <div class={bem('summaryCardTitle')}>
@@ -28,9 +48,13 @@ export const RecordedContent = (props: RecordedContentProps) => (
                     <span class={bem('recordInfo')}>i</span>
                 </div>
                 <strong class={bem('summaryCardValue')}>
-                    {props.systolicPressure || '--'}
-                    /
-                    {props.diastolicPressure || '--'}
+                    <span class={bem('metricValue', { abnormal: props.systolicStatus === 'high' || props.systolicStatus === 'low' })}>
+                        {props.systolicPressure || '--'}
+                    </span>
+                    <span class={bem('metricDivider')}>/</span>
+                    <span class={bem('metricValue', { abnormal: props.diastolicStatus === 'high' || props.diastolicStatus === 'low' })}>
+                        {props.diastolicPressure || '--'}
+                    </span>
                     <small>mmHg</small>
                 </strong>
             </div>

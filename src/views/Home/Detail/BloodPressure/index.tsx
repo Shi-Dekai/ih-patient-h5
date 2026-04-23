@@ -16,6 +16,7 @@ import {
     createPickerValue,
     formatPickerValue,
     formatTimeValues,
+    getBloodPressureAlertState,
     getCurrentTimeValues,
     parseTimeValues,
 } from '@src/views/Home/Detail/BloodPressure/utils.ts'
@@ -77,6 +78,7 @@ export const TaskDetailBloodPressure = defineComponent(
         const reviewData = computed(() => detail.value?.review?.data || null)
         const isRecordedView = computed(() => detail.value?.task?.status === TASK_STATUS.COMPLETED && !state.isRetaking)
         const showGuide = computed(() => hasValueObject(reviewData.value))
+        const pressureAlertState = computed(() => getBloodPressureAlertState(state.formData.systolic_pressure, state.formData.diastolic_pressure))
         const currentImage = computed(() => state.imageList[0]?.url || state.imageList[0]?.content || '')
         const displayMeasureTime = computed(() => state.formData.measure_time.slice(0, 5))
         const chartRequestParams = computed(() => ({
@@ -220,6 +222,10 @@ export const TaskDetailBloodPressure = defineComponent(
                                                             systolicPressure={state.formData.systolic_pressure}
                                                             diastolicPressure={state.formData.diastolic_pressure}
                                                             descriptionText={DESCRIPTION_TEXT}
+                                                            showAlert={pressureAlertState.value.hasAbnormal}
+                                                            alertText={pressureAlertState.value.alertText}
+                                                            systolicStatus={pressureAlertState.value.systolicStatus}
+                                                            diastolicStatus={pressureAlertState.value.diastolicStatus}
                                                             dateRangeText={dateRangeText.value}
                                                             showGuide={showGuide.value}
                                                             guideTimeText={guideTimeText.value}

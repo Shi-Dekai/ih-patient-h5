@@ -102,6 +102,7 @@
         background: rgb(41 41 41 / 50%);
     }
 
+    &__alertCard,
     &__summaryCard,
     &__chartCard,
     &__guideCard {
@@ -112,6 +113,42 @@
         background: #fff;
         box-shadow: 0 6px 20px rgb(54 86 140 / 8%);
         box-sizing: border-box;
+    }
+
+    &__alertCard {
+        padding: 10px;
+        background: linear-gradient(180deg, #fff5e9 0%, #fff1df 100%);
+    }
+
+    &__alertTitle {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #ff8d22;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 22px;
+    }
+
+    &__alertIcon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 12px;
+        font-style: normal;
+        background: linear-gradient(180deg, #ffa13a 0%, #ff7a00 100%);
+        box-shadow: 0 4px 10px rgb(255 136 36 / 24%);
+    }
+
+    &__alertText {
+        margin-top: 8px;
+        color: #ff8d22;
+        font-size: 12px;
+        line-height: 22px;
     }
 
     &__summaryCard {
@@ -177,10 +214,24 @@
 
         small {
             margin-left: 2px;
+            color: inherit;
             font-size: 12px;
             font-weight: 700;
             text-transform: lowercase;
         }
+    }
+
+    &__metricValue {
+        color: #4e5dff;
+    }
+
+    &__metricValue--abnormal {
+        color: #ff4d6d;
+    }
+
+    &__metricDivider {
+        margin: 0 2px;
+        color: #4e5dff;
     }
 
     &__summaryCardText {
