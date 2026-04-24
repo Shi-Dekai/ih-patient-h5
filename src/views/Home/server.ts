@@ -144,3 +144,10 @@ export const nextMealSuggestionsGet = (data: any) =>
         method: 'post',
         data,
     })
+
+export const exerciseModePageGet = (data: any) =>
+    contentApi<any>({
+        url: '/exercise-type/page',
+        method: 'post',
+        data,
+    })

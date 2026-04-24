@@ -9,6 +9,7 @@ export default [
     { path: '/taskDetail/diet', name: 'TaskDetailDiet', meta: { title: '饮食打卡' }, component: () => import('@src/views/Home/Detail/Diet') },
     { path: '/taskDetail/diet/detail', name: 'TaskDetailDietDetail', meta: { title: '饮食打卡详情' }, component: () => import('@src/views/Home/Detail/DietDetail') },
     { path: '/taskDetail/diet/recommend', name: 'TaskDetailDietRecommend', meta: { title: '\u63A8\u8350\u98DF\u6750' }, component: () => import('@src/views/Home/Detail/DietRecommend') },
+    { path: '/taskDetail/exercise', name: 'TaskDetailExercise', meta: { title: '运动打卡' }, component: () => import('@src/views/Home/Detail/Exercise') },
     { path: '/taskDetail/waistline', name: 'TaskDetailWaistline', meta: { title: '腰围打卡' }, component: () => import('@src/views/Home/Detail/Waistline') },
     { path: '/taskDetail/weight', name: 'TaskDetailWeight', meta: { title: '体重体脂打卡' }, component: () => import('@src/views/Home/Detail/Weight') },
     { path: '/taskDetail/plan', name: 'TaskDetailPlan', meta: { title: '复查计划' }, component: () => import('@src/views/Home/Detail/Plan') },

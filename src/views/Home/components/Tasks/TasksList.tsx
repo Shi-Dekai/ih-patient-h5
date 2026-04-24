@@ -107,6 +107,8 @@ export const TasksList = defineComponent(
                                                                             } else {
                                                                                 router.push({ name: 'TaskDetailDietDetail', query })
                                                                             }
+                                                                        } else if (item.biz_com_id === COMPONENT_TYPE.EXERCISE) {
+                                                                            router.push({ name: 'TaskDetailExercise', query })
                                                                         } else if (item.biz_com_id === COMPONENT_TYPE.WAISTLINE) {
                                                                             router.push({ name: 'TaskDetailWaistline', query })
                                                                         } else if (item.biz_com_id === COMPONENT_TYPE.WEIGHT) {
