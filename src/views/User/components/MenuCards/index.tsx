@@ -36,13 +36,13 @@ export const UserMenuCards = defineComponent(
                             { icon: '3', title: '诊疗记录', to: { name: 'MedicalRecords' } },
                         ],
                     },
-                    // {
-                    //     title: '服务记录',
-                    //     key: 'server',
-                    //     list: [
-                    //         { icon: '1', title: '风险评估', to: { name: 'Questionnaire', query: { cancerCenter: 1 } } },
-                    //     ],
-                    // },
+                    {
+                        title: '服务记录',
+                        key: 'server',
+                        list: [
+                            { icon: '1', title: '风险评估', to: { name: 'DiseaseRiskAssessment', query: { cancerCenter: 1 } } },
+                        ],
+                    },
                     // {
                     //     title: '系统设置',
                     //     key: 'setting',

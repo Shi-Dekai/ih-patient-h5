@@ -1,6 +1,6 @@
 import type {
+    ComponentOption,
     DiseaseRiskAssessmentItem,
-    DiseaseRiskLevel,
 } from '@src/views/User/DiseaseRiskAssessment/server.ts'
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmDataList } from '@gupo-mobile/ui'
@@ -8,12 +8,8 @@ import { GpmButton, GpmDatePicker, GpmIcon } from '@src/components/UI'
 import { usePopup } from '@src/hooks/usePopup'
 import { createNamespace } from '@src/utils/create.ts'
 import { dayjs } from '@src/utils/time.ts'
-import { showToast } from '@src/utils/toast.ts'
-import {
-    getDiseaseRiskAssessmentList,
-    RISK_LEVEL_OPTIONS,
-} from '@src/views/User/DiseaseRiskAssessment/server.ts'
-import { computed, defineComponent, ref } from 'vue'
+import { evaluationListDisease, getListByDiseaseNo } from '@src/views/User/DiseaseRiskAssessment/server.ts'
+import { computed, defineComponent, onMounted, ref } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('UserDiseaseRiskAssessment')
@@ -22,55 +18,107 @@ const componentProps = {} as const
 
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
+const getDiseaseRiskAssessmentList = async (params: Record<string, any> = {}) => {
+    const { component_id, start_date, end_date, ...rest } = params
+
+    const requestData: Record<string, any> = {
+        status: 1,
+        ...rest,
+    }
+
+    if (component_id) {
+        requestData.component_id = component_id
+    }
+
+    if (start_date) {
+        requestData.start_date = start_date
+    }
+
+    if (end_date) {
+        requestData.end_date = end_date
+    }
+
+    const response = await evaluationListDisease(requestData)
+    return response.data
+}
+
 export const UserDiseaseRiskAssessment = defineComponent(
     (props: ComponentProps) => {
-        const { Popup: LevelPopup, showPopup: showLevelPopup, closePopup: closeLevelPopup } = usePopup()
-        const { Popup: DatePopup, showPopup: showDatePopup, closePopup: closeDatePopup } = usePopup()
+        const { Popup: TypePopup, showPopup: showTypePopup, closePopup: closeTypePopup } = usePopup()
+        const { Popup: StartDatePopup, showPopup: showStartDatePopup, closePopup: closeStartDatePopup } = usePopup()
+        const { Popup: EndDatePopup, showPopup: showEndDatePopup, closePopup: closeEndDatePopup } = usePopup()
 
-        const level = ref<DiseaseRiskLevel | ''>('')
-        const selectedDate = ref('')
+        const selectedType = ref<number | null>(null)
+        const startDate = ref('')
+        const endDate = ref('')
 
         const now = dayjs()
-        const datePickerValue = ref([now.year(), now.month() + 1, now.date()])
+        const startDatePickerValue = ref([now.year(), now.month() + 1, now.date()])
+        const endDatePickerValue = ref([now.year(), now.month() + 1, now.date()])
 
-        const levelText = computed(
-            () => RISK_LEVEL_OPTIONS.find(option => option.value === level.value)?.label || '全部',
+        const assessmentTypeOptions = ref<ComponentOption[]>([{ label: '全部', value: 0 }])
+
+        onMounted(async () => {
+            const { data } = await getListByDiseaseNo({ com_kind: 1, com_status: 1, com_type: 202 })
+            if (data?.data) {
+                const options = data.data.map((v: any) => ({
+                    label: v.com_name,
+                    value: v.component_id,
+                }))
+                assessmentTypeOptions.value = [{ label: '全部', value: 0 }, ...options]
+            }
+        })
+
+        const typeText = computed(
+            () => assessmentTypeOptions.value.find(option => option.value === selectedType.value)?.label || '全部',
         )
-        const dateText = computed(() => selectedDate.value || '选择时间')
 
-        const listKey = computed(() => `${level.value}-${selectedDate.value}`)
+        const startDateText = computed(() => startDate.value || '开始时间')
+        const endDateText = computed(() => endDate.value || '结束时间')
 
-        const handleSelectLevel = (nextLevel: DiseaseRiskLevel | '') => {
-            level.value = nextLevel
-            closeLevelPopup()
+        const listKey = computed(() => `${selectedType.value}-${startDate.value}-${endDate.value}`)
+
+        const handleSelectType = (type: number) => {
+            selectedType.value = type === 0 ? null : type
+            closeTypePopup()
         }
 
-        const handleConfirmDate = () => {
-            const [year, month, day] = datePickerValue.value
-            selectedDate.value = dayjs(`${year}-${month}-${day}`).format('YYYY-MM-DD')
-            closeDatePopup()
+        const handleConfirmStartDate = () => {
+            const [year, month, day] = startDatePickerValue.value
+            startDate.value = dayjs(`${year}-${month}-${day}`).format('YYYY-MM-DD')
+            closeStartDatePopup()
         }
 
-        const handleResetDate = () => {
-            selectedDate.value = ''
-            const current = dayjs()
-            datePickerValue.value = [current.year(), current.month() + 1, current.date()]
-            closeDatePopup()
+        const handleConfirmEndDate = () => {
+            const [year, month, day] = endDatePickerValue.value
+            endDate.value = dayjs(`${year}-${month}-${day}`).format('YYYY-MM-DD')
+            closeEndDatePopup()
         }
 
-        const handleDetail = (item: DiseaseRiskAssessmentItem) => {
-            showToast(`查看详情（${item.title}）功能待接入`)
+        const handleResetStartDate = () => {
+            startDate.value = ''
+            closeStartDatePopup()
+        }
+
+        const handleResetEndDate = () => {
+            endDate.value = ''
+            closeEndDatePopup()
         }
 
         return () => (
             <div class={bem()}>
                 <div class={bem('filters')}>
-                    <button class={bem('filters-item')} onClick={showLevelPopup}>
-                        <span class={bem('filters-item-name')}>{levelText.value}</span>
+                    <button class={bem('filters-item')} onClick={showTypePopup}>
+                        <span class={bem('filters-item-name')}>{typeText.value}</span>
                         <GpmIcon name="arrow-down" size="12" class={bem('filters-item-icon')} />
                     </button>
-                    <button class={bem('filters-item')} onClick={showDatePopup}>
-                        <span class={bem('filters-item-name')}>{dateText.value}</span>
+                    <button class={bem('filters-item')} onClick={showStartDatePopup}>
+                        <span class={bem('filters-item-name')}>{startDateText.value}</span>
+                        <GpmIcon name="arrow-down" size="12" class={bem('filters-item-icon')} />
+                    </button>
+                    <span style={{ lineHeight: '25px', color: '#666' }}>至</span>
+                    <button class={bem('filters-item')} onClick={showEndDatePopup}>
+                        <span class={bem('filters-item-name')}>{endDateText.value}</span>
                         <GpmIcon name="arrow-down" size="12" class={bem('filters-item-icon')} />
                     </button>
                 </div>
@@ -81,56 +129,62 @@ export const UserDiseaseRiskAssessment = defineComponent(
                         definiteHeight
                         request={getDiseaseRiskAssessmentList}
                         requestParams={{
-                            risk_level: level.value,
-                            assess_date: selectedDate.value,
+                            component_id: selectedType.value,
+                            start_date: startDate.value,
+                            end_date: endDate.value,
                         }}
                         listItem={({ item }) => (
                             <div class={bem('card')}>
                                 <div class={bem('card-header')}>
-                                    <h3 class={bem('card-title')}>{item.title}</h3>
-                                    <span class={bem('card-tag', item.level)}>{item.levelText}</span>
+                                    <h3 class={bem('card-title')}>{item.eval_name}</h3>
                                 </div>
                                 <div class={bem('card-body')}>
                                     <span class={bem('card-label')}>评估时间：</span>
-                                    <span class={bem('card-time')}>{item.assessTime}</span>
-                                </div>
-                                <div class={bem('card-footer')}>
-                                    <GpmButton plain type="primary" class={bem('card-button')} onClick={() => handleDetail(item)}>
-                                        查看详情
-                                    </GpmButton>
+                                    <span class={bem('card-time')}>{item.finish_time || '--'}</span>
                                 </div>
                             </div>
                         )}
                     />
                 </div>
 
-                <LevelPopup position="bottom" round>
+                <TypePopup position="bottom" round>
                     <div class={bem('popup')}>
-                        <div class={bem('popup-title')}>风险等级</div>
+                        <div class={bem('popup-title')}>评估项目类型</div>
                         <div class={bem('popup-levels')}>
-                            {RISK_LEVEL_OPTIONS.map(option => (
+                            {assessmentTypeOptions.value.map(option => (
                                 <button
-                                    key={option.label}
-                                    class={bem('popup-level', { active: option.value === level.value })}
-                                    onClick={() => handleSelectLevel(option.value)}
+                                    key={option.value}
+                                    class={bem('popup-level', { active: option.value === (selectedType.value || 0) })}
+                                    onClick={() => handleSelectType(option.value)}
                                 >
                                     {option.label}
                                 </button>
                             ))}
                         </div>
                     </div>
-                </LevelPopup>
+                </TypePopup>
 
-                <DatePopup position="bottom" round>
+                <StartDatePopup position="bottom" round>
                     <div class={bem('popup')}>
-                        <div class={bem('popup-title')}>选择时间</div>
-                        <GpmDatePicker v-model={datePickerValue.value} />
+                        <div class={bem('popup-title')}>选择开始时间</div>
+                        <GpmDatePicker v-model={startDatePickerValue.value} />
                         <div class={bem('popup-actions')}>
-                            <GpmButton plain onClick={handleResetDate}>清空</GpmButton>
-                            <GpmButton type="primary" onClick={handleConfirmDate}>确定</GpmButton>
+                            <GpmButton plain onClick={handleResetStartDate}>清空</GpmButton>
+                            <GpmButton type="primary" onClick={handleConfirmStartDate}>确定</GpmButton>
                         </div>
                     </div>
-                </DatePopup>
+                </StartDatePopup>
+
+                <EndDatePopup position="bottom" round>
+                    <div class={bem('popup')}>
+                        <div class={bem('popup-title')}>选择结束时间</div>
+                        <GpmDatePicker v-model={endDatePickerValue.value} />
+                        <div class={bem('popup-actions')}>
+                            <GpmButton plain onClick={handleResetEndDate}>清空</GpmButton>
+                            <GpmButton type="primary" onClick={handleConfirmEndDate}>确定</GpmButton>
+                        </div>
+                    </div>
+                </EndDatePopup>
             </div>
         )
     },
