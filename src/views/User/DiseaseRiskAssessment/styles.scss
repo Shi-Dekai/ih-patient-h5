@@ -1,0 +1,180 @@
+.userDiseaseRiskAssessment {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #f6f7f9;
+
+    &__filters {
+        flex-shrink: 0;
+        display: flex;
+        gap: 10px;
+        padding: 10px 12px;
+        background: #ffffff;
+    }
+
+    &__filters-item {
+        height: 25px;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: none;
+        border-radius: 17px;
+        background: #ececef;
+        color: #333;
+        font-size: 12px;
+        line-height: 22px;
+    }
+
+    &__filters-item-name {
+        flex: 1;
+    }
+
+    &__filters-item-icon {
+        margin-right: 6px;
+        color: #666;
+    }
+
+    &__list {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+
+        .gpm-data-list {
+            flex: 1;
+            min-height: 0;
+        }
+    }
+
+    &__card {
+        margin: 10px 15px 0;
+        border-radius: 12px;
+        background: #fff;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(48, 58, 85, 0.08);
+    }
+
+    &__card-header {
+        padding: 15px 0 14px 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #efefef;
+        gap: 8px;
+    }
+
+    &__card-title {
+        margin: 0;
+        color: #303133;
+        font-size: 14px;
+        line-height: 14px;
+        font-weight: 600;
+    }
+
+    &__card-tag {
+        flex-shrink: 0;
+        padding: 4px 6px;
+        border-radius: 4px 0 0 4px;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    &__card-tag--low {
+        color: #41c6b6;
+        background: #e5f9f8;
+    }
+
+    &__card-tag--medium {
+        color: #f0a545;
+        background: #fff3e5;
+    }
+
+    &__card-tag--high {
+        color: #ff6a6f;
+        background: #ffe9eb;
+    }
+
+    &__card-body {
+        display: flex;
+        align-items: center;
+        padding: 15px 15px 10px 15px;
+        font-size: 14px;
+        line-height: 14px;
+    }
+
+    &__card-label {
+        font-weight: 400;
+        font-size: 14px;
+        color: #878791;
+        line-height: 14px;
+    }
+
+    &__card-time {
+        margin-left: 10px;
+        color: #1c1c1c;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 14px;
+    }
+
+    &__card-footer {
+        padding: 0 15px 15px;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    &__card-button {
+        min-width: 76px;
+        height: 28px;
+        border-radius: 6px;
+        font-weight: 400;
+        font-size: 12px;
+    }
+
+    &__popup {
+        padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+        background: #fff;
+    }
+
+    &__popup-title {
+        text-align: center;
+        font-size: 16px;
+        color: #303133;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    &__popup-levels {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    &__popup-level {
+        height: 36px;
+        border: 1px solid #e3e5ea;
+        border-radius: 18px;
+        color: #303133;
+        font-size: 14px;
+        background: #fff;
+    }
+
+    &__popup-level--active {
+        color: #5c5cfa;
+        border-color: #7a75ff;
+        background: #f2f1ff;
+    }
+
+    &__popup-actions {
+        margin-top: 12px;
+        display: flex;
+        gap: 10px;
+
+        .van-button {
+            flex: 1;
+        }
+    }
+}
