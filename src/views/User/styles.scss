@@ -40,6 +40,28 @@
             }
         }
     }
+
+    &__nameRow {
+        display: flex;
+        gap: $space2;
+        align-items: center;
+    }
+
+    &__switchTrigger {
+        display: inline-flex;
+        padding: 0;
+        color: #fff;
+        background: transparent;
+        border: none;
+        outline: none;
+        align-items: center;
+        justify-content: center;
+
+        .gupoIcons {
+            font-size: 20px;
+        }
+    }
+
     &__shortcut {
         display: flex;
         margin: 0 $space4 $space4;

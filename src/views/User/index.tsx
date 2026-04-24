@@ -2,12 +2,14 @@ import type { ExtractPublicPropTypes } from 'vue'
 import { GlobalAvatar } from '@src/components/GlobalAvatar'
 import { GlobalTabbar } from '@src/components/GlobalTabbar'
 import { router } from '@src/router'
+import { useStoreApp } from '@src/store/modules/app.ts'
 import { useStoreUser } from '@src/store/modules/user.ts'
 import { createNamespace } from '@src/utils/create'
+import { diseaseOptions, DiseaseSwitchPopup } from '@src/views/User/components/DiseaseSwitchPopup'
 import { UserMenuCards } from '@src/views/User/components/MenuCards'
 import { UserMenuList } from '@src/views/User/components/MenuList'
 import { IconCustom } from 'gupo-icons-vue3'
-import { defineComponent } from 'vue'
+import { defineComponent, ref } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('user')
@@ -18,7 +20,23 @@ type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
 export default defineComponent(
     (props: ComponentProps) => {
+        const storeApp = useStoreApp()
         const storeUser = useStoreUser()
+        const popupVisible = ref(false)
+
+        const handleDiseaseSwitch = (item: typeof diseaseOptions[number]) => {
+            if (item.code === storeApp.diseaseParams.scene_code && item.sceneCode === storeApp.diseaseParams.disease_code) {
+                popupVisible.value = false
+                return
+            }
+
+            storeApp.setDiseaseParams({
+                disease_code: item.sceneCode,
+                scene_code: item.code,
+            })
+            window.location.reload()
+        }
+
         return () => (
             <section class={bem()}>
                 <div class={bem('header')}>
@@ -27,7 +45,12 @@ export default defineComponent(
                             <GlobalAvatar size={56} />
                         </div>
                         <div class="infoData">
-                            <em>{storeUser.user.display_name}</em>
+                            <div class={bem('nameRow')}>
+                                <em>{storeUser.user.display_name}</em>
+                                <button class={bem('switchTrigger')} type="button" onClick={() => (popupVisible.value = true)}>
+                                    <IconCustom icon="family/switch" />
+                                </button>
+                            </div>
                             <p>
                                 {storeUser.user.display_gender}
                                 {' '}
@@ -50,6 +73,14 @@ export default defineComponent(
                 <UserMenuCards />
                 {/* <UserMenuList /> */}
                 <GlobalTabbar />
+                <DiseaseSwitchPopup
+                    show={popupVisible.value}
+                    options={diseaseOptions}
+                    currentCode={storeApp.diseaseParams.scene_code}
+                    currentSceneCode={storeApp.diseaseParams.disease_code}
+                    onClose={() => (popupVisible.value = false)}
+                    onSwitch={handleDiseaseSwitch}
+                />
             </section>
         )
     },
