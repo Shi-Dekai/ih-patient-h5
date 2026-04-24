@@ -11,7 +11,7 @@ import { getIndicatorTrendsDetail, normalizeIndicatorTrendResponse } from './ser
 import './styles.scss'
 
 const [name, bem] = createNamespace('IndicatorTrendsChart')
-const lineColors = ['#18c39c', '#0facff', '#ffaf0f']
+const defaultLineColors = ['#18c39c', '#0facff', '#ffaf0f']
 
 const componentProps = {
     group: String,
@@ -20,11 +20,17 @@ const componentProps = {
     data: Array as PropType<IndicatorTrendItem[][]>,
     requestParams: Object as PropType<Record<string, any>>,
     request: Function as PropType<(params: Record<string, any>) => Promise<any>>,
+    hideLegend: Boolean,
+    dateFormat: {
+        type: String,
+        default: 'MM-DD',
+    },
+    lineColors: Array as PropType<string[]>,
 } as const
 
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
-const formatChartDate = (date?: string) => date ? dayjs(date).format('MM-DD') : ''
+const formatChartDate = (date?: string, format = 'MM-DD') => date ? dayjs(date).format(format) : ''
 const isBloodPressureGroup = (group?: string) => `${group || ''}`.includes('血压')
 const normalizeValue = (value: number | string) => {
     const current = Number(value)
@@ -36,6 +42,8 @@ export const IndicatorTrendsChart = defineComponent(
         const loading = ref(false)
         const list = ref<IndicatorTrendItem[][]>([])
         let requestSequence = 0
+
+        const resolvedLineColors = computed(() => props.lineColors?.length ? props.lineColors : defaultLineColors)
 
         const types = computed(() => {
             if (Array.isArray(props.type))
@@ -60,7 +68,7 @@ export const IndicatorTrendsChart = defineComponent(
                 item.map(point => ({
                     ...point,
                     value: Number.parseInt(`${point.value}`, 10) || 0,
-                    date: formatChartDate(point.date),
+                    date: formatChartDate(point.date, props.dateFormat),
                 })),
             )
         })
@@ -69,7 +77,7 @@ export const IndicatorTrendsChart = defineComponent(
             if (isBloodPressureGroup(props.group) || isEmpty.value)
                 return {}
 
-            const xAxisData = (chartData.value.find(item => item?.length) || []).map(item => formatChartDate(item.date))
+            const xAxisData = (chartData.value.find(item => item?.length) || []).map(item => formatChartDate(item.date, props.dateFormat))
 
             return {
                 grid: {
@@ -79,7 +87,7 @@ export const IndicatorTrendsChart = defineComponent(
                     bottom: '18%',
                 },
                 legend: {
-                    show: chartData.value.length > 1,
+                    show: !props.hideLegend && chartData.value.length > 1,
                     selectedMode: false,
                     bottom: 0,
                 },
@@ -93,7 +101,7 @@ export const IndicatorTrendsChart = defineComponent(
                     position: 'left',
                 },
                 series: chartData.value.map((item, index) => {
-                    const color = lineColors[index] || lineColors[lineColors.length - 1]
+                    const color = resolvedLineColors.value[index] || resolvedLineColors.value[resolvedLineColors.value.length - 1]
                     return {
                         name: names.value[index] || names.value[0] || '',
                         type: 'line',

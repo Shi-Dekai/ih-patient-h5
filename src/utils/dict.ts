@@ -140,3 +140,17 @@ export const OPACITY = [
     'FC',
     'FF',
 ]
+
+export const TASK_TYPE = {
+    WEEK: 101,
+    PUNCH: 102,
+    SUMMARY: 107,
+    label: {
+        101: '周点评',
+        102: '打卡反馈',
+        103: '预警反馈',
+        105: '医生打卡',
+        106: '流程任务',
+        107: '管理总结',
+    },
+}

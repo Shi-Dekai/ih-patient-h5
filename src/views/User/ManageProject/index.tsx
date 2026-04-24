@@ -40,9 +40,9 @@ export const UserManageProject = defineComponent(
                     <GpmTab title="任务日历">
                         <ManageProjectTaskCalendar />
                     </GpmTab>
-                    {/* <GpmTab title="周点评"> */}
-                    {/*    <ManageProjectWeekReview /> */}
-                    {/* </GpmTab> */}
+                    <GpmTab title="周点评">
+                        <ManageProjectWeekReview />
+                    </GpmTab>
                 </GpmTabs>
                 {/* <GpmBottomButton buttons={[ */}
                 {/*    { text: '历史管理方案' }, */}

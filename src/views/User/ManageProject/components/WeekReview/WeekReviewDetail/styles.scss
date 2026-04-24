@@ -1,0 +1,74 @@
+.manageProjectWeekReviewDetail {
+    min-height: 100vh;
+    background: #f5f6fb;
+
+    &__hero {
+        padding: 26px 24px 92px;
+        background: linear-gradient(180deg, #4e4efe 0%, #6a6bff 100%);
+        color: #fff;
+    }
+
+    &__heroTitle {
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 32px;
+        word-break: break-word;
+    }
+
+    &__heroSource {
+        margin-top: 14px;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 15px;
+        line-height: 22px;
+        word-break: break-word;
+    }
+
+    &__body {
+        position: relative;
+        z-index: 1;
+        margin-top: -42px;
+        padding: 0 16px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    &__section {
+        padding: 26px 22px;
+        border-radius: 28px;
+        background: #fff;
+        box-shadow: 0 12px 40px rgba(65, 71, 103, 0.08);
+
+        &:not(:last-child) {
+            margin-bottom: 16px;
+        }
+    }
+
+    &__sectionTitle {
+        margin-bottom: 20px;
+        color: #1f2430;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 30px;
+    }
+
+    &__content {
+        color: #202531;
+    }
+
+    &__paragraph {
+        margin: 0;
+        font-size: 16px;
+        line-height: 30px;
+        white-space: pre-wrap;
+        word-break: break-word;
+
+        &:not(:last-child) {
+            margin-bottom: 10px;
+        }
+    }
+
+    &__state {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 260px;
+    }
+}
