@@ -2,6 +2,7 @@ import type { RouteRecordRaw } from 'vue-router'
 
 export default [
     { path: '/user', name: 'User', meta: { title: '我的', tabBar: true }, component: () => import('@src/views/User') },
+    { path: '/user/healthArchive', name: 'UserHealthArchive', meta: { title: '健康档案' }, component: () => import('@src/views/User/HealthArchive') },
     { path: '/user/setting', name: 'UserSetting', meta: { title: '设置' }, component: () => import('@src/views/User/Setting') },
     { path: '/user/privacyAgreement', name: 'UserPrivacyAgreement', meta: { title: '用户隐私协议' }, component: () => import('@src/views/User/PrivacyAgreement') },
     { path: '/user/feedback', name: 'UserFeedback', meta: { title: '留言反馈' }, component: () => import('@src/views/User/Feedback') },

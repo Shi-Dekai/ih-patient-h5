@@ -38,7 +38,7 @@ export default defineComponent(
                     </div>
                 </div>
                 <div class={bem('shortcut')}>
-                    <div class={bem('shortcut-item')}>
+                    <div class={bem('shortcut-item')} onClick={() => router.push({ name: 'UserHealthArchive' })}>
                         <IconCustom icon="user/shortcut-1" />
                         <p>健康档案</p>
                     </div>
