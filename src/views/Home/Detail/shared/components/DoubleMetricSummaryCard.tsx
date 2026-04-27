@@ -1,3 +1,4 @@
+import type { MetricStatus } from '@src/views/Home/Detail/shared/components/SingleMetricSummaryCard.tsx'
 import { IconCustom } from 'gupo-icons-vue3'
 
 interface DoubleMetricSummaryCardProps {
@@ -6,6 +7,8 @@ interface DoubleMetricSummaryCardProps {
     descriptionText: string
     leftValue: string
     rightValue: string
+    systolicStatus?: MetricStatus
+    diastolicStatus?: MetricStatus
     unit: string
     editable?: boolean
     onClick?: () => void
@@ -22,8 +25,13 @@ export const DoubleMetricSummaryCard = (props: DoubleMetricSummaryCardProps) => 
             <strong class={props.bem('summaryCardValue')}>
                 {props.editable ? <IconCustom icon="task/blood-edit" style="margin-right: 8px" /> : null}
                 {props.leftValue || '--'}
-                /
-                {props.rightValue || '--'}
+                <span class={props.bem('metricValue', { abnormal: props.systolicStatus === 'high' || props.systolicStatus === 'low' })}>
+                    {props.leftValue || '--'}
+                </span>
+                <span class={props.bem('metricDivider')}>/</span>
+                <span class={props.bem('metricValue', { abnormal: props.diastolicStatus === 'high' || props.diastolicStatus === 'low' })}>
+                    {props.rightValue || '--'}
+                </span>
                 <small>{props.unit}</small>
             </strong>
         </div>

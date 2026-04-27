@@ -49,6 +49,8 @@ export const RecordedContent = (props: RecordedContentProps) => (
             descriptionText={props.descriptionText}
             leftValue={props.systolicPressure}
             rightValue={props.diastolicPressure}
+            systolicStatus={props.systolicStatus}
+            diastolicStatus={props.diastolicStatus}
             unit="mmHg"
         />
         <TrendChartCard

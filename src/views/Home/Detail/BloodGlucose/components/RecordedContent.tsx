@@ -1,15 +1,11 @@
+import type { MetricStatus } from '@src/views/Home/Detail/shared/components/SingleMetricSummaryCard.tsx'
 import abnormalTips from '@src/assets/home/abnormal-tips.png'
-import imageDoctorAvatar from '@src/assets/svg/avatar-doctor.svg'
-import { IndicatorTrendsChart } from '@src/components/IndicatorTrendsChart/index.tsx'
-import { getMetricTrendItems } from '@src/components/IndicatorTrendsChart/server.ts'
 import { createNamespace } from '@src/utils/create.ts'
 import { GuideCard } from '@src/views/Home/Detail/shared/components/GuideCard.tsx'
 import { SingleMetricSummaryCard } from '@src/views/Home/Detail/shared/components/SingleMetricSummaryCard.tsx'
 import { TrendChartCard } from '@src/views/Home/Detail/shared/components/TrendChartCard.tsx'
 
 const [, bem] = createNamespace('TaskDetailBloodGlucose')
-
-type MetricStatus = 'high' | 'low' | 'normal' | 'unknown'
 
 interface RecordedContentProps {
     bloodGlucose: string
@@ -50,6 +46,7 @@ export const RecordedContent = (props: RecordedContentProps) => (
             bem={bem}
             title={props.recordTitle}
             descriptionText={props.descriptionText}
+            metricStatus={props.metricStatus}
             value={props.bloodGlucose}
             unit="mmol/L"
         />

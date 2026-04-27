@@ -1,5 +1,6 @@
 import { IconCustom } from 'gupo-icons-vue3'
 
+export type MetricStatus = 'high' | 'low' | 'normal' | 'unknown'
 interface SingleMetricSummaryCardProps {
     bem: (element?: string, mods?: Record<string, boolean>) => string
     title: string
@@ -7,6 +8,7 @@ interface SingleMetricSummaryCardProps {
     value: string
     unit: string
     editable?: boolean
+    metricStatus?: MetricStatus
     onClick?: () => void
 }
 
@@ -20,7 +22,9 @@ export const SingleMetricSummaryCard = (props: SingleMetricSummaryCardProps) => 
             </div>
             <strong class={props.bem('summaryCardValue')}>
                 {props.editable ? <IconCustom icon="task/blood-edit" style="margin-right: 8px" /> : null}
-                {props.value || '--'}
+                <span class={props.bem('metricValue', { abnormal: props.metricStatus === 'high' || props.metricStatus === 'low' })}>
+                    {props.value || '--'}
+                </span>
                 <small>{props.unit}</small>
             </strong>
         </div>
