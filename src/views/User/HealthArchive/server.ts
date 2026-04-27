@@ -1,4 +1,4 @@
-import { residentArchiveInfoGet as residentArchiveInfoRequest } from '@src/views/Home/server.ts'
+import { residentApi } from '@src/api/modules/auth.ts'
 
 export interface ResidentArchiveMetadata {
     color?: string
@@ -33,10 +33,16 @@ export interface ResidentArchiveSection {
     columns: ResidentArchiveColumn[]
 }
 
-export interface ResidentArchiveResponse {
-    message: string
-    code: number
-    data: ResidentArchiveSection[]
-}
+export const residentArchiveInfoGet = (params: any) =>
+    residentApi<any>({
+        url: '/v2/resident/resident-archive/info',
+        method: 'get',
+        params,
+    })
 
-export const residentArchiveInfoGet = (data: Record<string, any>) => residentArchiveInfoRequest(data)
+export const residentArchiveUpdateInfo = (data: any) =>
+    residentApi<any>({
+        url: '/v2/resident/resident-archive/update-info',
+        method: 'post',
+        data,
+    })

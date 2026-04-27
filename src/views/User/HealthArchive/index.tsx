@@ -4,6 +4,7 @@ import { GpmEmpty, GpmSkeleton, GpmTab, GpmTabs } from '@src/components/UI'
 import { useStoreUser } from '@src/store/modules/user.ts'
 import { createNamespace } from '@src/utils/create.ts'
 import { closeToast, showLoadingToast } from '@src/utils/toast.ts'
+import { ArchiveRecordEntry } from '@src/views/User/HealthArchive/components/ArchiveRecordEntry'
 import { residentArchiveInfoGet } from '@src/views/User/HealthArchive/server.ts'
 import { computed, defineComponent, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
@@ -225,6 +226,7 @@ export const UserHealthArchive = defineComponent(
                         <GpmEmpty title="暂无健康档案" description="暂未查询到居民档案信息，请稍后再试。" customImg="warn" />
                     </div>
                 )}
+                {!!sections.value.length && <ArchiveRecordEntry onSaved={archiveInfoGet} />}
             </div>
         )
     },

@@ -151,10 +151,3 @@ export const exerciseModePageGet = (data: any) =>
         method: 'post',
         data,
     })
-
-export const residentArchiveInfoGet = (params: any) =>
-    residentApi<any>({
-        url: '/v2/resident/resident-archive/info',
-        method: 'get',
-        params,
-    })
