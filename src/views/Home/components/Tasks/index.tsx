@@ -32,7 +32,7 @@ export const Tasks = defineComponent(
         }
         const taskStatus = ref<Record<string, boolean>>({})
         const taskStatusGet = async () => {
-            const { data } = await getTaskStatus({ start_plan_time: `${formatTime({ format: false }).add(-12, 'month').format('YYYY-MM-DD')} 00:00:00`, end_plan_time: `${formatTime({ format: false }).add(12, 'month').format('YYYY-MM-DD')} 23:59:59`, page_size: 999, page_num: 1 })
+            const { data } = await getTaskStatus({ start_plan_time: `${formatTime({ format: false }).add(-12, 'month').format('YYYY-MM-DD')} 00:00:00`, end_plan_time: `${formatTime({ format: false }).add(12, 'month').format('YYYY-MM-DD')} 23:59:59`, page_size: 999999, page_num: 1 })
             const _groupDateData = groupBy(data.list || [], item => formatTime({ time: item.plan_time, format: 'YYYY-MM-DD' }))
             taskStatus.value = Object.keys(_groupDateData).reduce<Record<string, boolean>>((result, key) => {
                 result[key] = _groupDateData[key].every(v => v.status === TASK_STATUS.COMPLETED)

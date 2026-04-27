@@ -1,3 +1,7 @@
+import abnormalTips from '@src/assets/home/abnormal-tips.png'
+import imageDoctorAvatar from '@src/assets/svg/avatar-doctor.svg'
+import { IndicatorTrendsChart } from '@src/components/IndicatorTrendsChart/index.tsx'
+import { getMetricTrendItems } from '@src/components/IndicatorTrendsChart/server.ts'
 import { createNamespace } from '@src/utils/create.ts'
 import { DoubleMetricSummaryCard } from '@src/views/Home/Detail/shared/components/DoubleMetricSummaryCard.tsx'
 import { GuideCard } from '@src/views/Home/Detail/shared/components/GuideCard.tsx'
@@ -5,10 +9,16 @@ import { TrendChartCard } from '@src/views/Home/Detail/shared/components/TrendCh
 
 const [, bem] = createNamespace('TaskDetailBloodPressure')
 
+type MetricStatus = 'high' | 'low' | 'normal' | 'unknown'
+
 interface RecordedContentProps {
     systolicPressure: string
     diastolicPressure: string
     descriptionText: string
+    showAlert?: boolean
+    alertText?: string
+    systolicStatus?: MetricStatus
+    diastolicStatus?: MetricStatus
     dateRangeText: string
     showGuide?: boolean
     guideTimeText?: string
@@ -20,6 +30,19 @@ interface RecordedContentProps {
 
 export const RecordedContent = (props: RecordedContentProps) => (
     <>
+        {
+            props.showAlert && props.alertText
+                ? (
+                        <div class={bem('alertCard')}>
+                            <div class={bem('alertTitle')}>
+                                <img width="15" height="15" src={abnormalTips} alt="" />
+                                <span>异常提醒</span>
+                            </div>
+                            <div class={bem('alertText')}>{props.alertText}</div>
+                        </div>
+                    )
+                : null
+        }
         <DoubleMetricSummaryCard
             bem={bem}
             title="血压记录"

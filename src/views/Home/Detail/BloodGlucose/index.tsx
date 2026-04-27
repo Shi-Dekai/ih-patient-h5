@@ -11,7 +11,7 @@ import { EditContent } from '@src/views/Home/Detail/BloodGlucose/components/Edit
 import { RecordedContent } from '@src/views/Home/Detail/BloodGlucose/components/RecordedContent.tsx'
 import { TimePickerPopup } from '@src/views/Home/Detail/BloodGlucose/components/TimePickerPopup.tsx'
 import { BLOOD_GLUCOSE_TYPE_OPTIONS, DESCRIPTION_TEXT, RANGE_PRESET_OPTIONS } from '@src/views/Home/Detail/BloodGlucose/constants.ts'
-import { createMockRecognizeResult, formatTimeValues, getCurrentTimeValues, parseTimeValues } from '@src/views/Home/Detail/BloodGlucose/utils.ts'
+import { createMockRecognizeResult, formatTimeValues, getBloodGlucoseAlertState, getCurrentTimeValues, parseTimeValues } from '@src/views/Home/Detail/BloodGlucose/utils.ts'
 import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
 import { SingleValueEditPopup } from '@src/views/Home/Detail/shared/components/SingleValueEditPopup.tsx'
 import { hasValueObject } from '@src/views/Home/Detail/shared/utils/form.ts'
@@ -74,6 +74,7 @@ export const TaskDetailBloodGlucose = defineComponent(
         const currentImage = computed(() => state.imageList[0]?.url || state.imageList[0]?.content || '')
         const displayMeasureTime = computed(() => state.formData.measure_time.slice(0, 5))
         const recordTitle = computed(() => `${routeQuery.task_name || detail.value?.task?.task_name || '血糖记录'}`)
+        const bloodGlucoseAlertState = computed(() => getBloodGlucoseAlertState(state.formData.blood_glucose, recordTitle.value))
         const selectedRangeOption = computed(() => RANGE_PRESET_OPTIONS.find(item => item.value === state.selectedRangePreset) || RANGE_PRESET_OPTIONS[0])
         const selectedMetricOptions = computed(() => {
             if (state.selectedTypeValues.includes(DEFAULT_TYPE_VALUE))
@@ -211,6 +212,9 @@ export const TaskDetailBloodGlucose = defineComponent(
                                                             bloodGlucose={state.formData.blood_glucose}
                                                             recordTitle={recordTitle.value}
                                                             descriptionText={DESCRIPTION_TEXT}
+                                                            showAlert={bloodGlucoseAlertState.value.hasAbnormal}
+                                                            alertText={bloodGlucoseAlertState.value.alertText}
+                                                            metricStatus={bloodGlucoseAlertState.value.metricStatus}
                                                             dateRangeText={selectedRangeOption.value.text}
                                                             typeFilterText={typeFilterText.value}
                                                             chartNames={selectedMetricOptions.value.map(item => item.text)}

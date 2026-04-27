@@ -41,8 +41,8 @@ export const TaskDetailPlan = defineComponent(
             nursing_items: [],
             nursing_record: '',
             nursing_images: [],
-            revisit_items: '',
-            recommend_dept: '',
+            revisit_result: '',
+            actual_recommend_dept: '',
             treatment_items: [],
             treatment_record: '',
             treatment_images: [],
@@ -65,8 +65,8 @@ export const TaskDetailPlan = defineComponent(
             const { data } = await getPlanDetail(routeQuery)
             detail.value = data
             if (COMPONENT_TYPE.REVISIT === detail.value?.instance?.component_uuid) {
-                formData.revisit_items = detail.value.instance?.runtime_params?.revisit_items || ''
-                formData.recommend_dept = detail.value.instance?.runtime_params?.recommend_dept || ''
+                formData.revisit_result = detail.value.instance?.runtime_params?.revisit_items || ''
+                formData.actual_recommend_dept = detail.value.instance?.runtime_params?.recommend_dept || ''
             }
             closeToast()
         }
@@ -86,7 +86,7 @@ export const TaskDetailPlan = defineComponent(
                     throw new ErrorToast('请选择护理执行时间')
                 }
             } else if (COMPONENT_TYPE.REVISIT === detail.value?.instance?.component_uuid) {
-                if (formData.revisit_items === '') {
+                if (formData.revisit_result === '') {
                     throw new ErrorToast('请输入相关诊断')
                 }
                 if (formData.TIME.length === 0) {
@@ -288,14 +288,14 @@ export const TaskDetailPlan = defineComponent(
                                                 label="相关诊断："
                                                 placeholder="请输入"
                                                 inputAlign="right"
-                                                v-model={formData.revisit_items}
+                                                v-model={formData.revisit_result}
                                             />
                                             <GpmField
                                                 labelWidth="7em"
                                                 label="复诊科室："
                                                 placeholder="请输入"
                                                 inputAlign="right"
-                                                v-model={formData.recommend_dept}
+                                                v-model={formData.actual_recommend_dept}
                                             />
                                             <GpmField
                                                 labelWidth="7em"
@@ -429,7 +429,8 @@ export const TaskDetailPlan = defineComponent(
                 } else if (detail.value?.instance?.component_uuid === COMPONENT_TYPE.TREATMENT) {
                     return detail.value?.task?.result_data?.actual_treatment_items?.map(v => ({ ...v, TEXT: v.treatment_item_name })) || []
                 } else if (detail.value?.instance?.component_uuid === COMPONENT_TYPE.REVISIT) {
-                    return detail.value?.task?.result_data?.actual_revisit_items?.map(v => ({ ...v, TEXT: v.revisit_item_name })) || []
+                    // return detail.value?.task?.result_data?.actual_revisit_items?.map(v => ({ ...v, TEXT: v.revisit_item_name })) || [{TEXT: detail.value?.task?.result_data?.result_data}]
+                    return [{ TEXT: detail.value?.task?.result_data?.revisit_result }]
                 } else if (detail.value?.instance?.component_uuid === COMPONENT_TYPE.MEDICATION) {
                     return detail.value?.task?.result_data?.actual_medication?.map(v => ({ ...v, TEXT: v.medicine_name })) || []
                 } else {
@@ -458,6 +459,7 @@ export const TaskDetailPlan = defineComponent(
                 } else if (detail.value?.instance?.component_uuid === COMPONENT_TYPE.REVISIT) {
                     return [
                         // { label: '相关诊断', value: detail.value?.task?.result_data?.actual_revisit_items?.map(v => v.revisit_item_name).join('、') || '-' },
+                        { label: '复诊科室', value: `${detail.value?.task?.result_data?.actual_recommend_dept}` },
                         { label: '实际复诊时间', value: detail.value?.task?.result_data?.actual_revisit_time },
                         { label: '备注', value: detail.value?.task?.result_data?.remarks || '-' },
                     ]
@@ -493,7 +495,7 @@ export const TaskDetailPlan = defineComponent(
                                             >
                                                 <div class={bem('list-item')}>
                                                     <span><IconCustom size={24} icon="task/plan" /></span>
-                                                    <em>{ v.TEXT }</em>
+                                                    <em>{ v.TEXT || '-' }</em>
                                                 </div>
                                             </GpmRadio>
                                         ))
@@ -503,7 +505,11 @@ export const TaskDetailPlan = defineComponent(
                         }
                         <div class={bem('form')}>
                             {
-                                fields.value.map(v => <GpmField labelWidth="7em" inputAlign="right" readonly modelValue={v.value || '-'} label={v.label} placeholder="暂无描述" />)
+                                fields.value.map(v => (
+                                    <GpmField labelWidth="7em" inputAlign="right" readonly modelValue={v.value || '-'} label={v.label} placeholder="暂无描述">
+                                        {{ input: () => v.value || '-' }}
+                                    </GpmField>
+                                ))
                             }
                             {
                                 detail.value?.task?.status === TASK_STATUS.DELETE && (
