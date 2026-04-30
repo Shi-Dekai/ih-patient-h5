@@ -14,6 +14,7 @@ const componentProps = {} as const
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
 const detailRoute = { name: 'HomeSpecialServicesWeightLossClinic' } as const
+const manageRoute = { name: 'HomeManageApplication' } as const
 
 const serviceList = [
     {
@@ -26,6 +27,7 @@ const serviceList = [
         name: '管理申请',
         description: '在线提交申请，开启健康管理',
         image: manageApplication,
+        route: manageRoute,
     },
     {
         name: '运动资源',
