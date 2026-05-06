@@ -1,11 +1,12 @@
 import type { ExtractPublicPropTypes } from 'vue'
-import type { ApplyRecordItem, ArchiveProfile, MainTabKey, RecordFilter, RecordStatus } from './types'
+import type { ArchiveProfile, MainTabKey, RecordFilter, RecordStatus } from './types'
 import { GpmTab, GpmTabs } from '@src/components/UI'
 import { useStoreUser } from '@src/store/modules/user.ts'
 import { createNamespace } from '@src/utils/create.ts'
 import { showDialog } from '@src/utils/dialog.ts'
 import { showToast } from '@src/utils/toast.ts'
-import { computed, defineComponent, reactive, ref } from 'vue'
+import { manageApplyRecordGet } from '@src/views/Home/server.ts'
+import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
 import ManageApplicationApplyTab from './Tabs/Apply'
 import ManageApplicationRecordTab from './Tabs/Record'
 import './styles.scss'
@@ -22,34 +23,6 @@ const recordFilters: Array<{ key: RecordFilter, label: string }> = [
     { key: 'approved', label: '审核通过' },
     { key: 'rejected', label: '审核拒绝' },
 ]
-
-const mockRecords: ApplyRecordItem[] = [
-    {
-        id: '1',
-        createdAt: '2026-04-07 12:34',
-        name: '朱志豪',
-        phone: '17826808440',
-        note: '此处显示备注信息',
-        status: 'pending',
-    },
-    {
-        id: '2',
-        createdAt: '2026-04-07 12:34',
-        name: '朱志豪',
-        phone: '17826808440',
-        note: '此处显示备注信息',
-        status: 'approved',
-    },
-    {
-        id: '3',
-        createdAt: '2026-04-07 12:34',
-        name: '朱志豪',
-        phone: '17826808440',
-        note: '此处显示备注信息',
-        status: 'rejected',
-        rejectReason: '当前已被纳管，无需重复提交',
-    },
-] as const
 
 const statusTextMap: Record<RecordStatus, string> = {
     pending: '待审核',
@@ -87,7 +60,7 @@ export const HomeManageApplication = defineComponent(
                 phone: `${storeUser.user.phone || storeUser.user.display_phone || ''}`.trim(),
                 note: '',
             },
-            records: [...mockRecords],
+            hasPendingReview: false,
         })
 
         const archiveProfile = computed<ArchiveProfile>(() => ({
@@ -98,13 +71,8 @@ export const HomeManageApplication = defineComponent(
             birthDate: getBirthDateFromIdCard(`${storeUser.user.account_id || ''}`),
         }))
 
-        const hasPendingReview = computed(() => state.records.some(item => item.status === 'pending'))
+        const hasPendingReview = computed(() => state.hasPendingReview)
         const maskedAccountId = computed(() => maskIdCard(archiveProfile.value.accountId))
-        const filteredRecords = computed(() => (
-            activeRecordFilter.value === 'all'
-                ? state.records
-                : state.records.filter(item => item.status === activeRecordFilter.value)
-        ))
 
         const validate = () => {
             if (!phoneRegExp.test(state.formData.phone)) {
@@ -123,6 +91,15 @@ export const HomeManageApplication = defineComponent(
                 message: '纳管申请接口待接入，当前先完成页面交互与表单展示。',
             })
         }
+
+        onMounted(async () => {
+            const res = await manageApplyRecordGet({
+                apply_status: 0,
+                page_number: 1,
+                page_size: 1,
+            })
+            state.hasPendingReview = !!res?.data?.results?.length
+        })
 
         return () => (
             <section class={bem()}>
@@ -149,7 +126,6 @@ export const HomeManageApplication = defineComponent(
                             <ManageApplicationRecordTab
                                 filters={recordFilters}
                                 activeFilter={activeRecordFilter.value}
-                                records={filteredRecords.value}
                                 statusTextMap={statusTextMap}
                                 onFilterChange={value => activeRecordFilter.value = value}
                             />

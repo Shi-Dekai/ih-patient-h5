@@ -1,7 +1,9 @@
 import type { ExtractPublicPropTypes, PropType } from 'vue'
-import type { ApplyRecordItem, RecordFilter, RecordStatus } from '../../types'
+import type { RecordFilter, RecordStatus } from '../../types'
+import { GpmDataList } from '@gupo-mobile/ui'
 import { createNamespace } from '@src/utils/create.ts'
-import { defineComponent } from 'vue'
+import { manageApplyRecordGet } from '@src/views/Home/server.ts'
+import { computed, defineComponent } from 'vue'
 
 const [name, bem] = createNamespace('HomeManageApplicationRecord')
 
@@ -12,10 +14,6 @@ const componentProps = {
     },
     activeFilter: {
         type: String as PropType<RecordFilter>,
-        required: true,
-    },
-    records: {
-        type: Array as PropType<ApplyRecordItem[]>,
         required: true,
     },
     statusTextMap: {
@@ -30,8 +28,50 @@ const componentProps = {
 
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
+interface ManageApplyRecordResponseItem {
+    id: number
+    apply_time?: string
+    rsdnt_nm?: string
+    slf_tel_no?: string
+    apply_remark?: string
+    apply_status: 0 | 1 | 9
+    audit_remark?: string
+}
+
+const statusValueMap: Record<RecordStatus, number> = {
+    pending: 0,
+    approved: 1,
+    rejected: 9,
+}
+
+const statusKeyMap: Record<ManageApplyRecordResponseItem['apply_status'], RecordStatus> = {
+    0: 'pending',
+    1: 'approved',
+    9: 'rejected',
+}
+
 export const ManageApplicationRecordTab = defineComponent(
     (props: ComponentProps) => {
+        const requestParams = computed(() => (
+            props.activeFilter === 'all'
+                ? {}
+                : { apply_status: statusValueMap[props.activeFilter] }
+        ))
+
+        const getRecordList = async (params: { page_number: number, page_size: number }) => {
+            const res = await manageApplyRecordGet({
+                ...params,
+                ...requestParams.value,
+            })
+
+            return {
+                data: {
+                    list: res?.data?.results || [],
+                    total: res?.data?.total_count || 0,
+                },
+            }
+        }
+
         return () => (
             <div class={['homeManageApplication__panel', bem('panel')]}>
                 <div class={['homeManageApplication__filters', bem('filters')]}>
@@ -52,44 +92,53 @@ export const ManageApplicationRecordTab = defineComponent(
                 </div>
 
                 <div class={['homeManageApplication__recordList', bem('recordList')]}>
-                    {props.records.length
-                        ? props.records.map(item => (
+                    <GpmDataList
+                        key={props.activeFilter}
+                        request={getRecordList}
+                        paginateFieldsName={{ page: 'page_number', size: 'page_size' }}
+                        emptyDescription="暂无申请记录"
+                        itemKey="id"
+                        listItem={({ item }: { item: ManageApplyRecordResponseItem }) => {
+                            const status = statusKeyMap[item.apply_status]
+
+                            return (
                                 <article class={['homeManageApplication__recordCard', bem('recordCard')]} key={item.id}>
                                     <div class={['homeManageApplication__recordHead', bem('recordHead')]}>
-                                        <strong>{item.createdAt}</strong>
+                                        <strong>{item.apply_time || '--'}</strong>
                                         <em
                                             class={[
                                                 'homeManageApplication__recordStatus',
-                                                `homeManageApplication__recordStatus--${item.status}`,
-                                                bem('recordStatus', item.status),
+                                                `homeManageApplication__recordStatus--${status}`,
+                                                bem('recordStatus', status),
                                             ]}
                                         >
-                                            {props.statusTextMap[item.status]}
+                                            {props.statusTextMap[status]}
                                         </em>
                                     </div>
                                     <div class={['homeManageApplication__recordBody', bem('recordBody')]}>
                                         <p class={['homeManageApplication__recordRow', bem('recordRow')]}>
                                             <label>纳管信息：</label>
-                                            <span>{item.name}</span>
+                                            <span>{item.rsdnt_nm || '--'}</span>
                                             <i>|</i>
-                                            <span>{item.phone}</span>
+                                            <span>{item.slf_tel_no || '--'}</span>
                                         </p>
                                         <p class={['homeManageApplication__recordRow', bem('recordRow')]}>
                                             <label>备注：</label>
-                                            <span>{item.note || '--'}</span>
+                                            <span>{item.apply_remark || '--'}</span>
                                         </p>
                                         {
-                                            item.status === 'rejected' && item.rejectReason && (
+                                            status === 'rejected' && item.audit_remark && (
                                                 <div class={['homeManageApplication__rejectReason', bem('rejectReason')]}>
                                                     拒绝原因：
-                                                    {item.rejectReason}
+                                                    {item.audit_remark}
                                                 </div>
                                             )
                                         }
                                     </div>
                                 </article>
-                            ))
-                        : <div class={['homeManageApplication__empty', bem('empty')]}>暂无申请记录</div>}
+                            )
+                        }}
+                    />
                 </div>
             </div>
         )

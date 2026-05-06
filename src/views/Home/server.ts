@@ -158,3 +158,10 @@ export const healthSiteListGet = (params: any) =>
         method: 'get',
         params,
     })
+
+export const manageApplyRecordGet = (data: any) =>
+    crowdKitApi<any>({
+        url: '/patient-manage-apply/my-page',
+        method: 'post',
+        data,
+    })
