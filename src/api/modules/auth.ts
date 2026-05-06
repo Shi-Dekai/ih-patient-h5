@@ -105,3 +105,9 @@ export const contentApi = <T>(config: AxiosRequestConfig) =>
         '/api/sundry/chunan/relay-content',
         config,
     )
+
+export const crowdKitApi = <T>(config: AxiosRequestConfig) =>
+    taskApi<T>(
+        '/api/sundry/chunan/relay-crowdkit',
+        config,
+    )

@@ -1,4 +1,5 @@
 import type { ExtractPublicPropTypes } from 'vue'
+import type { RouteLocationRaw } from 'vue-router'
 import fitnessResources from '@src/assets/home/fitness-resources.png'
 import manageApplication from '@src/assets/home/manage-application.png'
 import weightLossClinic from '@src/assets/home/weight-loss-clinic.png'
@@ -13,15 +14,19 @@ const componentProps = {} as const
 
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
-const detailRoute = { name: 'HomeSpecialServicesWeightLossClinic' } as const
 const manageRoute = { name: 'HomeManageApplication' } as const
+
+const createDetailRoute = (siteType: '0' | '1'): RouteLocationRaw => ({
+    name: 'HomeSpecialServicesWeightLossClinic',
+    query: { site_type: siteType },
+})
 
 const serviceList = [
     {
         name: '减重门诊',
         description: '专业评估指导，助力科学减重',
         image: weightLossClinic,
-        route: detailRoute,
+        route: createDetailRoute('0'),
     },
     {
         name: '管理申请',
@@ -33,7 +38,7 @@ const serviceList = [
         name: '运动资源',
         description: '精选训练内容，帮助规律运动',
         image: fitnessResources,
-        route: detailRoute,
+        route: createDetailRoute('1'),
     },
 ] as const
 
