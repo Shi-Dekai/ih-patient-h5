@@ -111,3 +111,9 @@ export const crowdKitApi = <T>(config: AxiosRequestConfig) =>
         '/api/sundry/chunan/relay-crowdkit',
         config,
     )
+
+export const resourceApi = <T>(config: AxiosRequestConfig) =>
+    taskApi<T>(
+        '/api/sundry/chunan/relay-rc',
+        config,
+    )

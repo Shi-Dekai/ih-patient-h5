@@ -1,32 +1,27 @@
-import type { ExtractPublicPropTypes, PropType } from 'vue'
+import type { ExtractPublicPropTypes } from 'vue'
 import type { RecordFilter, RecordStatus } from '../../types'
 import { GpmDataList } from '@gupo-mobile/ui'
 import { createNamespace } from '@src/utils/create.ts'
 import { manageApplyRecordGet } from '@src/views/Home/server.ts'
-import { computed, defineComponent } from 'vue'
+import { computed, defineComponent, ref } from 'vue'
 
 const [name, bem] = createNamespace('HomeManageApplicationRecord')
 
-const componentProps = {
-    filters: {
-        type: Array as PropType<Array<{ key: RecordFilter, label: string }>>,
-        required: true,
-    },
-    activeFilter: {
-        type: String as PropType<RecordFilter>,
-        required: true,
-    },
-    statusTextMap: {
-        type: Object as PropType<Record<RecordStatus, string>>,
-        required: true,
-    },
-    onFilterChange: {
-        type: Function as PropType<(value: RecordFilter) => void>,
-        required: true,
-    },
-} as const
+const componentProps = {} as const
 
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
+const recordFilters: Array<{ key: RecordFilter, label: string }> = [
+    { key: 'all', label: '全部' },
+    { key: 'pending', label: '待审核' },
+    { key: 'approved', label: '审核通过' },
+    { key: 'rejected', label: '审核拒绝' },
+]
+
+const statusTextMap: Record<RecordStatus, string> = {
+    pending: '待审核',
+    approved: '审核通过',
+    rejected: '审核拒绝',
+}
 
 interface ManageApplyRecordResponseItem {
     id: number
@@ -52,10 +47,11 @@ const statusKeyMap: Record<ManageApplyRecordResponseItem['apply_status'], Record
 
 export const ManageApplicationRecordTab = defineComponent(
     (props: ComponentProps) => {
+        const activeFilter = ref<RecordFilter>('all')
         const requestParams = computed(() => (
-            props.activeFilter === 'all'
+            activeFilter.value === 'all'
                 ? {}
-                : { apply_status: statusValueMap[props.activeFilter] }
+                : { apply_status: statusValueMap[activeFilter.value] }
         ))
 
         const getRecordList = async (params: { page_number: number, page_size: number }) => {
@@ -75,16 +71,16 @@ export const ManageApplicationRecordTab = defineComponent(
         return () => (
             <div class={['homeManageApplication__panel', bem('panel')]}>
                 <div class={['homeManageApplication__filters', bem('filters')]}>
-                    {props.filters.map(item => (
+                    {recordFilters.map(item => (
                         <button
                             key={item.key}
                             class={[
                                 'homeManageApplication__filter',
-                                { 'homeManageApplication__filter--active': props.activeFilter === item.key },
-                                bem('filter', { active: props.activeFilter === item.key }),
+                                { 'homeManageApplication__filter--active': activeFilter.value === item.key },
+                                bem('filter', { active: activeFilter.value === item.key }),
                             ]}
                             type="button"
-                            onClick={() => props.onFilterChange(item.key)}
+                            onClick={() => activeFilter.value = item.key}
                         >
                             {item.label}
                         </button>
@@ -93,7 +89,7 @@ export const ManageApplicationRecordTab = defineComponent(
 
                 <div class={['homeManageApplication__recordList', bem('recordList')]}>
                     <GpmDataList
-                        key={props.activeFilter}
+                        key={activeFilter.value}
                         request={getRecordList}
                         paginateFieldsName={{ page: 'page_number', size: 'page_size' }}
                         emptyDescription="暂无申请记录"
@@ -112,7 +108,7 @@ export const ManageApplicationRecordTab = defineComponent(
                                                 bem('recordStatus', status),
                                             ]}
                                         >
-                                            {props.statusTextMap[status]}
+                                            {statusTextMap[status]}
                                         </em>
                                     </div>
                                     <div class={['homeManageApplication__recordBody', bem('recordBody')]}>
