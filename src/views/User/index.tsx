@@ -25,14 +25,14 @@ export default defineComponent(
         const popupVisible = ref(false)
 
         const handleDiseaseSwitch = (item: typeof diseaseOptions[number]) => {
-            if (item.code === storeApp.diseaseParams.scene_code && item.sceneCode === storeApp.diseaseParams.disease_code) {
+            if (item.code === storeApp.diseaseParams.disease_code && item.sceneCode === storeApp.diseaseParams.scene_code) {
                 popupVisible.value = false
                 return
             }
 
             storeApp.setDiseaseParams({
-                disease_code: item.sceneCode,
-                scene_code: item.code,
+                disease_code: item.code,
+                scene_code: item.sceneCode,
             })
             window.location.reload()
         }
@@ -76,8 +76,8 @@ export default defineComponent(
                 <DiseaseSwitchPopup
                     show={popupVisible.value}
                     options={diseaseOptions}
-                    currentCode={storeApp.diseaseParams.scene_code}
-                    currentSceneCode={storeApp.diseaseParams.disease_code}
+                    currentCode={storeApp.diseaseParams.disease_code}
+                    currentSceneCode={storeApp.diseaseParams.scene_code}
                     onClose={() => (popupVisible.value = false)}
                     onSwitch={handleDiseaseSwitch}
                 />
