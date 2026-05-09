@@ -514,12 +514,6 @@ export const TaskDetailExercise = defineComponent(
                                                                 }
 
                                                                 <div class={bem('sectionTitle')}>
-                                                                    <img class={bem('sectionIcon')} src={imageExplain} alt="运动说明" />
-                                                                    <span>运动说明</span>
-                                                                </div>
-                                                                <div class={bem('sectionText')}>勾选运动项目后可记录运动时长，系统会自动计算消耗热量。</div>
-
-                                                                <div class={bem('sectionTitle')}>
                                                                     <img class={bem('sectionIcon')} src={imageExplain} alt="笔记打卡" />
                                                                     <span>笔记打卡</span>
                                                                 </div>
