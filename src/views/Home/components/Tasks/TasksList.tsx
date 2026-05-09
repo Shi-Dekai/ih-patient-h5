@@ -94,6 +94,7 @@ export const TasksList = defineComponent(
                                                                     class={bem('card')}
                                                                     onClick={() => {
                                                                         if (isFeatureDate(item.plan_time)) return showToast({ message: '未到开始时间' })
+                                                                        if (item.status === TASK_STATUS.EXPIRED) return showToast({ message: '任务已逾期' })
                                                                         const query = { instance_id: item.com_resource_id, status: item.status }
                                                                         if (item.biz_com_id === COMPONENT_TYPE.MISSION) {
                                                                             router.push({ name: 'TaskDetailMission', query })

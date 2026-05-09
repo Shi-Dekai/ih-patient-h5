@@ -219,11 +219,16 @@ export const TaskDetailExercise = defineComponent(
 
         const exerciseOptionsGet = async (currentDetail?: any) => {
             const runtimeOptions = getRuntimeExerciseOptions(currentDetail)
+            if (runtimeOptions.length) {
+                state.exerciseOptions = runtimeOptions
+                return
+            }
+
             state.exerciseLoading = true
             try {
                 const res = await exerciseModePageGet({ page_num: 1, page_size: 200 })
                 const requestOptions = normalizeExerciseOptions(res?.data?.rows)
-                state.exerciseOptions = requestOptions.length ? requestOptions : runtimeOptions
+                state.exerciseOptions = requestOptions
             }
             catch {
                 state.exerciseOptions = runtimeOptions
