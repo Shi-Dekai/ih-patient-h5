@@ -313,10 +313,15 @@ export const TaskDetailExercise = defineComponent(
                 return
             }
 
+            const sportValue = selectedSportList.value
+                .map(item => `${item.name}${item.duration ? `(${item.duration}分钟)` : ''}`)
+                .join(' / ')
+
             await confirmPlanDetail({
                 instance_id: `${routeQuery.instance_id || ''}`,
                 result_data: {
                     punch_time: dayjs().format(`YYYY-MM-DD ${state.formData.punchTime}`),
+                    real_value: 'sport_value',
                     remark: state.formData.note.trim(),
                     sport_list: selectedSportList.value.map(item => ({
                         calorie: item.calorie,
@@ -328,6 +333,7 @@ export const TaskDetailExercise = defineComponent(
                         calorie_per_minute: item.caloriePerMinute,
                         sport_image: item.image || null,
                     })),
+                    sport_value: sportValue,
                 },
             })
 
