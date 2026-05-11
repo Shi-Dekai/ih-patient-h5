@@ -2,6 +2,7 @@ import imageDoctorAvatar from '@src/assets/svg/avatar-doctor.svg'
 import imageEdit from '@src/assets/svg/task/blood-edit.svg'
 import imageClock from '@src/assets/svg/task/blood-time.svg'
 import exercisePlaceholder from '@src/assets/svg/task/task-exercise-prescription-v1.svg'
+import addFoodButtonIcon from '@src/assets/task/ingredient-add.png'
 import imageExplain from '@src/assets/task/ingredient-explain.png'
 import { GpmButton, GpmLoading, GpmPopup } from '@src/components/UI'
 import { router } from '@src/router'
@@ -12,7 +13,7 @@ import { showToast } from '@src/utils/toast.ts'
 import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
 import { TimePickerPopup } from '@src/views/Home/Detail/shared/components/TimePickerPopup.tsx'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
-import { exerciseModePageGet } from '@src/views/Home/server.ts'
+import { getExerciseList } from '@src/views/Home/server.ts'
 import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
 import './styles.scss'
 
@@ -155,6 +156,7 @@ export const TaskDetailExercise = defineComponent(
         const routeQuery = router.currentRoute.value.query
         const loading = ref(true)
         const detail = ref<any>({})
+        const exerciseSelectLoaded = ref(false)
         const state = reactive({
             isRetaking: false,
             timePickerVisible: false,
@@ -163,6 +165,7 @@ export const TaskDetailExercise = defineComponent(
             exerciseLoading: false,
             timeValues: getCurrentTimeValues(),
             exerciseOptions: [] as ExerciseModeOption[],
+            selectExerciseOptions: [] as ExerciseModeOption[],
             durationDraft: '',
             durationEditingId: '',
             formData: {
@@ -219,19 +222,23 @@ export const TaskDetailExercise = defineComponent(
 
         const exerciseOptionsGet = async (currentDetail?: any) => {
             const runtimeOptions = getRuntimeExerciseOptions(currentDetail)
-            if (runtimeOptions.length) {
-                state.exerciseOptions = runtimeOptions
+            state.exerciseOptions = runtimeOptions
+        }
+
+        const loadSelectExerciseOptions = async () => {
+            if (state.exerciseLoading)
                 return
-            }
 
             state.exerciseLoading = true
             try {
-                const res = await exerciseModePageGet({ page_num: 1, page_size: 200 })
-                const requestOptions = normalizeExerciseOptions(res?.data?.rows)
-                state.exerciseOptions = requestOptions
+                const res = await getExerciseList({ status: 1 })
+                state.selectExerciseOptions = normalizeExerciseOptions(res?.data?.rows)
+                exerciseSelectLoaded.value = true
             }
             catch {
-                state.exerciseOptions = runtimeOptions
+                if (!exerciseSelectLoaded.value)
+                    state.selectExerciseOptions = []
+                showToast({ message: '运动方式加载失败，请稍后重试' })
             }
             finally {
                 state.exerciseLoading = false
@@ -269,6 +276,12 @@ export const TaskDetailExercise = defineComponent(
             state.durationEditingId = sportId
             state.durationDraft = current.duration || ''
             state.durationPopupVisible = true
+        }
+
+        const openSelectPopup = () => {
+            state.selectPopupVisible = true
+            if (!exerciseSelectLoaded.value)
+                loadSelectExerciseOptions()
         }
 
         const handleToggleSport = (sportId: string) => {
@@ -469,8 +482,9 @@ export const TaskDetailExercise = defineComponent(
                                                         <section class={bem('exerciseCard')}>
                                                             <div class={bem('exerciseHeader')}>
                                                                 <span class={bem('exerciseTitle')}>抗阻运动推荐</span>
-                                                                <button class={bem('addExerciseButton')} type="button" onClick={() => (state.selectPopupVisible = true)}>
-                                                                    +
+                                                                <button class={bem('addExerciseButton')} type="button" onClick={openSelectPopup}>
+                                                                    <img class={bem('addExerciseButtonIcon')} src={addFoodButtonIcon} alt="添加" />
+                                                                    <span>添加</span>
                                                                 </button>
                                                             </div>
                                                             <div class={bem('exerciseBody')}>
@@ -567,8 +581,8 @@ export const TaskDetailExercise = defineComponent(
                                                                     <GpmLoading size="24px" vertical>加载中...</GpmLoading>
                                                                 </div>
                                                             )
-                                                        : state.exerciseOptions.length
-                                                            ? state.exerciseOptions.map(option => (
+                                                        : state.selectExerciseOptions.length
+                                                            ? state.selectExerciseOptions.map(option => (
                                                                     <button class={bem('popupItem')} type="button" key={option.id} onClick={() => handleSelectExercise(option)}>
                                                                         <div class={bem('popupThumb')}>
                                                                             <img class={bem('popupImage')} src={option.image || exercisePlaceholder} alt={option.name} />
@@ -576,8 +590,11 @@ export const TaskDetailExercise = defineComponent(
                                                                         <div class={bem('popupContent')}>
                                                                             <div class={bem('popupTitle')}>{option.name}</div>
                                                                             {option.description ? <div class={bem('popupDesc')}>{option.description}</div> : null}
-                                                                            <div class={bem('popupMeta')}>{`每分钟消耗${formatDecimal(option.caloriePerMinute)}kcal`}</div>
+                                                                            <div class={bem('popupMeta')}>
+                                                                                <span class={bem('popupMetaValue')}>{`每分钟消耗${formatDecimal(option.caloriePerMinute)}kcal`}</span>
+                                                                            </div>
                                                                         </div>
+                                                                        <span class={bem('popupRadio', { active: state.formData.sportList.some(item => item.id === option.id && item.selected) })}>✓</span>
                                                                     </button>
                                                                 ))
                                                             : <div class={bem('popupEmpty')}>暂无运动方式</div>
