@@ -139,6 +139,7 @@ export const TaskDetailWaistline = defineComponent(
                 instance_id: `${routeQuery.instance_id || ''}`,
                 result_data: {
                     punch_time: dayjs().format(`YYYY-MM-DD ${state.formData.measure_time}`),
+                    real_value: 'value',
                     value: Number(waistline),
                 },
             })

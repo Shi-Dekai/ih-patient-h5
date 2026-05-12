@@ -5,8 +5,8 @@ import { watchEffect } from 'vue'
 export const useStoreApp = defineStore('app', () => {
     const elderMode = useLocalStorage('elderMode', false)
     const diseaseParams = useLocalStorage('disease', {
-        disease_code: 'LUNG',
-        scene_code: 'LUNGCANCER',
+        disease_code: 'LUNGCANCER',
+        scene_code: 'LUNG',
     })
 
     const elderModeSet = async (value: boolean) => {

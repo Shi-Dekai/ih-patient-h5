@@ -254,16 +254,20 @@
     &__addExerciseButton {
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        width: 36px;
-        height: 36px;
+        gap: 6px;
         padding: 0;
         border: none;
-        border-radius: 50%;
-        color: #fff;
-        font-size: 22px;
-        line-height: 1;
-        background: #4d47ff;
+        color: #4d47ff;
+        font-size: 14px;
+        line-height: 20px;
+        background: transparent;
+    }
+
+    &__addExerciseButtonIcon {
+        width: 14px;
+        height: 14px;
+        object-fit: contain;
+        flex-shrink: 0;
     }
 
     &__exerciseTitleRow {
@@ -327,17 +331,6 @@
         width: 16px;
         height: 16px;
         object-fit: contain;
-    }
-
-    &__sectionText {
-        margin-top: 10px;
-        padding: 12px 14px;
-        border: 1px dashed #bcc4d3;
-        border-radius: 14px;
-        color: #8f97a3;
-        font-size: 14px;
-        line-height: 20px;
-        background: #fff;
     }
 
     &__textarea,
@@ -471,23 +464,91 @@
     &__popupList {
         max-height: 58vh;
         overflow: auto;
+        padding-bottom: 2px;
     }
 
     &__popupItem {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         width: 100%;
-        margin-bottom: 12px;
-        padding: 14px 16px;
-        border: none;
-        border-radius: 16px;
+        margin-bottom: 10px;
+        padding: 12px;
+        border: 1px solid #edf0f6;
+        border-radius: 14px;
         text-align: left;
-        background: #fff;
-        box-shadow: 0 4px 16px rgb(54 86 140 / 8%);
+        background: linear-gradient(180deg, #fff 0%, #fbfcff 100%);
+        box-shadow: 0 4px 14px rgb(54 86 140 / 5%);
         box-sizing: border-box;
     }
 
+    &__popupThumb {
+        width: 40px;
+        height: 40px;
+        margin-right: 10px;
+        padding: 0;
+        border-radius: 10px;
+        background: #f6f7fb;
+    }
+
+    &__popupImage {
+        border-radius: 10px;
+    }
+
+    &__popupContent {
+        padding-top: 1px;
+    }
+
+    &__popupTitle {
+        overflow: hidden;
+        color: #252525;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__popupRadio {
+        display: inline-flex;
+        align-self: center;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        margin-left: 10px;
+        border: 1px solid #c8d0db;
+        border-radius: 50%;
+        color: transparent;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1;
+        background: #fff;
+        box-sizing: border-box;
+        flex-shrink: 0;
+
+        &--active {
+            border-color: #4d47ff;
+            color: #fff;
+            background: #4d47ff;
+        }
+    }
+
+    &__popupDesc {
+        margin-top: 4px;
+        color: #8f97a3;
+        font-size: 12px;
+        line-height: 18px;
+    }
+
     &__popupMeta {
+        margin-top: 4px;
+        justify-content: space-between;
+        color: #8f97a3;
+        font-size: 12px;
+        line-height: 18px;
+    }
+
+    &__popupMetaValue {
         color: #4d47ff;
         font-weight: 600;
     }

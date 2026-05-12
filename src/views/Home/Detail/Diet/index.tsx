@@ -458,6 +458,9 @@ export const TaskDetailDiet = defineComponent(
                 ...(item.file_id !== undefined ? { file_id: item.file_id } : {}),
                 file_path: item.file_path,
             }))
+            const dietValueParts = [
+                selectedFoods.map(item => item.text).filter(Boolean).join(' / '),
+            ].filter(Boolean)
             const foodRecipeList = selectedFoods.map((item) => {
                 const quantity = toNumber(item.quantity) ?? 0
                 const calorie = toNumber(item.calorie)
@@ -499,6 +502,8 @@ export const TaskDetailDiet = defineComponent(
                     image_list: imageList,
                     punch_time: dayjs().format(`YYYY-MM-DD ${state.formData.measureTime}`),
                     food_recipe_list: foodRecipeList,
+                    diet_value: dietValueParts.join(' / '),
+                    real_value: 'diet_value',
                 },
             })
 

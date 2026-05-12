@@ -163,6 +163,7 @@ export const TaskDetailBloodGlucose = defineComponent(
                 result_data: {
                     punch_time: dayjs().format(`YYYY-MM-DD ${state.formData.measure_time}`),
                     bg_value: Number(bloodGlucose),
+                    real_value: 'bg_value',
                 },
             })
 

@@ -124,6 +124,13 @@ export const getRecipeList = (data: any) =>
         data,
     })
 
+export const getExerciseList = (data: any) =>
+    contentApi<any>({
+        url: '/exercise-type/page',
+        method: 'post',
+        data,
+    })
+
 export const uploadBase64 = (data: any) =>
     taskComponentApi<any>({
         url: '/v1/utils/file/upload-base64',

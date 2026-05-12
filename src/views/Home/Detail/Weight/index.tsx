@@ -163,6 +163,7 @@ export const TaskDetailWeight = defineComponent(
         const handleSubmit = async () => {
             const weightValue = state.formData.weight_value.trim()
             const bodyFatValue = state.formData.body_fat_value.trim()
+            const weightBodyFatValue = `${weightValue}/${bodyFatValue}`
 
             if (!weightValue || !bodyFatValue) {
                 showToast({ message: '请填写体重值和体脂率值' })
@@ -175,6 +176,8 @@ export const TaskDetailWeight = defineComponent(
                     punch_time: dayjs().format(`YYYY-MM-DD ${state.formData.measure_time}`),
                     weight_value: Number(weightValue),
                     body_fat_value: Number(bodyFatValue),
+                    weight_body_fat_value: weightBodyFatValue,
+                    real_value: 'weight_body_fat_value',
                 },
             })
 
