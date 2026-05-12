@@ -5,8 +5,11 @@ import manageTipsImage from '@src/assets/home/manage-tips.png'
 import manageWaitAudioImage from '@src/assets/home/manage-wait-audio.png'
 import { GpmField, GpmImage } from '@src/components/UI'
 import { useStoreUser } from '@src/store/modules/user.ts'
+import { getIDCardAge } from '@src/utils'
 import { createNamespace } from '@src/utils/create.ts'
 import { showDialog } from '@src/utils/dialog.ts'
+import { GENDER } from '@src/utils/dict.ts'
+import { dayjs } from '@src/utils/time.ts'
 import { closeToast, showLoadingToast, showSuccessToast, showToast } from '@src/utils/toast.ts'
 import { manageApplyRecordGet, manageApplySubmit } from '@src/views/Home/server.ts'
 import { IconCustom } from 'gupo-icons-vue3'
@@ -16,10 +19,16 @@ import ManageApplicationAreaSelector from './components/AreaSelector'
 const [name, bem] = createNamespace('HomeManageApplicationApply')
 
 const componentProps = {
+    notAuth: {
+        type: Boolean,
+        default: false,
+    },
 } as const
 
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 const phoneRegExp = /^(?:(?:\+|00)86)?1[3-9]\d{9}$/
+const idCardRegExp = /^(?:\d{15}|\d{17}[\dX])$/i
+const birthDateRegExp = /^\d{4}-\d{2}-\d{2}$/
 const createDefaultAddress = (text = ''): ApplyAddressValue => ({
     text,
     curr_addr_prv_cd: '',
@@ -52,26 +61,56 @@ const getBirthDateFromIdCard = (value: string) => {
     return '--'
 }
 
+const getGenderCode = (value: string) => {
+    const text = `${value || ''}`.trim()
+
+    if (!text)
+        return ''
+    if (text === GENDER.MAN || text === '男')
+        return GENDER.MAN
+    if (text === GENDER.FEMALE || text === '女')
+        return GENDER.FEMALE
+    if (text === GENDER.UNKNOWN || text === '未知')
+        return GENDER.UNKNOWN
+    return ''
+}
+
+const getAgeFromBirthDate = (value: string) => {
+    if (!birthDateRegExp.test(value))
+        return 0
+
+    const birthDate = dayjs(value)
+    if (!birthDate.isValid())
+        return 0
+
+    return dayjs().diff(birthDate, 'year')
+}
+
 export const ManageApplicationApplyTab = defineComponent(
     (props: ComponentProps) => {
         const storeUser = useStoreUser()
         const hasPendingReview = ref(false)
         const state = reactive({
             formData: {
-                phone: `${storeUser.user.phone || storeUser.user.display_phone || ''}`.trim(),
-                address: createDefaultAddress([storeUser.user.province, storeUser.user.city, storeUser.user.area].filter(Boolean).join('/') || `${storeUser.user.address || ''}`.trim()),
+                name: props.notAuth ? '' : `${storeUser.user.display_name || storeUser.user.name || ''}`.trim(),
+                accountId: props.notAuth ? '' : `${storeUser.user.account_id || storeUser.user.display_account_id || ''}`.trim(),
+                phone: props.notAuth ? '' : `${storeUser.user.phone || storeUser.user.display_phone || ''}`.trim(),
+                gender: props.notAuth ? '' : `${storeUser.user.display_gender || ''}`.trim(),
+                birthDate: props.notAuth ? '' : getBirthDateFromIdCard(`${storeUser.user.account_id || ''}`).replace('--', ''),
+                address: props.notAuth ? createDefaultAddress() : createDefaultAddress([storeUser.user.province, storeUser.user.city, storeUser.user.area].filter(Boolean).join('/') || `${storeUser.user.address || ''}`.trim()),
                 note: '',
             },
         })
 
         const archiveProfile = computed<ArchiveProfile>(() => ({
-            name: `${storeUser.user.display_name || storeUser.user.name || '--'}`.trim() || '--',
-            accountId: `${storeUser.user.account_id || storeUser.user.display_account_id || '--'}`.trim() || '--',
+            name: `${state.formData.name || '--'}`.trim() || '--',
+            accountId: `${state.formData.accountId || '--'}`.trim() || '--',
             phone: `${state.formData.phone || '--'}`.trim() || '--',
-            gender: `${storeUser.user.display_gender || '--'}`.trim() || '--',
-            birthDate: getBirthDateFromIdCard(`${storeUser.user.account_id || ''}`),
+            gender: `${state.formData.gender || '--'}`.trim() || '--',
+            birthDate: `${state.formData.birthDate || '--'}`.trim() || '--',
         }))
         const maskedAccountId = computed(() => maskIdCard(archiveProfile.value.accountId))
+        const displayAccountId = computed(() => (props.notAuth ? state.formData.accountId : maskedAccountId.value))
 
         const noticeText = computed(() => (
             hasPendingReview.value
@@ -81,8 +120,24 @@ export const ManageApplicationApplyTab = defineComponent(
         const noticeImage = computed(() => (hasPendingReview.value ? manageWaitAudioImage : manageTipsImage))
 
         const validate = () => {
+            if (!state.formData.name.trim()) {
+                showToast({ message: '请输入姓名' })
+                return false
+            }
+            if (!idCardRegExp.test(state.formData.accountId)) {
+                showToast({ message: '请输入正确的身份证号' })
+                return false
+            }
             if (!phoneRegExp.test(state.formData.phone)) {
                 showToast({ message: '请填写正确的手机号码' })
+                return false
+            }
+            if (!getGenderCode(state.formData.gender)) {
+                showToast({ message: '请输入性别' })
+                return false
+            }
+            if (!birthDateRegExp.test(state.formData.birthDate) || !dayjs(state.formData.birthDate).isValid()) {
+                showToast({ message: '请输入正确的出生日期，格式为YYYY-MM-DD' })
                 return false
             }
             if (!state.formData.address.curr_addr_prv_cd || !state.formData.address.curr_addr_cty_cd || !state.formData.address.curr_addr_cnty_cd) {
@@ -93,6 +148,9 @@ export const ManageApplicationApplyTab = defineComponent(
         }
 
         const loadPendingStatus = async () => {
+            if (props.notAuth || !storeUser.token)
+                return
+
             const res = await manageApplyRecordGet({
                 apply_status: 0,
                 page_number: 1,
@@ -107,7 +165,7 @@ export const ManageApplicationApplyTab = defineComponent(
             showLoadingToast()
             try {
                 await manageApplySubmit({
-                    age: Number(storeUser.user.age || 0),
+                    age: props.notAuth ? getAgeFromBirthDate(state.formData.birthDate) : Number(storeUser.user.age || getIDCardAge(state.formData.accountId) || 0),
                     apply_remark: state.formData.note,
                     curr_addr: state.formData.address.text,
                     curr_addr_cnty_cd: state.formData.address.curr_addr_cnty_cd,
@@ -120,9 +178,9 @@ export const ManageApplicationApplyTab = defineComponent(
                     curr_addr_twn_nm: state.formData.address.curr_addr_twn_nm,
                     curr_addr_vlg_cd: state.formData.address.curr_addr_vlg_cd,
                     curr_addr_vlg_nm: state.formData.address.curr_addr_vlg_nm,
-                    gdr_cd: `${storeUser.user.gender ?? ''}`,
-                    id_crd_no: `${storeUser.user.account_id || ''}`.trim(),
-                    rsdnt_nm: `${storeUser.user.name || ''}`.trim(),
+                    gdr_cd: getGenderCode(state.formData.gender),
+                    id_crd_no: state.formData.accountId.trim(),
+                    rsdnt_nm: state.formData.name.trim(),
                     slf_tel_no: state.formData.phone,
                 })
                 closeToast()
@@ -137,7 +195,10 @@ export const ManageApplicationApplyTab = defineComponent(
         onMounted(loadPendingStatus)
 
         return () => (
-            <div class={['homeManageApplication__panel', bem('panel')]}>
+            <div
+                class={['homeManageApplication__panel', bem('panel')]}
+                style={props.notAuth ? { padding: '16px' } : undefined}
+            >
                 <div class={['homeManageApplication__notice', bem('notice')]}>
                     <GpmImage class={['homeManageApplication__noticeBadge', bem('noticeBadge')]} src={noticeImage.value} alt="提示" />
                     <p class={['homeManageApplication__noticeText', bem('noticeText')]}>{noticeText.value}</p>
@@ -147,18 +208,22 @@ export const ManageApplicationApplyTab = defineComponent(
                     <GpmField
                         class={['homeManageApplication__field', bem('field')]}
                         required
-                        readonly
+                        readonly={!props.notAuth}
                         inputAlign="right"
                         label="姓名"
-                        modelValue={archiveProfile.value.name}
+                        modelValue={props.notAuth ? state.formData.name : archiveProfile.value.name}
+                        placeholder="请输入姓名"
+                        onUpdate:modelValue={v => state.formData.name = `${v || ''}`.trim()}
                     />
                     <GpmField
                         class={['homeManageApplication__field', bem('field')]}
                         required
-                        readonly
+                        readonly={!props.notAuth}
                         inputAlign="right"
                         label="身份证号"
-                        modelValue={maskedAccountId.value}
+                        modelValue={displayAccountId.value}
+                        placeholder="请输入身份证号"
+                        onUpdate:modelValue={v => state.formData.accountId = `${v || ''}`.trim()}
                     />
                     <GpmField
                         class={['homeManageApplication__field', bem('field')]}
@@ -174,18 +239,22 @@ export const ManageApplicationApplyTab = defineComponent(
                     <GpmField
                         class={['homeManageApplication__field', bem('field')]}
                         required
-                        readonly
+                        readonly={!props.notAuth}
                         inputAlign="right"
                         label="性别"
-                        modelValue={archiveProfile.value.gender}
+                        modelValue={props.notAuth ? state.formData.gender : archiveProfile.value.gender}
+                        placeholder="请输入性别"
+                        onUpdate:modelValue={v => state.formData.gender = `${v || ''}`.trim()}
                     />
                     <GpmField
                         class={['homeManageApplication__field', bem('field')]}
                         required
-                        readonly
+                        readonly={!props.notAuth}
                         inputAlign="right"
                         label="出生日期"
-                        modelValue={archiveProfile.value.birthDate}
+                        modelValue={props.notAuth ? state.formData.birthDate : archiveProfile.value.birthDate}
+                        placeholder="请输入出生日期，如1990-01-01"
+                        onUpdate:modelValue={v => state.formData.birthDate = `${v || ''}`.trim()}
                     />
                     <ManageApplicationAreaSelector
                         modelValue={state.formData.address}
