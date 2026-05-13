@@ -98,7 +98,7 @@ export const TasksList = defineComponent(
                                 {Object.keys(tasksGroup.value).length === 0
                                     ? (
                                             <div class={bem('empty')}>
-                                                <img class={bem('empty-image')} src={taskEmptyRest} alt="" />
+                                                <img class={bem('empty-image')} src={taskEmpty} alt="" />
                                                 <p class={bem('empty-title')}>今天没有任务哦</p>
                                                 <p class={bem('empty-description')}>可以好好休息一下啦～</p>
                                             </div>
