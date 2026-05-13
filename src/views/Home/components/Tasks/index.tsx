@@ -39,6 +39,9 @@ export const Tasks = defineComponent(
                 return result
             }, {})
         }
+        const getTaskCountValue = (status: keyof typeof TASK_STATUS.label) => Number(taskCount.value[status] || 0)
+        const getUnclockedTaskCount = () => [TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.EXPIRED]
+            .reduce((total, status) => total + getTaskCountValue(status), 0)
         const initTask = () => {
             pageKey.value += 1
             taskCountGet()
@@ -97,7 +100,7 @@ export const Tasks = defineComponent(
                 </ul>
                 <GpmTabs class={bem('tabs')} shrink key={pageKey.value}>
                     {
-                        [{ title: '全部', status: undefined }, { title: `已打卡(${taskCount.value[TASK_STATUS.COMPLETED] || 0})`, status: TASK_STATUS.COMPLETED }, { title: `未打卡(${taskCount.value[TASK_STATUS.PENDING] || 0})`, status: TASK_STATUS.PENDING }].map(v => (
+                        [{ title: '全部', status: undefined }, { title: `已打卡(${getTaskCountValue(TASK_STATUS.COMPLETED)})`, status: TASK_STATUS.COMPLETED }, { title: `未打卡(${getUnclockedTaskCount()})`, status: TASK_STATUS.PENDING }].map(v => (
                             <GpmTab title={v.title}>
                                 <TasksList status={v.status} timeStart={currentDay.value} timeEnd={currentDay.value} />
                             </GpmTab>

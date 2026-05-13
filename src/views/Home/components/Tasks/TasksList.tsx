@@ -40,7 +40,14 @@ export const TasksList = defineComponent(
         })
         const loading = ref(false)
         const tasksGet = async () => {
-            const { data } = await getTaskList({ status: props.status, start_plan_time: `${formatTime({ time: props.timeStart })} 00:00:00`, end_plan_time: `${formatTime({ time: props.timeEnd })} 23:59:59`, page_size: 999999999, page_num: 1 })
+            const { data } = await getTaskList({
+                status: props.status,
+                start_plan_time: `${formatTime({ time: props.timeStart })} 00:00:00`,
+                end_plan_time: `${formatTime({ time: props.timeEnd })} 23:59:59`,
+                page_size: 999999999,
+                page_num: 1,
+                status_list: ['0', '1', '7'],
+            })
             tasks.value = data.list || []
         }
         useMountedOrActivated(async (isMounted) => {
