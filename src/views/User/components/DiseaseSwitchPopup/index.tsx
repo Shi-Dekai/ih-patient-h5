@@ -8,7 +8,7 @@ const [name, bem] = createNamespace('diseaseSwitchPopup')
 
 export const diseaseOptions = [
     { name: '糖尿病-测试', code: 'DM', sceneCode: 'SLOW_DM' },
-    { name: '肺癌-淳安,长兴', code: 'LUNGCANCER', sceneCode: 'LUNG' },
+    { name: '肺癌-淳安,长兴', code: 'LUNG', sceneCode: 'LUNGCANCER' },
     { name: '转诊-延安', code: 'YANAN', sceneCode: 'REFERRAL' },
     { name: '肾病-淳安', code: 'CKD', sceneCode: 'SLOW_CKD' },
     { name: '慢病-演示', code: 'CHRONIC', sceneCode: 'CHRONIC_ALL' },
