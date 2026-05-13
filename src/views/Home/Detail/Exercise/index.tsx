@@ -231,7 +231,7 @@ export const TaskDetailExercise = defineComponent(
 
             state.exerciseLoading = true
             try {
-                const res = await getExerciseList({ status: 1 })
+                const res = await getExerciseList({ status: 1, page: 1, per_page: 99999 })
                 state.selectExerciseOptions = normalizeExerciseOptions(res?.data?.rows)
                 exerciseSelectLoaded.value = true
             }
