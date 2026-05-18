@@ -19,11 +19,6 @@ const componentProps = {} as const
 
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
-const getDiseaseRiskAssessmentList = async (params: Record<string, any> = {}) => {
-    const response = await evaluationListDisease(params)
-    return response.data
-}
-
 export const UserDiseaseRiskAssessment = defineComponent(
     (props: ComponentProps) => {
         const storeUser = useStoreUser()
@@ -114,7 +109,7 @@ export const UserDiseaseRiskAssessment = defineComponent(
                     <GpmDataList
                         key={listKey.value}
                         definiteHeight
-                        request={getDiseaseRiskAssessmentList}
+                        request={evaluationListDisease}
                         requestParams={{
                             component_id: selectedType.value,
                             start_date: startDate.value,
