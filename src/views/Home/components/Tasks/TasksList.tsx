@@ -41,13 +41,18 @@ export const TasksList = defineComponent(
         })
         const loading = ref(false)
         const tasksGet = async () => {
+            const statusListMap = {
+                [TASK_STATUS.COMPLETED]: ['8'],
+                [TASK_STATUS.PENDING]: ['0', '1', '7'],
+            } as const
+            const statusList = props.status === undefined ? undefined : statusListMap[props.status]
             const { data } = await getTaskList({
                 status: props.status,
                 start_plan_time: `${formatTime({ time: props.timeStart })} 00:00:00`,
                 end_plan_time: `${formatTime({ time: props.timeEnd })} 23:59:59`,
                 page_size: 999999999,
                 page_num: 1,
-                status_list: ['0', '1', '7'],
+                ...(statusList ? { status_list: statusList } : {}),
             })
             tasks.value = data.list || []
         }
