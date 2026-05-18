@@ -527,7 +527,7 @@ export const TaskDetailDiet = defineComponent(
                     punch_time: dayjs().format(`YYYY-MM-DD ${state.formData.measureTime}`),
                     food_recipe_list: foodRecipeList,
                     diet_value: dietValueParts.join(' / '),
-                    real_value: 'diet_value',
+                    real_value: dietValueParts.join(' / '),
                 },
             })
 

@@ -339,7 +339,7 @@ export const TaskDetailExercise = defineComponent(
                 instance_id: `${routeQuery.instance_id || ''}`,
                 result_data: {
                     punch_time: dayjs().format(`YYYY-MM-DD ${state.formData.punchTime}`),
-                    real_value: 'sport_value',
+                    real_value: sportValue,
                     remark: state.formData.note.trim(),
                     sport_list: selectedSportList.value.map(item => ({
                         calorie: item.calorie,

@@ -171,7 +171,7 @@ export const TaskDetailBloodPressure = defineComponent(
                 result_data: {
                     bp_value: `${systolicPressure}/${diastolicPressure}`,
                     diastolic_value: Number(systolicPressure),
-                    real_value: 'bp_value',
+                    real_value: `${systolicPressure}/${diastolicPressure}`,
                     systolic_value: Number(diastolicPressure),
                     punch_time: dayjs().format(`YYYY-MM-DD ${state.formData.measure_time}`),
                 },

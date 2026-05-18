@@ -178,7 +178,7 @@ export const TaskDetailWeight = defineComponent(
                     weight_value: Number(weightValue),
                     body_fat_value: Number(bodyFatValue),
                     weight_body_fat_value: weightBodyFatValue,
-                    real_value: 'weight_body_fat_value',
+                    real_value: weightBodyFatValue,
                 },
             })
 
