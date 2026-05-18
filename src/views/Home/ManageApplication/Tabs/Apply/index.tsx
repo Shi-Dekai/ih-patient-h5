@@ -97,7 +97,7 @@ export const ManageApplicationApplyTab = defineComponent(
                 phone: props.notAuth ? '' : `${storeUser.user.phone || storeUser.user.display_phone || ''}`.trim(),
                 gender: props.notAuth ? '' : `${storeUser.user.display_gender || ''}`.trim(),
                 birthDate: props.notAuth ? '' : getBirthDateFromIdCard(`${storeUser.user.account_id || ''}`).replace('--', ''),
-                address: props.notAuth ? createDefaultAddress() : createDefaultAddress([storeUser.user.province, storeUser.user.city, storeUser.user.area].filter(Boolean).join('/') || `${storeUser.user.address || ''}`.trim()),
+                address: createDefaultAddress(),
                 note: '',
             },
         })
