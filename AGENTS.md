@@ -643,6 +643,17 @@ Pinia 入口在 [`src/store/index.ts`](/home/sdk/workspaceLinux/ih-patient-h5/sr
 
 因此不要把它当作普通桌面 Web 项目来理解，很多交互和调试方式都是移动端优先。
 
+### 5. 接口调用与全局 Toast
+
+请求封装会在接口返回 `code !== 200` 或网络异常时统一调用 `showFailToast`。业务代码如果在接口调用外层使用 `try/finally`、`Promise.finally()` 或 `catch` 后再执行 `closeToast()`，会把请求层刚展示的失败提示立刻关闭。
+
+新增或调整接口调用时应遵循：
+
+- 不要为了关闭 loading toast，把接口请求包进 `try/finally` 后在 `finally` 中调用 `closeToast()`
+- 不要在接口请求失败的 `catch` 中先 `closeToast()` 再重新抛错
+- `closeToast()` 只应放在接口成功返回后的同步流程中；失败提示交给 `src/utils/request` 统一处理
+- 如需控制页面局部 loading，优先使用组件内的 `loading` 状态，不要依赖全局 `closeToast()` 覆盖请求错误提示
+
 ## 后续协作建议
 
 如果后面要继续维护这个仓库，建议优先按下面顺序理解问题：
