@@ -15,7 +15,7 @@ const normalizeNumber = (value?: number | string) => {
 export const resolveBloodGlucoseScene = (title?: string): BloodGlucoseScene => {
     const current = `${title || ''}`
 
-    if (current.includes('空腹'))
+    if (['空腹', '凌晨', '早餐前', '午餐前', '晚餐前', '餐前'].some(keyword => current.includes(keyword)))
         return 'fasting'
 
     if (['早餐后', '午餐后', '晚餐后', '餐后'].some(keyword => current.includes(keyword)))

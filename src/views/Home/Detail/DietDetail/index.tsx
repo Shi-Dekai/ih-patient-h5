@@ -7,6 +7,7 @@ import { getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
 import { dietTaskDetailsGet, nextMealSuggestionsGet } from '@src/views/Home/server.ts'
 import { computed, defineComponent, onMounted, ref } from 'vue'
+import { hasReviewFeedbackContent } from '../shared/utils/review.ts'
 import DietRecordPanel from './components/DietRecordPanel.tsx'
 import HealthGuidePanel from './components/HealthGuidePanel.tsx'
 import NextMealRecommendCard from './components/NextMealRecommendCard.tsx'
@@ -29,6 +30,7 @@ export const TaskDetailDietDetail = defineComponent(
 
         const pageData = computed(() => normalizeDietDetailData(detail.value, summaryData.value, nextMealData.value))
         const hasGuide = computed(() => !!pageData.value.guide.content?.trim())
+        const showGuide = computed(() => hasGuide.value && !hasReviewFeedbackContent(detail.value?.review))
         const showSummaryTip = computed(() => pageData.value.summary.macros.every(item => !item.intake))
         const tabs = computed(() => [
             { key: 'guide' as const, label: '健康指导' },
@@ -127,7 +129,7 @@ export const TaskDetailDietDetail = defineComponent(
                                                     activeTab.value === 'guide'
                                                         ? (
                                                                 <>
-                                                                    {hasGuide.value ? <HealthGuidePanel bem={bem} guide={pageData.value.guide} /> : null}
+                                                                    {showGuide.value ? <HealthGuidePanel bem={bem} guide={pageData.value.guide} /> : null}
                                                                     <NextMealRecommendCard
                                                                         bem={bem}
                                                                         mealTime={pageData.value.mealTime}

@@ -14,7 +14,7 @@ import { BLOOD_GLUCOSE_TYPE_OPTIONS, DESCRIPTION_TEXT, RANGE_PRESET_OPTIONS } fr
 import { createMockRecognizeResult, formatTimeValues, getBloodGlucoseAlertState, getCurrentTimeValues, parseTimeValues } from '@src/views/Home/Detail/BloodGlucose/utils.ts'
 import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
 import { SingleValueEditPopup } from '@src/views/Home/Detail/shared/components/SingleValueEditPopup.tsx'
-import { hasValueObject } from '@src/views/Home/Detail/shared/utils/form.ts'
+import { getReviewGuideText, hasReviewFeedbackContent } from '@src/views/Home/Detail/shared/utils/review.ts'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
 import { IconCustom } from 'gupo-icons-vue3'
 import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
@@ -70,11 +70,21 @@ export const TaskDetailBloodGlucose = defineComponent(
 
         const reviewData = computed(() => detail.value?.review?.data || null)
         const isRecordedView = computed(() => detail.value?.task?.status === TASK_STATUS.COMPLETED && !state.isRetaking)
-        const showGuide = computed(() => hasValueObject(reviewData.value))
+        const reviewGuideText = computed(() => getReviewGuideText(detail.value?.review))
+        const showGuide = computed(() => reviewGuideText.value.length > 0 && !hasReviewFeedbackContent(detail.value?.review))
         const currentImage = computed(() => state.imageList[0]?.url || state.imageList[0]?.content || '')
         const displayMeasureTime = computed(() => state.formData.measure_time.slice(0, 5))
         const recordTitle = computed(() => `${routeQuery.task_name || detail.value?.task?.task_name || '血糖记录'}`)
-        const bloodGlucoseAlertState = computed(() => getBloodGlucoseAlertState(state.formData.blood_glucose, recordTitle.value))
+        const bloodGlucoseSceneHint = computed(() => [
+            routeQuery.task_name,
+            detail.value?.task?.task_name,
+            detail.value?.task?.name,
+            detail.value?.instance?.name,
+            detail.value?.instance?.title,
+            detail.value?.instance?.runtime_params?.time,
+            detail.value?.instance?.runtime_params?.period_name,
+        ].map(value => `${value || ''}`.trim()).filter(Boolean).join(' '))
+        const bloodGlucoseAlertState = computed(() => getBloodGlucoseAlertState(state.formData.blood_glucose, bloodGlucoseSceneHint.value || recordTitle.value))
         const selectedRangeOption = computed(() => RANGE_PRESET_OPTIONS.find(item => item.value === state.selectedRangePreset) || RANGE_PRESET_OPTIONS[0])
         const selectedMetricOptions = computed(() => {
             if (state.selectedTypeValues.includes(DEFAULT_TYPE_VALUE))
@@ -223,7 +233,7 @@ export const TaskDetailBloodGlucose = defineComponent(
                                                             showGuide={showGuide.value}
                                                             guideTimeText={guideTimeText.value}
                                                             guideAuthor={reviewData.value?.operator_name}
-                                                            guideText={reviewData.value?.review_content}
+                                                            guideText={reviewGuideText.value}
                                                             requestParams={chartRequestParams.value}
                                                             onOpenRangePicker={() => (state.rangePickerVisible = true)}
                                                             onOpenTypePicker={() => (state.typePickerVisible = true)}
