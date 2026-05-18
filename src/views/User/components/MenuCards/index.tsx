@@ -40,7 +40,7 @@ export const UserMenuCards = defineComponent(
                         title: '服务记录',
                         key: 'server',
                         list: [
-                            { icon: '1', title: '风险评估', to: { name: 'DiseaseRiskAssessment', query: { cancerCenter: 1 } } },
+                            { icon: '1', title: '疾病风险评估', to: { name: 'DiseaseRiskAssessment', query: { cancerCenter: 1 } } },
                         ],
                     },
                     // {
