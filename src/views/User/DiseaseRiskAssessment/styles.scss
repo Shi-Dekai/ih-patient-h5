@@ -84,25 +84,26 @@
 
     &__card-tag {
         flex-shrink: 0;
-        padding: 4px 6px;
+        padding: 3px 6px;
         border-radius: 4px 0 0 4px;
         font-size: 12px;
         font-weight: 400;
+        line-height: 16px;
     }
 
     &__card-tag--low {
-        color: #41c6b6;
-        background: #e5f9f8;
+        color: #00c7b7;
+        background: rgba(0, 199, 183, 0.1);
     }
 
     &__card-tag--medium {
-        color: #f0a545;
-        background: #fff3e5;
+        color: #ff9727;
+        background: rgba(255, 151, 39, 0.1);
     }
 
     &__card-tag--high {
-        color: #ff6a6f;
-        background: #ffe9eb;
+        color: #ff4466;
+        background: rgba(255, 68, 102, 0.1);
     }
 
     &__card-body {

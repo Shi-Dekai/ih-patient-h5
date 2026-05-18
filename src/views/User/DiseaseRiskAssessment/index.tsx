@@ -17,6 +17,21 @@ const [name, bem] = createNamespace('UserDiseaseRiskAssessment')
 const componentProps = {} as const
 
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
+type RiskLevelType = 'low' | 'medium' | 'high'
+
+const riskLevelMap: Record<RiskLevelType, { label: string, keywords: string[] }> = {
+    low: { label: '低危', keywords: ['低危', '低风险', 'low'] },
+    medium: { label: '中危', keywords: ['中危', '中风险', 'medium', 'middle'] },
+    high: { label: '高危', keywords: ['高危', '高风险', 'high'] },
+}
+
+const getRiskLevel = (evalResult: string) => {
+    const riskText = evalResult.toLowerCase()
+
+    return (Object.entries(riskLevelMap) as [RiskLevelType, { label: string, keywords: string[] }][]).find(([, config]) =>
+        config.keywords.some(keyword => riskText.includes(keyword)),
+    )
+}
 
 export const UserDiseaseRiskAssessment = defineComponent(
     (props: ComponentProps) => {
@@ -119,17 +134,26 @@ export const UserDiseaseRiskAssessment = defineComponent(
                             user_project_id: userProjectId.value,
                             status: 1,
                         }}
-                        listItem={({ item }) => (
-                            <div class={bem('card')}>
-                                <div class={bem('card-header')}>
-                                    <h3 class={bem('card-title')}>{item.eval_name}</h3>
+                        listItem={({ item }) => {
+                            const riskLevel = getRiskLevel(item.eval_result)
+
+                            return (
+                                <div class={bem('card')}>
+                                    <div class={bem('card-header')}>
+                                        <h3 class={bem('card-title')}>{item.eval_name}</h3>
+                                        {riskLevel && (
+                                            <span class={bem('card-tag', { [riskLevel[0]]: true })}>
+                                                {riskLevel[1].label}
+                                            </span>
+                                        )}
+                                    </div>
+                                    <div class={bem('card-body')}>
+                                        <span class={bem('card-label')}>评估时间：</span>
+                                        <span class={bem('card-time')}>{item.finish_time || '--'}</span>
+                                    </div>
                                 </div>
-                                <div class={bem('card-body')}>
-                                    <span class={bem('card-label')}>评估时间：</span>
-                                    <span class={bem('card-time')}>{item.finish_time || '--'}</span>
-                                </div>
-                            </div>
-                        )}
+                            )
+                        }}
                     />
                 </div>
 
