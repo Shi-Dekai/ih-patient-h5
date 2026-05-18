@@ -9,6 +9,7 @@ import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
 import { formatTime } from '@src/utils/time.ts'
 import { showToast } from '@src/utils/toast.ts'
+import { extractMealLabel } from '@src/views/Home/Detail/Diet/title.ts'
 import { COMPONENT_TYPE, TASK_STATUS } from '@src/views/Home/dict.ts'
 import { getTaskList } from '@src/views/Home/server.ts'
 import { IconCustom, IconLockOutlined } from 'gupo-icons-vue3'
@@ -31,6 +32,12 @@ type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
 export const TasksList = defineComponent(
     (props: ComponentProps) => {
+        const createDietQuery = (item: TaskList['list'][number]) => ({
+            instance_id: item.com_resource_id,
+            status: item.status,
+            ...(extractMealLabel(item.remark) ? { meal_label: extractMealLabel(item.remark) } : {}),
+        })
+
         const filters = [{ label: '全部', value: '' }].concat(Object.keys(COMPONENT_TYPE.label).map(key => ({ label: COMPONENT_TYPE.label[key], value: key }))).filter(v => ![COMPONENT_TYPE.FLOW_CONTRACT, COMPONENT_TYPE.FLOW_ARCHIVE, COMPONENT_TYPE.MONITOR_ARCHIVE].includes(v.value))
         const activeFilter = ref(filters[0].value)
 
@@ -129,9 +136,9 @@ export const TasksList = defineComponent(
                                                                         router.push({ name: 'TaskDetailBloodGlucose', query: { ...query, task_name: item.task_name } })
                                                                     } else if (item.biz_com_id === COMPONENT_TYPE.INGREDIENTS) {
                                                                         if ([TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.DOING].includes(item.status)) {
-                                                                            router.push({ name: 'TaskDetailDiet', query })
+                                                                            router.push({ name: 'TaskDetailDiet', query: createDietQuery(item) })
                                                                         } else {
-                                                                            router.push({ name: 'TaskDetailDietDetail', query })
+                                                                            router.push({ name: 'TaskDetailDietDetail', query: createDietQuery(item) })
                                                                         }
                                                                     } else if (item.biz_com_id === COMPONENT_TYPE.EXERCISE) {
                                                                         router.push({ name: 'TaskDetailExercise', query })
