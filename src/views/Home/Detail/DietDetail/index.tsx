@@ -7,7 +7,6 @@ import { getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
 import { dietTaskDetailsGet, nextMealSuggestionsGet } from '@src/views/Home/server.ts'
 import { computed, defineComponent, onMounted, ref } from 'vue'
-import { syncDietPageTitle } from '../Diet/title.ts'
 import { hasReviewFeedbackContent } from '../shared/utils/review.ts'
 import DietRecordPanel from './components/DietRecordPanel.tsx'
 import HealthGuidePanel from './components/HealthGuidePanel.tsx'
@@ -23,7 +22,6 @@ const componentProps = {} as const
 export const TaskDetailDietDetail = defineComponent(
     () => {
         const routeQuery = router.currentRoute.value.query
-        syncDietPageTitle(`${routeQuery.meal_label || ''}`)
         const loading = ref(true)
         const detail = ref<any>({})
         const summaryData = ref<any>({})

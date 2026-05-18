@@ -18,7 +18,6 @@ import { FoodSelectPopup } from './components/FoodSelectPopup'
 import { QuantityEditPopup } from './components/QuantityEditPopup'
 import { RecommendSection } from './components/RecommendSection'
 import { normalizeRecommendFoods } from './recommend'
-import { syncDietPageTitle } from './title'
 import './styles.scss'
 
 const [name, bem] = createNamespace('TaskDetailDiet')
@@ -167,7 +166,6 @@ const resolveUploadResult = (payload: any): UploadedImageResult => {
 export const TaskDetailDiet = defineComponent(
     () => {
         const routeQuery = router.currentRoute.value.query
-        syncDietPageTitle(`${routeQuery.meal_label || ''}`)
         const isRetakeMode = computed(() => `${routeQuery.retake || ''}` === '1')
         const loading = ref(true)
         const detail = ref<any>({})
