@@ -40,7 +40,7 @@ export const ManageProjectWeekReview = defineComponent(
                     }}
                     listItem={({ item }) => (
                         <GlobalCard title={item.task_desc || '-'} border>
-                            <div class={bem('content')}>{item.gmt_created ? `生成时间：${item.gmt_created}` : '暂无周点评内容'}</div>
+                            <div class={bem('content')}>{item.gmt_modified ? `生成时间：${item.gmt_modified}` : '暂无周点评内容'}</div>
                             <div class={bem('footer')}>
                                 <GpmButton type="primary" plain class={bem('button')} onClick={() => handleDetail(item)}>
                                     查看详情

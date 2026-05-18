@@ -32,6 +32,7 @@ export interface TaskInfoGistItem {
     link_id: string
     task_desc: string
     gmt_created: string
+    gmt_modified: string
 }
 
 export interface TaskInfoGist {
