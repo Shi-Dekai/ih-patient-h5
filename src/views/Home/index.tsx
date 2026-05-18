@@ -14,19 +14,27 @@ const componentProps = {} as const
 
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
+const specialServicesVisible = import.meta.env.VITE_HOME_SPECIAL_SERVICES_VISIBLE === 'true'
+
 export default defineComponent(
     (props: ComponentProps) => {
         return () => (
             <div class={bem()}>
                 <HomeHeader />
-                <GpmTabs class={bem('tabs')}>
-                    <GpmTab title="任务日历">
-                        <Tasks />
-                    </GpmTab>
-                    <GpmTab title="特色服务">
-                        <HomeSpecialServices />
-                    </GpmTab>
-                </GpmTabs>
+                {
+                    specialServicesVisible
+                        ? (
+                                <GpmTabs class={bem('tabs')} shrink>
+                                    <GpmTab title="任务日历">
+                                        <Tasks hideTitle />
+                                    </GpmTab>
+                                    <GpmTab title="特色服务">
+                                        <HomeSpecialServices />
+                                    </GpmTab>
+                                </GpmTabs>
+                            )
+                        : <Tasks />
+                }
                 <GlobalTabbar />
             </div>
         )

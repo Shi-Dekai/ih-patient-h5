@@ -12,6 +12,17 @@
             }
         }
     }
+    &__calendarAction {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        font-size: $fontSizeTips;
+        color: $colorText2;
+        .gupoIcons {
+            font-size: 0.8em;
+            vertical-align: 0.1em;
+        }
+    }
     &__shortcut {
         display: flex;
         justify-content: space-between;

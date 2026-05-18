@@ -43,7 +43,7 @@ export const TasksList = defineComponent(
 
         const tasks = ref<TaskList['list']>([])
         const tasksGroup = computed(() => {
-            const _list = props.isPlanTime ? tasks.value.reverse() : tasks.value
+            const _list = props.isPlanTime ? [...tasks.value].reverse() : tasks.value
             return groupBy(activeFilter.value ? _list.filter(v => v.biz_com_id === activeFilter.value) : _list, item => formatTime({ time: item.plan_time, format: props.isPlanTime ? 'YYYY-MM-DD' : 'HH:mm' }))
         })
         const loading = ref(false)
@@ -118,11 +118,10 @@ export const TasksList = defineComponent(
                                     : Object.keys(tasksGroup.value).map(key => (
                                             <div key={key}>
                                                 <div class={bem('title')}>{ props.isPlanTime ? `T+${formatTime({ time: key, format: false }).diff(props.timeStart, 'day')}（${key}）` : key }</div>
-                                                <GlobalCard>
-                                                    {
-                                                        tasksGroup.value[key].map(item => (
+                                                {
+                                                    tasksGroup.value[key].map(item => (
+                                                        <GlobalCard key={item.id}>
                                                             <div
-                                                                key={item.id}
                                                                 class={bem('card')}
                                                                 onClick={() => {
                                                                     if (isFeatureDate(item.plan_time)) return showToast({ message: '未到开始时间' })
@@ -164,9 +163,9 @@ export const TasksList = defineComponent(
                                                                         : <GpmCheckbox modelValue={item.status === TASK_STATUS.COMPLETED} />
                                                                 }
                                                             </div>
-                                                        ))
-                                                    }
-                                                </GlobalCard>
+                                                        </GlobalCard>
+                                                    ))
+                                                }
                                             </div>
                                         ))}
                             </div>

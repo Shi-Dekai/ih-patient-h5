@@ -15,7 +15,9 @@ import './styles.scss'
 
 const [name, bem] = createNamespace('Tasks')
 
-const componentProps = {} as const
+const componentProps = {
+    hideTitle: Boolean,
+} as const
 
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
@@ -46,6 +48,28 @@ export const Tasks = defineComponent(
             pageKey.value += 1
             taskCountGet()
         }
+        const showDatePicker = () => {
+            const _close = showPopupCustom({
+                component: GpmCalendar,
+                componentProps: {
+                    defaultDate: new Date(currentDay.value),
+                    title: '选择日期',
+                    switchMode: 'month',
+                    minDate: formatTime({ format: false }).add(-12, 'month').toDate(),
+                    maxDate: formatTime({ format: false }).add(12, 'month').toDate(),
+                    onConfirm: (date) => {
+                        currentDay.value = formatTime({ time: date })
+                        weekDays.value = getCurrentWeekDates(date)
+                        _close()
+                        initTask()
+                    },
+                },
+                componentSlots: {
+                    text: day => <em class={bem('calendarDay', { [taskStatus.value[formatTime({ time: day.date })] === undefined ? 'empty' : (taskStatus.value[formatTime({ time: day.date })] ? 'finish' : 'unfinish')]: true })}>{ day.text }</em>,
+                },
+                poppable: false,
+            })
+        }
         useMountedOrActivated(() => {
             taskCountGet()
             taskStatusGet()
@@ -53,35 +77,25 @@ export const Tasks = defineComponent(
 
         return () => (
             <div class={bem()}>
-                <GpmTitle>
-                    任务管理
-                    <em onClick={() => {
-                        const _close = showPopupCustom({
-                            component: GpmCalendar,
-                            componentProps: {
-                                defaultDate: new Date(currentDay.value),
-                                title: '选择日期',
-                                switchMode: 'month',
-                                minDate: formatTime({ format: false }).add(-12, 'month').toDate(),
-                                maxDate: formatTime({ format: false }).add(12, 'month').toDate(),
-                                onConfirm: (date) => {
-                                    currentDay.value = formatTime({ time: date })
-                                    weekDays.value = getCurrentWeekDates(date)
-                                    _close()
-                                    initTask()
-                                },
-                            },
-                            componentSlots: {
-                                text: day => <em class={bem('calendarDay', { [taskStatus.value[formatTime({ time: day.date })] === undefined ? 'empty' : (taskStatus.value[formatTime({ time: day.date })] ? 'finish' : 'unfinish')]: true })}>{ day.text }</em>,
-                            },
-                            poppable: false,
-                        })
-                    }}
-                    >
-                        全部日期
-                        <IconRightOutlined />
-                    </em>
-                </GpmTitle>
+                {
+                    !props.hideTitle && (
+                        <GpmTitle>
+                            任务管理
+                            <em onClick={showDatePicker}>
+                                全部日期
+                                <IconRightOutlined />
+                            </em>
+                        </GpmTitle>
+                    )
+                }
+                {
+                    props.hideTitle && (
+                        <div class={bem('calendarAction')} onClick={showDatePicker}>
+                            全部日期
+                            <IconRightOutlined />
+                        </div>
+                    )
+                }
                 <ul class={bem('shortcut')}>
                     {
                         weekDays.value.map(v => (
