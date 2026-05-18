@@ -1,7 +1,6 @@
 import type { TaskInfoGistItem, WeeklyReviewConfigGroup } from '@src/views/User/ManageProject/server.ts'
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmEmpty, GpmLoading } from '@src/components/UI'
-import { useStoreUser } from '@src/store/modules/user.ts'
 import { createNamespace } from '@src/utils/create.ts'
 import { TASK_TYPE } from '@src/utils/dict.ts'
 import { IndicatorTrendsModule } from '@src/views/User/ManageProject/components/IndicatorTrendsModule'
@@ -34,7 +33,6 @@ const readConfig = (payload: any) => payload?.config || payload?.data?.config ||
 export const ManageProjectWeekReviewDetail = defineComponent(
     (props: ComponentProps) => {
         const route = useRoute()
-        const storeUser = useStoreUser()
         const loading = ref(false)
         const content = ref('')
         const config = ref<WeeklyReviewConfigGroup[]>([])
@@ -48,11 +46,9 @@ export const ManageProjectWeekReviewDetail = defineComponent(
             task_type: TASK_TYPE.WEEK,
         }))
 
-        const sourceName = computed(() => {
-            if (typeof route.query.source_name === 'string' && route.query.source_name)
-                return route.query.source_name
-            return storeUser.manageInfo.manager_name || '-'
-        })
+        const sourceName = computed(() =>
+            typeof route.query.source_name === 'string' ? route.query.source_name : '',
+        )
 
         const paragraphList = computed(() =>
             content.value
@@ -91,10 +87,12 @@ export const ManageProjectWeekReviewDetail = defineComponent(
             <div class={bem()}>
                 <div class={bem('hero')}>
                     <div class={bem('heroTitle')}>{taskInfo.value.task_desc || '周点评详情'}</div>
-                    <div class={bem('heroSource')}>
-                        来源方案：
-                        {sourceName.value}
-                    </div>
+                    {sourceName.value && (
+                        <div class={bem('heroMeta')}>
+                            来源方案：
+                            {sourceName.value}
+                        </div>
+                    )}
                 </div>
 
                 <div class={bem('body')}>
@@ -107,7 +105,7 @@ export const ManageProjectWeekReviewDetail = defineComponent(
                                 )
                             : hasData.value
                                 ? (
-                                        <>
+                                        <div class={bem('panel')}>
                                             <section class={bem('section')}>
                                                 <div class={bem('sectionTitle')}>本周点评</div>
                                                 {
@@ -127,7 +125,7 @@ export const ManageProjectWeekReviewDetail = defineComponent(
 
                                             {
                                                 config.value.map(section => (
-                                                    <section class={bem('section')} key={section.group_name}>
+                                                    <section class={[bem('section'), bem('section', 'split')]} key={section.group_name}>
                                                         <IndicatorTrendsModule
                                                             title={section.group_name}
                                                             items={section.items}
@@ -139,7 +137,7 @@ export const ManageProjectWeekReviewDetail = defineComponent(
                                                     </section>
                                                 ))
                                             }
-                                        </>
+                                        </div>
                                     )
                                 : (
                                         <div class={bem('state')}>
