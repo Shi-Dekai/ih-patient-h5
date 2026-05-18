@@ -1,6 +1,5 @@
 import type {
     ComponentOption,
-    DiseaseRiskAssessmentItem,
 } from '@src/views/User/DiseaseRiskAssessment/server.ts'
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmDataList } from '@gupo-mobile/ui'
@@ -26,7 +25,7 @@ export const UserDiseaseRiskAssessment = defineComponent(
         const { Popup: StartDatePopup, showPopup: showStartDatePopup, closePopup: closeStartDatePopup } = usePopup()
         const { Popup: EndDatePopup, showPopup: showEndDatePopup, closePopup: closeEndDatePopup } = usePopup()
 
-        const selectedType = ref<number | null>(null)
+        const selectedType = ref<string | number | null>(null)
         const startDate = ref('')
         const endDate = ref('')
 
@@ -38,8 +37,10 @@ export const UserDiseaseRiskAssessment = defineComponent(
 
         onMounted(async () => {
             const { data } = await getListByDiseaseNo({ com_kind: 1, com_status: 1, com_type: 202 })
-            if (data?.data) {
-                const options = data.data.map((v: any) => ({
+            const componentList = Array.isArray(data) ? data : data?.data
+
+            if (Array.isArray(componentList)) {
+                const options = componentList.map(v => ({
                     label: v.com_name,
                     value: v.component_id,
                 }))
@@ -60,7 +61,7 @@ export const UserDiseaseRiskAssessment = defineComponent(
             `${selectedType.value}-${startDate.value}-${endDate.value}-${projectId.value}-${userProjectId.value}`,
         )
 
-        const handleSelectType = (type: number) => {
+        const handleSelectType = (type: string | number) => {
             selectedType.value = type === 0 ? null : type
             closeTypePopup()
         }
@@ -116,6 +117,7 @@ export const UserDiseaseRiskAssessment = defineComponent(
                             end_date: endDate.value,
                             project_id: projectId.value,
                             user_project_id: userProjectId.value,
+                            status: 1,
                         }}
                         listItem={({ item }) => (
                             <div class={bem('card')}>

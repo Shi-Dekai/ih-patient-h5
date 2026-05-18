@@ -32,9 +32,14 @@
 
     &__filters-item-name {
         flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
     }
 
     &__filters-item-icon {
+        flex-shrink: 0;
         margin-right: 6px;
         color: #666;
     }
