@@ -25,26 +25,22 @@ export const MedicalHistoryCheck = defineComponent(
                 method: 'get',
                 hid: router.currentRoute.value.query.hid,
                 dicom_id: router.currentRoute.value.query.dicom_id,
-            }).finally(() => {
-                loading.value = false
             })
             images.value = data
+            loading.value = false
         }
 
         const getIllnessInfo = async () => {
             loading.value = true
-            try {
-                const { data } = await getMedicalHistoryData({
-                    type: 'check',
-                    method: 'get',
-                    hid: router.currentRoute.value.query.hid,
-                    related_id: router.currentRoute.value.query.id,
-                    related_type: 'an',
-                })
-                illnessInfo.value = data[0] || {}
-            } finally {
-                loading.value = false
-            }
+            const { data } = await getMedicalHistoryData({
+                type: 'check',
+                method: 'get',
+                hid: router.currentRoute.value.query.hid,
+                related_id: router.currentRoute.value.query.id,
+                related_type: 'an',
+            })
+            illnessInfo.value = data[0] || {}
+            loading.value = false
         }
 
         onMounted(() => {

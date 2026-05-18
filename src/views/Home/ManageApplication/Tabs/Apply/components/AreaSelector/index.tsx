@@ -93,33 +93,31 @@ export const ManageApplicationAreaSelector = defineComponent(
             loading.value = true
             showLoadingToast()
 
-            try {
-                const nodeRes = await areaTreeNodeGet({})
-                const rootCode = nodeRes?.data?.[0] || nodeRes?.data?.data?.[0]
+            const nodeRes = await areaTreeNodeGet({})
+            const rootCode = nodeRes?.data?.[0] || nodeRes?.data?.data?.[0]
 
-                if (!rootCode)
-                    throw new Error('未获取到地区根节点')
-
-                const areaRes = await areaTreeGet({
-                    code: rootCode,
-                })
-
-                const areaList = Array.isArray(areaRes?.data)
-                    ? areaRes.data
-                    : Array.isArray(areaRes?.data?.data)
-                        ? areaRes.data.data
-                        : Array.isArray(areaRes)
-                            ? areaRes
-                            : []
-
-                options.value = mapAreaOptions(areaList)
-                loaded.value = true
-            } catch {
+            if (!rootCode) {
                 showToast({ message: '地区数据加载失败，请稍后重试' })
-            } finally {
                 loading.value = false
-                closeToast()
+                return
             }
+
+            const areaRes = await areaTreeGet({
+                code: rootCode,
+            })
+
+            const areaList = Array.isArray(areaRes?.data)
+                ? areaRes.data
+                : Array.isArray(areaRes?.data?.data)
+                    ? areaRes.data.data
+                    : Array.isArray(areaRes)
+                        ? areaRes
+                        : []
+
+            options.value = mapAreaOptions(areaList)
+            loaded.value = true
+            closeToast()
+            loading.value = false
         }
 
         const getAddressValue = (selectedOptions: CascaderOption[]): ApplyAddressValue => {

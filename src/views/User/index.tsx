@@ -40,15 +40,10 @@ export default defineComponent(
 
             showOverlayLoadingToast()
 
-            try {
-                const { data } = await getTaskInfo()
-                storeUser.manageInfoGet(data)
-            } catch {
-                storeUser.manageInfoClear()
-            } finally {
-                closeToast()
-                window.location.reload()
-            }
+            const { data } = await getTaskInfo()
+            storeUser.manageInfoGet(data)
+            closeToast()
+            window.location.reload()
         }
 
         return () => (

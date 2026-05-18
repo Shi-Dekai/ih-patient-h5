@@ -28,7 +28,8 @@ export default defineComponent(
 
         const login = async () => {
             loading.value = true
-            await storeUser.tokenGet('password', formData).finally(() => (loading.value = false))
+            await storeUser.tokenGet('password', formData)
+            loading.value = false
             await router.replace(route.query.redirect as string || '/')
         }
 

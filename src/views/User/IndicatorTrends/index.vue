@@ -158,32 +158,28 @@ const handleConfirmCustomRange = () => {
 
 const getIndicatorList = async () => {
     pageLoading.value = true
-    try {
-        const { data } = await getIndicatorMonitorList()
+    const { data } = await getIndicatorMonitorList()
 
-        const groups = (data.items || []).reduce<Array<{ group_name: string, list: IndicatorMonitorItem[] }>>((result, item) => {
-            const groupName = item.group_name || '未分组'
-            const target = result.find(group => group.group_name === groupName)
-            if (target) {
-                target.list.push(item)
-            }
-            else {
-                result.push({
-                    group_name: groupName,
-                    list: [item],
-                })
-            }
-            return result
-        }, [])
-
-        groupedIndicators.value = groups
-        if (!groups.some(item => item.group_name === activeGroup.value)) {
-            activeGroup.value = groups[0]?.group_name || ''
+    const groups = (data.items || []).reduce<Array<{ group_name: string, list: IndicatorMonitorItem[] }>>((result, item) => {
+        const groupName = item.group_name || '未分组'
+        const target = result.find(group => group.group_name === groupName)
+        if (target) {
+            target.list.push(item)
         }
+        else {
+            result.push({
+                group_name: groupName,
+                list: [item],
+            })
+        }
+        return result
+    }, [])
+
+    groupedIndicators.value = groups
+    if (!groups.some(item => item.group_name === activeGroup.value)) {
+        activeGroup.value = groups[0]?.group_name || ''
     }
-    finally {
-        pageLoading.value = false
-    }
+    pageLoading.value = false
 }
 
 const getCurrentGroupCharts = async () => {
@@ -195,27 +191,22 @@ const getCurrentGroupCharts = async () => {
     const currentSequence = ++requestSequence
     chartsLoading.value = true
 
-    try {
-        const entries = await Promise.all(
-            currentIndicators.value.map(async (item) => {
-                const { data } = await getIndicatorTrendItems({
-                    metric_id: item.metric_id,
-                    date_range: currentDateRange.value,
-                })
+    const entries = await Promise.all(
+        currentIndicators.value.map(async (item) => {
+            const { data } = await getIndicatorTrendItems({
+                metric_id: item.metric_id,
+                date_range: currentDateRange.value,
+            })
 
-                return [item.metric_id, data.items || []] as const
-            }),
-        )
+            return [item.metric_id, data.items || []] as const
+        }),
+    )
 
-        if (currentSequence !== requestSequence)
-            return
+    if (currentSequence !== requestSequence)
+        return
 
-        chartDataMap.value = Object.fromEntries(entries)
-    }
-    finally {
-        if (currentSequence === requestSequence)
-            chartsLoading.value = false
-    }
+    chartDataMap.value = Object.fromEntries(entries)
+    chartsLoading.value = false
 }
 
 watch(

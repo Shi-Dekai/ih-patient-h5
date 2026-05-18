@@ -163,33 +163,28 @@ export const ManageApplicationApplyTab = defineComponent(
             if (!validate())
                 return
             showLoadingToast()
-            try {
-                await manageApplySubmit({
-                    age: props.notAuth ? getAgeFromBirthDate(state.formData.birthDate) : Number(storeUser.user.age || getIDCardAge(state.formData.accountId) || 0),
-                    apply_remark: state.formData.note,
-                    curr_addr: state.formData.address.text,
-                    curr_addr_cnty_cd: state.formData.address.curr_addr_cnty_cd,
-                    curr_addr_cnty_nm: state.formData.address.curr_addr_cnty_nm,
-                    curr_addr_cty_cd: state.formData.address.curr_addr_cty_cd,
-                    curr_addr_cty_nm: state.formData.address.curr_addr_cty_nm,
-                    curr_addr_prv_cd: state.formData.address.curr_addr_prv_cd,
-                    curr_addr_prv_nm: state.formData.address.curr_addr_prv_nm,
-                    curr_addr_twn_cd: state.formData.address.curr_addr_twn_cd,
-                    curr_addr_twn_nm: state.formData.address.curr_addr_twn_nm,
-                    curr_addr_vlg_cd: state.formData.address.curr_addr_vlg_cd,
-                    curr_addr_vlg_nm: state.formData.address.curr_addr_vlg_nm,
-                    gdr_cd: getGenderCode(state.formData.gender),
-                    id_crd_no: state.formData.accountId.trim(),
-                    rsdnt_nm: state.formData.name.trim(),
-                    slf_tel_no: state.formData.phone,
-                })
-                closeToast()
-                hasPendingReview.value = true
-                showSuccessToast({ message: '提交成功' })
-            } catch (error) {
-                closeToast()
-                throw error
-            }
+            await manageApplySubmit({
+                age: props.notAuth ? getAgeFromBirthDate(state.formData.birthDate) : Number(storeUser.user.age || getIDCardAge(state.formData.accountId) || 0),
+                apply_remark: state.formData.note,
+                curr_addr: state.formData.address.text,
+                curr_addr_cnty_cd: state.formData.address.curr_addr_cnty_cd,
+                curr_addr_cnty_nm: state.formData.address.curr_addr_cnty_nm,
+                curr_addr_cty_cd: state.formData.address.curr_addr_cty_cd,
+                curr_addr_cty_nm: state.formData.address.curr_addr_cty_nm,
+                curr_addr_prv_cd: state.formData.address.curr_addr_prv_cd,
+                curr_addr_prv_nm: state.formData.address.curr_addr_prv_nm,
+                curr_addr_twn_cd: state.formData.address.curr_addr_twn_cd,
+                curr_addr_twn_nm: state.formData.address.curr_addr_twn_nm,
+                curr_addr_vlg_cd: state.formData.address.curr_addr_vlg_cd,
+                curr_addr_vlg_nm: state.formData.address.curr_addr_vlg_nm,
+                gdr_cd: getGenderCode(state.formData.gender),
+                id_crd_no: state.formData.accountId.trim(),
+                rsdnt_nm: state.formData.name.trim(),
+                slf_tel_no: state.formData.phone,
+            })
+            closeToast()
+            hasPendingReview.value = true
+            showSuccessToast({ message: '提交成功' })
         }
 
         onMounted(loadPendingStatus)

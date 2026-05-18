@@ -222,19 +222,10 @@ export const TaskDetailDiet = defineComponent(
                 return
 
             state.ingredientLoading = true
-            try {
-                const res = await getRecipeList({ page_number: 1, page_size: 99 })
-                state.ingredientOptions = normalizeIngredientRows(res?.data?.rows)
-                ingredientLoaded.value = true
-            }
-            catch {
-                if (!ingredientLoaded.value)
-                    state.ingredientOptions = runtimeFoodOptions.value
-                showToast({ message: '食谱列表加载失败，请稍后重试' })
-            }
-            finally {
-                state.ingredientLoading = false
-            }
+            const res = await getRecipeList({ page_number: 1, page_size: 99 })
+            state.ingredientOptions = normalizeIngredientRows(res?.data?.rows)
+            ingredientLoaded.value = true
+            state.ingredientLoading = false
         }
 
         const openFoodPopup = (foodIndex = -1) => {
@@ -270,18 +261,15 @@ export const TaskDetailDiet = defineComponent(
 
         const detailGet = async () => {
             loading.value = true
-            try {
-                const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
-                if (![TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.DOING].includes(Number(data?.task?.status)) && !isRetakeMode.value) {
-                    router.replace({ name: 'TaskDetailDietDetail', query: routeQuery })
-                    return
-                }
-                detail.value = data
-                resetFormData()
-            }
-            finally {
+            const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
+            if (![TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.DOING].includes(Number(data?.task?.status)) && !isRetakeMode.value) {
                 loading.value = false
+                router.replace({ name: 'TaskDetailDietDetail', query: routeQuery })
+                return
             }
+            detail.value = data
+            resetFormData()
+            loading.value = false
         }
 
         const handleOpenRecommendDetail = () => {
@@ -469,14 +457,7 @@ export const TaskDetailDiet = defineComponent(
                 return
             }
 
-            let uploadedImages: UploadedImageResult[] = []
-            try {
-                uploadedImages = await Promise.all(state.imageList.map(item => uploadDietImage(item)))
-            }
-            catch {
-                showToast({ message: '图片上传失败，请稍后重试' })
-                return
-            }
+            const uploadedImages = await Promise.all(state.imageList.map(item => uploadDietImage(item)))
 
             const imageList = uploadedImages.map(item => ({
                 ...(item.file_id !== undefined ? { file_id: item.file_id } : {}),

@@ -66,17 +66,13 @@ export const ManageProjectWeekReviewDetail = defineComponent(
                 return
 
             loading.value = true
-            try {
-                const [contentRes, configRes] = await Promise.all([
-                    getWeeklyReviewContent(requestParams.value),
-                    getWeeklyReviewConfig(requestParams.value),
-                ])
-                content.value = readContent(contentRes.data)
-                config.value = readConfig(configRes.data)
-            }
-            finally {
-                loading.value = false
-            }
+            const [contentRes, configRes] = await Promise.all([
+                getWeeklyReviewContent(requestParams.value),
+                getWeeklyReviewConfig(requestParams.value),
+            ])
+            content.value = readContent(contentRes.data)
+            config.value = readConfig(configRes.data)
+            loading.value = false
         }
 
         onMounted(() => {

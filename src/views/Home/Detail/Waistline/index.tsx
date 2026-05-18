@@ -92,15 +92,11 @@ export const TaskDetailWaistline = defineComponent(
 
         const detailGet = async () => {
             loading.value = true
-            try {
-                const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
-                detail.value = data
-                state.isRetaking = false
-                syncFormData(isRecordedView.value ? normalizeResultData(data?.task?.result_data) : undefined)
-            }
-            finally {
-                loading.value = false
-            }
+            const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
+            detail.value = data
+            state.isRetaking = false
+            syncFormData(isRecordedView.value ? normalizeResultData(data?.task?.result_data) : undefined)
+            loading.value = false
         }
 
         const openEditPopup = () => {

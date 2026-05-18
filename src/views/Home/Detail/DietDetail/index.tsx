@@ -39,25 +39,22 @@ export const TaskDetailDietDetail = defineComponent(
 
         const detailGet = async () => {
             loading.value = true
-            try {
-                const instanceId = `${routeQuery.instance_id || ''}`
-                const [{ data }, summaryRes, nextMealRes] = await Promise.all([
-                    getPlanDetail({ instance_id: instanceId }),
-                    dietTaskDetailsGet({ instance_id: instanceId }),
-                    nextMealSuggestionsGet({ instance_id: instanceId }),
-                ])
-                if ([TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.DOING].includes(Number(data?.task?.status))) {
-                    router.replace({ name: 'TaskDetailDiet', query: routeQuery })
-                    return
-                }
-                detail.value = data
-                summaryData.value = summaryRes?.data || {}
-                nextMealData.value = nextMealRes?.data || {}
-                activeTab.value = 'guide'
-            }
-            finally {
+            const instanceId = `${routeQuery.instance_id || ''}`
+            const [{ data }, summaryRes, nextMealRes] = await Promise.all([
+                getPlanDetail({ instance_id: instanceId }),
+                dietTaskDetailsGet({ instance_id: instanceId }),
+                nextMealSuggestionsGet({ instance_id: instanceId }),
+            ])
+            if ([TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.DOING].includes(Number(data?.task?.status))) {
                 loading.value = false
+                router.replace({ name: 'TaskDetailDiet', query: routeQuery })
+                return
             }
+            detail.value = data
+            summaryData.value = summaryRes?.data || {}
+            nextMealData.value = nextMealRes?.data || {}
+            activeTab.value = 'guide'
+            loading.value = false
         }
 
         const handleOpenRecommendDetail = () => {

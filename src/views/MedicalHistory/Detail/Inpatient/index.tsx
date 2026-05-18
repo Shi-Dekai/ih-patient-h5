@@ -20,17 +20,14 @@ export const MedicalHistoryInpatient = defineComponent(
 
         const getIllnessInfo = async () => {
             loading.value = true
-            try {
-                const { data } = await getMedicalHistoryData({
-                    type: `discharge/get/detail`,
-                    method: 'get',
-                    hid: router.currentRoute.value.query.hid,
-                    related_id: router.currentRoute.value.query.id,
-                })
-                illnessInfo.value = data || {}
-            } finally {
-                loading.value = false
-            }
+            const { data } = await getMedicalHistoryData({
+                type: `discharge/get/detail`,
+                method: 'get',
+                hid: router.currentRoute.value.query.hid,
+                related_id: router.currentRoute.value.query.id,
+            })
+            illnessInfo.value = data || {}
+            loading.value = false
         }
 
         onMounted(() => {

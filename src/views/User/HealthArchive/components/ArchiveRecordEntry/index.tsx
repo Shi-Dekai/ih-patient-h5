@@ -89,12 +89,7 @@ export const ArchiveRecordEntry = defineComponent(
                     }
 
             showLoadingToast()
-            try {
-                await residentArchiveUpdateInfo({ attributes })
-            } catch (error) {
-                closeToast()
-                throw error
-            }
+            await residentArchiveUpdateInfo({ attributes })
 
             recordPopupVisible.value = false
             closeToast()

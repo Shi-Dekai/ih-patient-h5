@@ -40,17 +40,14 @@ export const TaskDetailDietRecommend = defineComponent(
                 return
             }
             loading.value = true
-            try {
-                const { data } = await getPlanDetail({ instance_id: instanceId })
-                if (![TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.DOING].includes(Number(data?.task?.status))) {
-                    router.replace({ name: 'TaskDetailPlan', query: routeQuery })
-                    return
-                }
-                detail.value = data
-            }
-            finally {
+            const { data } = await getPlanDetail({ instance_id: instanceId })
+            if (![TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.DOING].includes(Number(data?.task?.status))) {
                 loading.value = false
+                router.replace({ name: 'TaskDetailPlan', query: routeQuery })
+                return
             }
+            detail.value = data
+            loading.value = false
         }
 
         onMounted(detailGet)

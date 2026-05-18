@@ -138,27 +138,22 @@ export const IndicatorTrendsChart = defineComponent(
             const currentSequence = ++requestSequence
             loading.value = true
 
-            try {
-                const request = props.request || getIndicatorTrendsDetail
-                const entries = await Promise.all(
-                    types.value.map(async (type) => {
-                        const response = await request({
-                            ...(props.requestParams || {}),
-                            field_code: type,
-                            metric_id: type,
-                        })
-                        return normalizeIndicatorTrendResponse(response)
-                    }),
-                )
+            const request = props.request || getIndicatorTrendsDetail
+            const entries = await Promise.all(
+                types.value.map(async (type) => {
+                    const response = await request({
+                        ...(props.requestParams || {}),
+                        field_code: type,
+                        metric_id: type,
+                    })
+                    return normalizeIndicatorTrendResponse(response)
+                }),
+            )
 
-                if (currentSequence !== requestSequence)
-                    return
-                list.value = entries
-            }
-            finally {
-                if (currentSequence === requestSequence)
-                    loading.value = false
-            }
+            if (currentSequence !== requestSequence)
+                return
+            list.value = entries
+            loading.value = false
         }
 
         watch(
