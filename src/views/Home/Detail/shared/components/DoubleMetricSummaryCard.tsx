@@ -24,7 +24,6 @@ export const DoubleMetricSummaryCard = (props: DoubleMetricSummaryCardProps) => 
             </div>
             <strong class={props.bem('summaryCardValue')}>
                 {props.editable ? <IconCustom icon="task/blood-edit" style="margin-right: 8px" /> : null}
-                {props.leftValue || '--'}
                 <span class={props.bem('metricValue', { abnormal: props.systolicStatus === 'high' || props.systolicStatus === 'low' })}>
                     {props.leftValue || '--'}
                 </span>
