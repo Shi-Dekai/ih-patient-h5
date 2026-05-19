@@ -2,5 +2,5 @@ export { formatTimeValues, getCurrentTimeValues, parseTimeValues } from '@src/vi
 
 export const createMockRecognizeResult = () => ({
     weight_value: '68.5',
-    body_fat_value: '22.5',
+    fat_rate_value: '22.5',
 })
