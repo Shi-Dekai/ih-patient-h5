@@ -112,6 +112,12 @@ export const crowdKitApi = <T>(config: AxiosRequestConfig) =>
         config,
     )
 
+export const medicalApi = <T>(config: AxiosRequestConfig) =>
+    taskApi<T>(
+        '/api/sundry/chunan/relay-bcmc',
+        config,
+    )
+
 export const resourceApi = <T>(config: AxiosRequestConfig) =>
     taskApi<T>(
         '/api/sundry/chunan/relay-rc',

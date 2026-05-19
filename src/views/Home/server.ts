@@ -1,5 +1,5 @@
 import type { TASK_STATUS } from '@src/views/Home/dict.ts'
-import { contentApi, crowdKitApi, residentApi, resourceApi, taskCenterApi, taskComponentApi } from '@src/api/modules/auth.ts'
+import { contentApi, crowdKitApi, medicalApi, residentApi, resourceApi, taskCenterApi, taskComponentApi } from '@src/api/modules/auth.ts'
 
 interface TaskListListBizParams {
     biz_com_id: string
@@ -160,7 +160,7 @@ export const exerciseModePageGet = (data: any) =>
     })
 
 export const healthSiteListGet = (params: any) =>
-    crowdKitApi<any>({
+    medicalApi<any>({
         url: '/custom/health-site/list',
         method: 'get',
         params,
