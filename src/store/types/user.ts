@@ -3,6 +3,7 @@ export interface User {
     display_phone: string
     member_id: string
     name: string
+    real_name: string
     display_name: string
     display_gender: string
     is_auth: string

@@ -23,6 +23,7 @@ export const useStoreUser = defineStore('user', () => {
                 phone: atob(data.phone),
                 account_id: atob(data.account_id),
                 name: decodeURIComponent(atob(data.name)),
+                real_name: decodeURIComponent(atob(data.real_name)),
             }
         }
         return data
