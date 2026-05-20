@@ -102,6 +102,31 @@
             background-color: $colorSuccess;
         }
     }
+    &__manageEmpty {
+        padding: 32px 0 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    &__manageEmpty-image {
+        width: 184px;
+        height: 184px;
+        display: block;
+        object-fit: contain;
+    }
+    &__manageEmpty-title {
+        margin-top: 4px;
+        font-size: $fontSizeTips;
+        line-height: 20px;
+        color: $colorText2;
+    }
+    &__manageEmpty-button {
+        margin-top: 20px;
+        min-width: 144px;
+        height: 40px;
+        padding: 0 28px;
+    }
 }
 .tasksList {
     margin-top: 10px;
