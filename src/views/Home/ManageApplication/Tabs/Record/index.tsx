@@ -1,6 +1,7 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import type { RecordFilter, RecordStatus } from '../../types'
 import { GpmDataList } from '@gupo-mobile/ui'
+import { useStoreUser } from '@src/store/modules/user.ts'
 import { createNamespace } from '@src/utils/create.ts'
 import { manageApplyRecordGet } from '@src/views/Home/server.ts'
 import { computed, defineComponent, ref } from 'vue'
@@ -47,6 +48,7 @@ const statusKeyMap: Record<ManageApplyRecordResponseItem['apply_status'], Record
 
 export const ManageApplicationRecordTab = defineComponent(
     (props: ComponentProps) => {
+        const storeUser = useStoreUser()
         const activeFilter = ref<RecordFilter>('all')
         const requestParams = computed(() => (
             activeFilter.value === 'all'
@@ -58,6 +60,8 @@ export const ManageApplicationRecordTab = defineComponent(
             const res = await manageApplyRecordGet({
                 ...params,
                 ...requestParams.value,
+                c_user_id: storeUser.user.account_id,
+                name: storeUser.user.real_name,
             })
 
             return {
