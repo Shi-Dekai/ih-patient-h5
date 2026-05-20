@@ -61,7 +61,7 @@ const getBirthDateFromIdCard = (value: string) => {
     return '--'
 }
 
-const getGenderCode = (value: string) => {
+const getGenderCode = (value: string | number) => {
     const text = `${value || ''}`.trim()
 
     if (!text)
@@ -70,8 +70,6 @@ const getGenderCode = (value: string) => {
         return GENDER.MAN
     if (text === GENDER.FEMALE || text === '女')
         return GENDER.FEMALE
-    if (text === GENDER.UNKNOWN || text === '未知')
-        return GENDER.UNKNOWN
     return ''
 }
 
@@ -109,6 +107,12 @@ export const ManageApplicationApplyTab = defineComponent(
             gender: `${state.formData.gender || '--'}`.trim() || '--',
             birthDate: `${state.formData.birthDate || '--'}`.trim() || '--',
         }))
+        const submitProfile = computed(() => ({
+            name: props.notAuth ? state.formData.name.trim() : `${storeUser.user.real_name || ''}`.trim(),
+            accountId: props.notAuth ? state.formData.accountId.trim() : `${storeUser.user.account_id || ''}`.trim(),
+            phone: props.notAuth ? state.formData.phone.trim() : `${storeUser.user.phone || ''}`.trim(),
+            gender: props.notAuth ? getGenderCode(state.formData.gender) : getGenderCode(storeUser.user.gender || ''),
+        }))
         const maskedAccountId = computed(() => maskIdCard(archiveProfile.value.accountId))
         const displayAccountId = computed(() => (props.notAuth ? state.formData.accountId : maskedAccountId.value))
 
@@ -120,19 +124,19 @@ export const ManageApplicationApplyTab = defineComponent(
         const noticeImage = computed(() => (hasPendingReview.value ? manageWaitAudioImage : manageTipsImage))
 
         const validate = () => {
-            if (!state.formData.name.trim()) {
+            if (!submitProfile.value.name) {
                 showToast({ message: '请输入姓名' })
                 return false
             }
-            if (!idCardRegExp.test(state.formData.accountId)) {
+            if (!idCardRegExp.test(submitProfile.value.accountId)) {
                 showToast({ message: '请输入正确的身份证号' })
                 return false
             }
-            if (!phoneRegExp.test(state.formData.phone)) {
+            if (!phoneRegExp.test(submitProfile.value.phone)) {
                 showToast({ message: '请填写正确的手机号码' })
                 return false
             }
-            if (!getGenderCode(state.formData.gender)) {
+            if (!submitProfile.value.gender) {
                 showToast({ message: '请输入性别' })
                 return false
             }
@@ -164,7 +168,7 @@ export const ManageApplicationApplyTab = defineComponent(
                 return
             showLoadingToast()
             await manageApplySubmit({
-                age: props.notAuth ? getAgeFromBirthDate(state.formData.birthDate) : Number(storeUser.user.age || getIDCardAge(state.formData.accountId) || 0),
+                age: props.notAuth ? getAgeFromBirthDate(state.formData.birthDate) : Number(storeUser.user.age || getIDCardAge(submitProfile.value.accountId) || 0),
                 apply_remark: state.formData.note,
                 curr_addr: state.formData.address.text,
                 curr_addr_cnty_cd: state.formData.address.curr_addr_cnty_cd,
@@ -177,10 +181,11 @@ export const ManageApplicationApplyTab = defineComponent(
                 curr_addr_twn_nm: state.formData.address.curr_addr_twn_nm,
                 curr_addr_vlg_cd: state.formData.address.curr_addr_vlg_cd,
                 curr_addr_vlg_nm: state.formData.address.curr_addr_vlg_nm,
-                gdr_cd: getGenderCode(state.formData.gender),
-                id_crd_no: state.formData.accountId.trim(),
-                rsdnt_nm: state.formData.name.trim(),
-                slf_tel_no: state.formData.phone,
+                gdr_cd: submitProfile.value.gender,
+                id_crd_no: submitProfile.value.accountId,
+                rsdnt_nm: submitProfile.value.name,
+                slf_tel_no: submitProfile.value.phone,
+                c_user_id: submitProfile.value.accountId,
             })
             closeToast()
             hasPendingReview.value = true
