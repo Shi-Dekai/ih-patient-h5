@@ -34,7 +34,7 @@ export const HomeSpecialServicesPage = defineComponent(
         const route = useRoute()
 
         const siteType = computed<SiteType>(() => route.query.site_type === '1' ? '1' : '0')
-        const pageTitle = computed(() => siteType.value === '1' ? '运动资源' : '减重门诊')
+        const pageTitle = computed(() => siteType.value === '1' ? '健身资源' : '减重门诊')
 
         const getServiceList = async (params: { page_num: number, page_size: number }) => {
             const res = await healthSiteListGet({

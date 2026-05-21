@@ -35,7 +35,7 @@ const serviceList = [
         route: manageRoute,
     },
     {
-        name: '运动资源',
+        name: '健身资源',
         description: '精选训练内容，帮助规律运动',
         image: fitnessResources,
         route: createDetailRoute('1'),
