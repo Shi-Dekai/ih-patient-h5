@@ -159,6 +159,8 @@ export const ManageApplicationApplyTab = defineComponent(
                 apply_status: 0,
                 page_number: 1,
                 page_size: 1,
+                c_user_id: storeUser.user.account_id,
+                name: storeUser.user.real_name,
             })
             hasPendingReview.value = !!res?.data?.results?.length
         }

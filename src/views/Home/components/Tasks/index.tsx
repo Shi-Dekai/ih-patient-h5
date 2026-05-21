@@ -9,11 +9,11 @@ import { createNamespace } from '@src/utils/create.ts'
 import { formatTime, getCurrentWeekDates } from '@src/utils/time.ts'
 import { TasksList } from '@src/views/Home/components/Tasks/TasksList.tsx'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
-import { getTaskCount, getTaskStatus } from '@src/views/Home/server.ts'
+import { getTaskCount, getTaskStatus, manageApplyRecordGet } from '@src/views/Home/server.ts'
 import { IconRightOutlined } from 'gupo-icons-vue3'
 import { groupBy } from 'gupo-utils'
 import { useMountedOrActivated } from 'gupo-utils/hooks'
-import { computed, defineComponent, ref } from 'vue'
+import { computed, defineComponent, ref, watch } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('Tasks')
@@ -33,6 +33,7 @@ export const Tasks = defineComponent(
         const weekDays = ref(getCurrentWeekDates())
         const pageKey = ref(0)
         const showManageApplicationEmpty = computed(() => specialServicesVisible && storeUser.manageInfo.plan_status === 0)
+        const hasPendingManageApplication = ref(false)
 
         const taskCount = ref<Partial<Record<keyof typeof TASK_STATUS.label, string>>>({})
         const taskCountGet = async () => {
@@ -54,6 +55,21 @@ export const Tasks = defineComponent(
         const initTask = () => {
             pageKey.value += 1
             taskCountGet()
+        }
+        const pendingManageApplicationGet = async () => {
+            if (!showManageApplicationEmpty.value || !storeUser.token) {
+                hasPendingManageApplication.value = false
+                return
+            }
+
+            const res = await manageApplyRecordGet({
+                apply_status: 0,
+                page_number: 1,
+                page_size: 1,
+                c_user_id: storeUser.user.account_id,
+                name: storeUser.user.real_name,
+            })
+            hasPendingManageApplication.value = !!res?.data?.results?.length
         }
         const showDatePicker = () => {
             const _close = showPopupCustom({
@@ -80,7 +96,9 @@ export const Tasks = defineComponent(
         useMountedOrActivated(() => {
             taskCountGet()
             taskStatusGet()
+            pendingManageApplicationGet()
         })
+        watch(showManageApplicationEmpty, pendingManageApplicationGet)
 
         return () => (
             <div class={bem()}>
@@ -113,9 +131,9 @@ export const Tasks = defineComponent(
                                         class={bem('manageEmpty-button')}
                                         type="primary"
                                         round
-                                        onClick={() => router.push({ name: 'HomeManageApplication' })}
+                                        onClick={() => router.push(hasPendingManageApplication.value ? { name: 'HomeManageApplication', query: { tab: 'records' } } : { name: 'HomeManageApplication' })}
                                     >
-                                        我要申请管理
+                                        {hasPendingManageApplication.value ? '申请待审核' : '我要申请管理'}
                                     </GpmButton>
                                 </div>
                             )
