@@ -4,7 +4,7 @@
 
     &__header {
         position: relative;
-        padding: 20px 16px 40px;
+        padding: 20px 16px 20px;
         color: #fff;
         background: linear-gradient(180deg, #5864f6 0%, #6668ff 100%);
         border-bottom-left-radius: 18px;
@@ -12,10 +12,10 @@
 
         &::after {
             position: absolute;
-            right: 10px;
+            right: 6px;
             bottom: 16px;
-            left: 10px;
-            height: 8px;
+            left: 6px;
+            height: 10px;
             content: '';
             border-radius: 999px;
             background: linear-gradient(90deg, #1d1ad8 0%, #3939f2 45%, #1d1ad8 100%);
@@ -33,12 +33,12 @@
 
     &__headerInfo {
         margin-top: 14px;
+        padding-bottom: 10px;
     }
 
     &__infoItem {
         display: flex;
         margin: 0 0 10px;
-        font-size: 15px;
         line-height: 22px;
     }
 
@@ -65,7 +65,7 @@
         overflow: hidden;
         padding: 14px 16px 16px;
         background: #fff;
-        border-radius: 16px;
+        border-radius: 0 0 10px 10px;
         box-shadow: 0 4px 14px rgba(34, 44, 98, 0.08);
     }
 
@@ -77,7 +77,7 @@
     }
 
     &__section {
-        padding: 10px 0 14px;
+        margin-bottom: 12px;
         border-bottom: 1px dashed #e8eaf2;
 
         &:last-of-type {
@@ -88,7 +88,6 @@
     &__sectionTitle {
         margin: 0 0 12px;
         color: #1f2430;
-        font-size: 16px;
         font-weight: 700;
         line-height: 24px;
     }
@@ -113,7 +112,7 @@
     &__tableRow {
         display: flex;
         align-items: flex-start;
-        padding: 16px 10px;
+        padding: 12px 10px;
         border-bottom: 1px dashed #e8eaf2;
 
         &:last-child {
@@ -130,14 +129,12 @@
         flex-shrink: 0;
         margin-left: 12px;
         color: #ff5b72;
-        font-size: 15px;
         line-height: 22px;
         text-align: right;
     }
 
     &__metricName {
         color: #222;
-        font-size: 15px;
         line-height: 22px;
     }
 
@@ -150,7 +147,6 @@
 
     &__plainText {
         color: #5d6476;
-        font-size: 15px;
         line-height: 28px;
         white-space: pre-wrap;
         word-break: break-word;
@@ -175,7 +171,6 @@
     &__trendTitle {
         margin-bottom: 6px;
         color: #333;
-        font-size: 15px;
         line-height: 22px;
     }
 
@@ -187,7 +182,6 @@
         display: flex;
         align-items: center;
         margin-bottom: 10px;
-        font-size: 15px;
         line-height: 22px;
 
         &:last-child {

@@ -49,6 +49,12 @@ const normalizeAbnormalItems = (detail: EvaluationReportDetail): BaseEvaluationR
     return Array.isArray(list) ? list : []
 }
 
+const getDepartmentFromExtraInfo = (value: EvaluationReportDetail['extra_info'] | EvaluationReportDetail['extraInfo']) => {
+    if (!value || Array.isArray(value))
+        return ''
+    return `${value.department || ''}`.trim()
+}
+
 const getMetricId = (item: EvaluationReportMetricItem) =>
     `${item.metric_id || item.target_field_name || ''}`.trim()
 
@@ -91,8 +97,13 @@ export const UserPersonalizedAssessmentReport = defineComponent(
         const patientName = computed(() => getFirstText(detail.value.patient_name, detail.value.patientName, storeUser.user.real_name, storeUser.user.name))
         const patientGender = computed(() => normalizeGender(detail.value.gender || storeUser.user.gender))
         const patientAge = computed(() => normalizeAge(detail.value.age || storeUser.user.age))
-        const department = computed(() => getFirstText(detail.value.department, detail.value.department_name, detail.value.dept_name))
-        const diagnosis = computed(() => getFirstText(detail.value.diagnosis, detail.value.diagnosis_name, detail.value.diag_name, detail.value.disease_name))
+        const department = computed(() => getFirstText(
+            getDepartmentFromExtraInfo(detail.value.extra_info),
+            getDepartmentFromExtraInfo(detail.value.extraInfo),
+            detail.value.department,
+            detail.value.department_name,
+            detail.value.dept_name,
+        ))
         const managerName = computed(() => getFirstText(detail.value.manager_name, detail.value.managerName, detail.value.evaluator, detail.value.evaluator_name))
         const reportTime = computed(() => getFirstText(detail.value.create_time, detail.value.createTime, detail.value.report_time, detail.value.reportTime))
         const doctorOpinion = computed(() => getFirstText(detail.value.doctor_opinion, detail.value.doctorOpinion))
@@ -148,10 +159,6 @@ export const UserPersonalizedAssessmentReport = defineComponent(
                             <span class={bem('infoLabel')}>科室：</span>
                             <span class={bem('infoValue')}>{department.value}</span>
                         </p>
-                        <p class={bem('infoItem')}>
-                            <span class={bem('infoLabel')}>诊断：</span>
-                            <span class={bem('infoValue')}>{diagnosis.value}</span>
-                        </p>
                     </div>
                 </div>
 
@@ -195,7 +202,7 @@ export const UserPersonalizedAssessmentReport = defineComponent(
                                                             : <GpmEmpty description="暂无异常指标" />
                                                     }
                                                 </section>
-                                                <section class={bem('section')}>
+                                                <section class={bem('section')} style={{ paddingBottom: '12px' }}>
                                                     <h2 class={bem('sectionTitle')}>
                                                         {summaryTitle.value}
                                                         ：

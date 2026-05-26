@@ -96,10 +96,12 @@ export interface EvaluationReportDetail {
     eval_items?: EvaluationReportMetricItem[]
     evalItems?: EvaluationReportMetricItem[]
     extra_info?: {
+        department?: string
         eval_items?: EvaluationReportMetricItem[]
         evalItems?: EvaluationReportMetricItem[]
     } | EvaluationReportMetricItem[]
     extraInfo?: {
+        department?: string
         eval_items?: EvaluationReportMetricItem[]
         evalItems?: EvaluationReportMetricItem[]
     } | EvaluationReportMetricItem[]
