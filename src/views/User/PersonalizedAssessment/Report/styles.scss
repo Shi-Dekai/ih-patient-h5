@@ -1,0 +1,218 @@
+.userPersonalizedAssessmentReport {
+    min-height: 100vh;
+    background: #f3f5fb;
+
+    &__header {
+        position: relative;
+        padding: 20px 16px 40px;
+        color: #fff;
+        background: linear-gradient(180deg, #5864f6 0%, #6668ff 100%);
+        border-bottom-left-radius: 18px;
+        border-bottom-right-radius: 18px;
+
+        &::after {
+            position: absolute;
+            right: 10px;
+            bottom: 16px;
+            left: 10px;
+            height: 8px;
+            content: '';
+            border-radius: 999px;
+            background: linear-gradient(90deg, #1d1ad8 0%, #3939f2 45%, #1d1ad8 100%);
+        }
+    }
+
+    &__title {
+        margin: 0;
+        padding-bottom: 14px;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.5);
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 28px;
+    }
+
+    &__headerInfo {
+        margin-top: 14px;
+    }
+
+    &__infoItem {
+        display: flex;
+        margin: 0 0 10px;
+        font-size: 15px;
+        line-height: 22px;
+    }
+
+    &__infoLabel {
+        flex-shrink: 0;
+        width: 84px;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    &__infoValue {
+        flex: 1;
+        min-width: 0;
+        word-break: break-word;
+    }
+
+    &__content {
+        position: relative;
+        z-index: 1;
+        margin: -22px 10px 0;
+        padding-bottom: 20px;
+    }
+
+    &__card {
+        overflow: hidden;
+        padding: 14px 16px 16px;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 14px rgba(34, 44, 98, 0.08);
+    }
+
+    &__loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 220px;
+    }
+
+    &__section {
+        padding: 10px 0 14px;
+        border-bottom: 1px dashed #e8eaf2;
+
+        &:last-of-type {
+            border-bottom: 0;
+        }
+    }
+
+    &__sectionTitle {
+        margin: 0 0 12px;
+        color: #1f2430;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 24px;
+    }
+
+    &__table {
+        overflow: hidden;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    &__tableHeader {
+        display: flex;
+        align-items: center;
+        padding: 10px 12px;
+        background: #f0f2ff;
+        color: #6373f6;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 22px;
+    }
+
+    &__tableRow {
+        display: flex;
+        align-items: flex-start;
+        padding: 16px 10px;
+        border-bottom: 1px dashed #e8eaf2;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+
+    &__tableName {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__tableResult {
+        flex-shrink: 0;
+        margin-left: 12px;
+        color: #ff5b72;
+        font-size: 15px;
+        line-height: 22px;
+        text-align: right;
+    }
+
+    &__metricName {
+        color: #222;
+        font-size: 15px;
+        line-height: 22px;
+    }
+
+    &__metricHint {
+        margin-top: 4px;
+        color: #9aa1b4;
+        font-size: 12px;
+        line-height: 18px;
+    }
+
+    &__plainText {
+        color: #5d6476;
+        font-size: 15px;
+        line-height: 28px;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    &__trendList {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    &__trendItem {
+        padding-bottom: 12px;
+        border-bottom: 1px dashed #e8eaf2;
+
+        &:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+    }
+
+    &__trendTitle {
+        margin-bottom: 6px;
+        color: #333;
+        font-size: 15px;
+        line-height: 22px;
+    }
+
+    &__meta {
+        padding: 14px 0 0;
+    }
+
+    &__metaRow {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        font-size: 15px;
+        line-height: 22px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &__metaLabel {
+        width: 84px;
+        color: #8b92a5;
+    }
+
+    &__metaValue {
+        flex: 1;
+        color: #333;
+        text-align: right;
+        word-break: break-word;
+    }
+
+    &__note {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px dashed #e8eaf2;
+        color: #ff9a3d;
+        font-size: 13px;
+        line-height: 20px;
+    }
+}

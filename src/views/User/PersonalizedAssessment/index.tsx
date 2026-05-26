@@ -1,14 +1,11 @@
-import type { Evaluation } from '@src/views/User/PersonalizedAssessment/server.ts'
+import type { PatientProjInfo } from '@src/views/User/PersonalizedAssessment/server.ts'
 import type { ExtractPublicPropTypes } from 'vue'
-import { GpmDataList } from '@gupo-mobile/ui'
-import { GlobalCard } from '@src/components/GlobalCard'
-import { GpmButton } from '@src/components/UI'
-import { router } from '@src/router'
+import { GpmTab, GpmTabs } from '@src/components/UI'
 import { createNamespace } from '@src/utils/create.ts'
-import { closeToast, showLoadingToast } from '@src/utils/toast.ts'
-import { EVALUATION_STATUS } from '@src/views/User/PersonalizedAssessment/dict.ts'
-import { getEvaluationList, getEvaluationResult, getEvaluationSubmit, relatedInstanceId } from '@src/views/User/PersonalizedAssessment/server.ts'
-import { defineComponent } from 'vue'
+import { PersonalizedAssessmentBaseline } from '@src/views/User/PersonalizedAssessment/components/BaselineAssessment.tsx'
+import { PersonalizedAssessmentOutcome } from '@src/views/User/PersonalizedAssessment/components/OutcomeAssessment.tsx'
+import { patientProjGet } from '@src/views/User/PersonalizedAssessment/server.ts'
+import { defineComponent, onMounted, ref } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('UserPersonalizedAssessment')
@@ -17,48 +14,57 @@ const componentProps = {} as const
 
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
+const tabs = [
+    { name: '基线评估', key: 0, component: PersonalizedAssessmentBaseline },
+    { name: '结局评估', key: 9, component: PersonalizedAssessmentOutcome },
+] as const
+
 export const UserPersonalizedAssessment = defineComponent(
     (props: ComponentProps) => {
-        const handleQuestionSubmit = async (item: Evaluation) => {
-            showLoadingToast()
-            const { data } = await getEvaluationSubmit({ instance_id: item.com_resource_id })
-            closeToast()
-            router.push({ name: 'Questionnaire', query: { url: encodeURIComponent(data.answer_url) } })
+        const patientProj = ref<Partial<PatientProjInfo>>({})
+        const patientProjLoaded = ref(false)
+
+        const patientProjInfoGet = async () => {
+            try {
+                const { data } = await patientProjGet()
+                patientProj.value = data || {}
+            } finally {
+                patientProjLoaded.value = true
+            }
         }
-        const handleQuestionResult = async (item: Evaluation) => {
-            showLoadingToast()
-            const { data } = await getEvaluationResult({ instance_id: item.com_resource_id })
-            closeToast()
-            router.push({ name: 'Questionnaire', query: { url: encodeURIComponent(data.result_url) } })
-        }
+
+        onMounted(() => {
+            patientProjInfoGet()
+        })
+
         return () => (
             <div class={bem()}>
-                <GpmDataList
-                    request={getEvaluationList}
-                    listItem={({ item }) => (
-                        <GlobalCard class={bem('card')} title={item.eval_name} border>
-                            <div class={bem('card-tag')}>{EVALUATION_STATUS.label[item.status]}</div>
-                            <div class={bem('card-body')}>
-                                <div>
-                                    <label>填写时间：</label>
-                                    <p>{ item.finish_time || '--' }</p>
-                                </div>
-                            </div>
-                            {
-                                item.status !== EVALUATION_STATUS.CANCEL
-                                && (
-                                    <div class={bem('card-footer')}>
-                                        {
-                                            item.status === EVALUATION_STATUS.WAIT
-                                                ? <GpmButton type="primary" onClick={() => handleQuestionSubmit(item)}>立即填写</GpmButton>
-                                                : <GpmButton type="primary" onClick={() => handleQuestionResult(item)}>查看详情</GpmButton>
-                                        }
-                                    </div>
+                {
+                    patientProjLoaded.value && (
+                        <GpmTabs>
+                            {tabs.map((tab) => {
+                                const TabComponent = tab.component
+
+                                return (
+                                    <GpmTab
+                                        key={tab.key}
+                                        title={tab.name}
+                                        name={tab.key}
+                                    >
+                                        <TabComponent
+                                            projectId={patientProj.value.project_id}
+                                            userProjectId={patientProj.value.user_project_id}
+                                            userPlanId={patientProj.value.user_plan_id}
+                                            reportInstanceId={tab.key === 0 ? patientProj.value.base_eva_id : patientProj.value.end_eva_id}
+                                            startTime={patientProj.value.start_time}
+                                            endTime={patientProj.value.end_time}
+                                        />
+                                    </GpmTab>
                                 )
-                            }
-                        </GlobalCard>
-                    )}
-                />
+                            })}
+                        </GpmTabs>
+                    )
+                }
             </div>
         )
     },
