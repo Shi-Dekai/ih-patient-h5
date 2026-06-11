@@ -24,7 +24,7 @@ export const HomeHeader = defineComponent(
             const { data } = await getTaskInfo()
             closeToast()
             taskInfo.value = data
-            storeUser.manageInfoGet(data)
+            storeUser.manageInfoSet(data)
         }
 
         onMounted(() => {

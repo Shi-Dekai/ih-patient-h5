@@ -9,6 +9,7 @@ import { ManageProjectManageObjective } from '@src/views/User/ManageProject/comp
 import { ManageProjectTaskCalendar } from '@src/views/User/ManageProject/components/TaskCalendar'
 import { ManageProjectWeekReview } from '@src/views/User/ManageProject/components/WeekReview'
 import { getManageProject } from '@src/views/User/ManageProject/server.ts'
+import { MANAGE_PATH } from '@src/views/User/PersonalizedAssessment/dict.ts'
 import { defineComponent, onMounted, ref } from 'vue'
 import './styles.scss'
 
@@ -25,7 +26,7 @@ export const UserManageProject = defineComponent(
         const project = ref<Partial<ManageProject>>({})
         const projectGet = async () => {
             const { data: manageInfo } = await getTaskInfo()
-            storeUser.manageInfoGet(manageInfo)
+            storeUser.manageInfoSet(manageInfo)
 
             if (!manageInfo?.project_id && !manageInfo?.user_project_id) {
                 project.value = {}
@@ -43,9 +44,14 @@ export const UserManageProject = defineComponent(
         return () => (
             <div class={bem()}>
                 <GpmTabs>
-                    <GpmTab title="管理目标">
-                        <ManageProjectManageObjective project={project.value} />
-                    </GpmTab>
+                    {
+                        storeUser.manageInfo.manage_path !== MANAGE_PATH.SIMPLE
+                        && (
+                            <GpmTab title="管理目标">
+                                <ManageProjectManageObjective project={project.value} />
+                            </GpmTab>
+                        )
+                    }
                     <GpmTab title="任务日历">
                         <ManageProjectTaskCalendar />
                     </GpmTab>

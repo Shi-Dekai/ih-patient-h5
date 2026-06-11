@@ -8,3 +8,12 @@ export const EVALUATION_STATUS = {
         9: '已作废',
     },
 }
+
+export const MANAGE_PATH = {
+    DEFAULT: 0,
+    SIMPLE: 1,
+    label: {
+        0: '标准路径',
+        1: '快捷路径',
+    },
+}

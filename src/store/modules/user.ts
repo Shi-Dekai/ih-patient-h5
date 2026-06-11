@@ -64,7 +64,7 @@ export const useStoreUser = defineStore('user', () => {
         userClear,
         logout,
         manageInfo,
-        manageInfoGet: (value: TaskInfo) => manageInfo.value = value,
+        manageInfoSet: (value: TaskInfo) => manageInfo.value = value,
         manageInfoClear: () => manageInfo.value = {},
     }
 })

@@ -148,11 +148,9 @@ export const UserPersonalizedAssessmentReport = defineComponent(
                         <p class={bem('infoItem')}>
                             <span class={bem('infoLabel')}>患者姓名：</span>
                             <span class={bem('infoValue')}>
-                                {patientName.value}
-                                {'  '}
-                                {patientGender.value}
-                                {'  '}
-                                {patientAge.value}
+                                <span>{patientName.value}</span>
+                                <span>{patientGender.value}</span>
+                                <span>{patientAge.value}</span>
                             </span>
                         </p>
                         <p class={bem('infoItem')}>
@@ -182,7 +180,7 @@ export const UserPersonalizedAssessmentReport = defineComponent(
                                                                     <div class={bem('table')}>
                                                                         <div class={bem('tableHeader')}>
                                                                             <div class={bem('tableName')}>指标名称</div>
-                                                                            <div class={bem('tableResult')}>结果</div>
+                                                                            <div class={bem('tableName')}>结果</div>
                                                                         </div>
                                                                         {abnormalItems.value.map((item, index) => (
                                                                             <div class={bem('tableRow')} key={`${item.code || item.name || index}`}>

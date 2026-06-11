@@ -101,6 +101,7 @@ export interface TaskInfo {
     manager_name: string
     manager_time: string
     plan_status: number
+    manage_path: number
 }
 
 export const getTaskInfo = (data: any) =>
