@@ -24,7 +24,7 @@ export const UserMenuCards = defineComponent(
                         list: [
                             { icon: '1', title: '个性化评估', to: { name: 'UserPersonalizedAssessment' } },
                             { icon: '2', title: '管理方案', to: { name: 'UserManageProject' } },
-                            { icon: '3', title: '饮食处方', to: { name: 'DoctorSignServicePack' } },
+                            // { icon: '3', title: '饮食处方', to: { name: 'DoctorSignServicePack' } },
                         ],
                     },
                     {
@@ -40,7 +40,7 @@ export const UserMenuCards = defineComponent(
                         title: '服务记录',
                         key: 'server',
                         list: [
-                            { icon: '1', title: '风险评估', to: { name: 'DiseaseRiskAssessment', query: { cancerCenter: 1 } } },
+                            { icon: '1', title: '疾病风险评估', to: { name: 'DiseaseRiskAssessment', query: { cancerCenter: 1 } } },
                         ],
                     },
                     // {

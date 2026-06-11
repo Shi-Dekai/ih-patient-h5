@@ -230,33 +230,20 @@ export const TaskDetailExercise = defineComponent(
                 return
 
             state.exerciseLoading = true
-            try {
-                const res = await getExerciseList({ status: 1 })
-                state.selectExerciseOptions = normalizeExerciseOptions(res?.data?.rows)
-                exerciseSelectLoaded.value = true
-            }
-            catch {
-                if (!exerciseSelectLoaded.value)
-                    state.selectExerciseOptions = []
-                showToast({ message: '运动方式加载失败，请稍后重试' })
-            }
-            finally {
-                state.exerciseLoading = false
-            }
+            const res = await getExerciseList({ status: 1, page_num: 1, page_size: 99999 })
+            state.selectExerciseOptions = normalizeExerciseOptions(res?.data?.rows)
+            exerciseSelectLoaded.value = true
+            state.exerciseLoading = false
         }
 
         const detailGet = async () => {
             loading.value = true
-            try {
-                const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
-                detail.value = data
-                state.isRetaking = false
-                await exerciseOptionsGet(data)
-                syncFormData(data)
-            }
-            finally {
-                loading.value = false
-            }
+            const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
+            detail.value = data
+            state.isRetaking = false
+            await exerciseOptionsGet(data)
+            syncFormData(data)
+            loading.value = false
         }
 
         const upsertSport = (option: ExerciseModeOption) => {
@@ -339,7 +326,7 @@ export const TaskDetailExercise = defineComponent(
                 instance_id: `${routeQuery.instance_id || ''}`,
                 result_data: {
                     punch_time: dayjs().format(`YYYY-MM-DD ${state.formData.punchTime}`),
-                    real_value: 'sport_value',
+                    real_value: sportValue,
                     remark: state.formData.note.trim(),
                     sport_list: selectedSportList.value.map(item => ({
                         calorie: item.calorie,

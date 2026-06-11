@@ -12,6 +12,17 @@
             }
         }
     }
+    &__calendarAction {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        font-size: $fontSizeTips;
+        color: $colorText2;
+        .gupoIcons {
+            font-size: 0.8em;
+            vertical-align: 0.1em;
+        }
+    }
     &__shortcut {
         display: flex;
         justify-content: space-between;
@@ -91,12 +102,62 @@
             background-color: $colorSuccess;
         }
     }
+    &__manageEmpty {
+        padding: 32px 0 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    &__manageEmpty-image {
+        width: 184px;
+        height: 184px;
+        display: block;
+        object-fit: contain;
+    }
+    &__manageEmpty-title {
+        margin-top: 4px;
+        font-size: $fontSizeTips;
+        line-height: 20px;
+        color: $colorText2;
+    }
+    &__manageEmpty-button {
+        margin-top: 20px;
+        min-width: 144px;
+        height: 40px;
+        padding: 0 28px;
+    }
 }
 .tasksList {
     margin-top: 10px;
     .globalCard {
         margin-left: 0;
         margin-right: 0;
+    }
+    &__empty {
+        padding: 24px 0 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    &__empty-image {
+        width: 184px;
+        height: 184px;
+        display: block;
+    }
+    &__empty-title {
+        margin-top: 8px;
+        font-size: 12px;
+        font-weight: 400;
+        color: #1c1c1c;
+        line-height: 18px;
+    }
+    &__empty-description {
+        margin-top: 8px;
+        font-size: 12px;
+        color: #1c1c1c;
+        line-height: 18px;
     }
     &__filter {
         display: flex;

@@ -62,8 +62,9 @@ export default defineComponent(
         const getChartData = () => {
             (Object.keys(charts) as Array<keyof typeof charts>).map(async (type) => {
                 charts[type].loading = true
-                const { data } = await getSelfManageChart({ type }).finally(() => (charts[type].loading = false))
+                const { data } = await getSelfManageChart({ type })
                 charts[type].data = data
+                charts[type].loading = false
             })
         }
 

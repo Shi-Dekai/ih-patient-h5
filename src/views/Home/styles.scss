@@ -2,4 +2,35 @@
     min-height: 100vh;
     padding: $space1 0;
     background: linear-gradient(180deg, #4e4efe 0%, #f7f7f7 160px);
+
+    &__tabs {
+        position: relative;
+
+        .van-tabs__wrap,
+        .van-tabs__nav,
+        .van-tab__panel,
+        .van-tabs__content {
+            background-color: transparent;
+        }
+
+        .van-tabs__wrap {
+            padding: 0 96px 0 $space4;
+        }
+
+        .van-tabs__nav {
+            padding-left: 0;
+        }
+
+        .tasks__calendarAction {
+            position: absolute;
+            top: 0;
+            right: $space4;
+            z-index: 1;
+            height: var(--van-tabs-line-height, 44px);
+        }
+
+        .tasks__shortcut {
+            padding-top: 0;
+        }
+    }
 }

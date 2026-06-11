@@ -179,7 +179,7 @@ export const TaskDetailDiet = defineComponent(
             imageList: [] as GpmUploaderFileListItem[],
             timeValues: getCurrentTimeValues(),
             keyword: '',
-            pendingFoodValue: '',
+            pendingFoodValues: [] as string[],
             editingFoodIndex: -1,
             quantityEditingIndex: -1,
             quantityInput: '',
@@ -203,7 +203,7 @@ export const TaskDetailDiet = defineComponent(
                 return foodOptions.value
             return foodOptions.value.filter(item => (`${item.text} ${item.desc || ''}`).toLowerCase().includes(keyword))
         })
-        const canConfirmFood = computed(() => !!state.pendingFoodValue)
+        const canConfirmFood = computed(() => state.pendingFoodValues.length > 0)
         const currentQuantityFood = computed(() => state.formData.selectedFoods[state.quantityEditingIndex])
 
         const resetFormData = () => {
@@ -222,25 +222,16 @@ export const TaskDetailDiet = defineComponent(
                 return
 
             state.ingredientLoading = true
-            try {
-                const res = await getRecipeList({ page_number: 1, page_size: 99 })
-                state.ingredientOptions = normalizeIngredientRows(res?.data?.rows)
-                ingredientLoaded.value = true
-            }
-            catch {
-                if (!ingredientLoaded.value)
-                    state.ingredientOptions = runtimeFoodOptions.value
-                showToast({ message: '食谱列表加载失败，请稍后重试' })
-            }
-            finally {
-                state.ingredientLoading = false
-            }
+            const res = await getRecipeList({ page_number: 1, page_size: 99 })
+            state.ingredientOptions = normalizeIngredientRows(res?.data?.rows)
+            ingredientLoaded.value = true
+            state.ingredientLoading = false
         }
 
         const openFoodPopup = (foodIndex = -1) => {
             state.keyword = ''
             state.editingFoodIndex = foodIndex
-            state.pendingFoodValue = foodIndex > -1 ? state.formData.selectedFoods[foodIndex]?.value || '' : ''
+            state.pendingFoodValues = foodIndex > -1 ? [`${state.formData.selectedFoods[foodIndex]?.value || ''}`].filter(Boolean) : []
             state.foodPopupVisible = true
             if (!ingredientLoaded.value)
                 loadIngredientOptions()
@@ -249,6 +240,7 @@ export const TaskDetailDiet = defineComponent(
         const closeFoodPopup = () => {
             state.foodPopupVisible = false
             state.editingFoodIndex = -1
+            state.pendingFoodValues = []
         }
 
         const openQuantityPopup = (foodIndex: number) => {
@@ -269,18 +261,15 @@ export const TaskDetailDiet = defineComponent(
 
         const detailGet = async () => {
             loading.value = true
-            try {
-                const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
-                if (![TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.DOING].includes(Number(data?.task?.status)) && !isRetakeMode.value) {
-                    router.replace({ name: 'TaskDetailDietDetail', query: routeQuery })
-                    return
-                }
-                detail.value = data
-                resetFormData()
-            }
-            finally {
+            const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
+            if (![TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.DOING].includes(Number(data?.task?.status)) && !isRetakeMode.value) {
                 loading.value = false
+                router.replace({ name: 'TaskDetailDietDetail', query: routeQuery })
+                return
             }
+            detail.value = data
+            resetFormData()
+            loading.value = false
         }
 
         const handleOpenRecommendDetail = () => {
@@ -291,18 +280,19 @@ export const TaskDetailDiet = defineComponent(
         }
 
         const handleConfirmFood = () => {
-            if (!state.pendingFoodValue) {
+            if (!state.pendingFoodValues.length) {
                 showToast({ message: '请选择食谱' })
                 return
             }
 
-            const currentOption = foodOptions.value.find(item => item.value === state.pendingFoodValue)
-            if (!currentOption) {
-                showToast({ message: '未找到所选食谱' })
-                return
-            }
-
             if (state.editingFoodIndex > -1) {
+                const currentValue = state.pendingFoodValues[0]
+                const currentOption = foodOptions.value.find(item => item.value === currentValue)
+                if (!currentOption) {
+                    showToast({ message: '未找到所选食谱' })
+                    return
+                }
+
                 const duplicateIndex = state.formData.selectedFoods.findIndex((item, index) => item.value === currentOption.value && index !== state.editingFoodIndex)
                 if (duplicateIndex > -1) {
                     const duplicateFood = state.formData.selectedFoods[duplicateIndex]
@@ -325,19 +315,41 @@ export const TaskDetailDiet = defineComponent(
                 })
             }
             else {
-                const duplicateIndex = state.formData.selectedFoods.findIndex(item => item.value === currentOption.value)
-                if (duplicateIndex > -1) {
-                    const duplicateFood = state.formData.selectedFoods[duplicateIndex]
-                    const nextQuantity = (toNumber(duplicateFood?.quantity) ?? 1) + 1
-                    state.formData.selectedFoods.splice(duplicateIndex, 1, {
-                        ...duplicateFood,
-                        quantity: `${nextQuantity}`,
-                    })
-                    showToast({ message: '已增加1份' })
-                    closeFoodPopup()
+                let addedCount = 0
+                let increasedCount = 0
+
+                state.pendingFoodValues.forEach((value) => {
+                    const currentOption = foodOptions.value.find(item => item.value === value)
+                    if (!currentOption)
+                        return
+
+                    const duplicateIndex = state.formData.selectedFoods.findIndex(item => item.value === currentOption.value)
+                    if (duplicateIndex > -1) {
+                        const duplicateFood = state.formData.selectedFoods[duplicateIndex]
+                        const nextQuantity = (toNumber(duplicateFood?.quantity) ?? 1) + 1
+                        state.formData.selectedFoods.splice(duplicateIndex, 1, {
+                            ...duplicateFood,
+                            quantity: `${nextQuantity}`,
+                        })
+                        increasedCount += 1
+                        return
+                    }
+
+                    state.formData.selectedFoods.push(createSelectedFood(currentOption))
+                    addedCount += 1
+                })
+
+                if (!addedCount && !increasedCount) {
+                    showToast({ message: '未找到所选食谱' })
                     return
                 }
-                state.formData.selectedFoods.push(createSelectedFood(currentOption))
+
+                if (addedCount && increasedCount)
+                    showToast({ message: `已添加${addedCount}个食谱，${increasedCount}个已增加1份` })
+                else if (addedCount > 1)
+                    showToast({ message: `已添加${addedCount}个食谱` })
+                else if (increasedCount)
+                    showToast({ message: increasedCount > 1 ? `${increasedCount}个食谱已增加1份` : '已增加1份' })
             }
 
             closeFoodPopup()
@@ -445,14 +457,7 @@ export const TaskDetailDiet = defineComponent(
                 return
             }
 
-            let uploadedImages: UploadedImageResult[] = []
-            try {
-                uploadedImages = await Promise.all(state.imageList.map(item => uploadDietImage(item)))
-            }
-            catch {
-                showToast({ message: '图片上传失败，请稍后重试' })
-                return
-            }
+            const uploadedImages = await Promise.all(state.imageList.map(item => uploadDietImage(item)))
 
             const imageList = uploadedImages.map(item => ({
                 ...(item.file_id !== undefined ? { file_id: item.file_id } : {}),
@@ -503,7 +508,7 @@ export const TaskDetailDiet = defineComponent(
                     punch_time: dayjs().format(`YYYY-MM-DD ${state.formData.measureTime}`),
                     food_recipe_list: foodRecipeList,
                     diet_value: dietValueParts.join(' / '),
-                    real_value: 'diet_value',
+                    real_value: dietValueParts.join(' / '),
                 },
             })
 
@@ -562,14 +567,24 @@ export const TaskDetailDiet = defineComponent(
                                         keyword={state.keyword}
                                         ingredientLoading={state.ingredientLoading}
                                         options={filteredFoodOptions.value}
-                                        pendingFoodValue={state.pendingFoodValue}
+                                        pendingFoodValues={state.pendingFoodValues}
                                         canConfirm={canConfirmFood.value}
                                         onClose={closeFoodPopup}
                                         onKeywordChange={(value) => {
                                             state.keyword = value
                                         }}
                                         onSelect={(value) => {
-                                            state.pendingFoodValue = value
+                                            if (state.editingFoodIndex > -1) {
+                                                state.pendingFoodValues = [value]
+                                                return
+                                            }
+
+                                            if (state.pendingFoodValues.includes(value)) {
+                                                state.pendingFoodValues = state.pendingFoodValues.filter(item => item !== value)
+                                                return
+                                            }
+
+                                            state.pendingFoodValues = state.pendingFoodValues.concat(value)
                                         }}
                                         onConfirm={handleConfirmFood}
                                     />

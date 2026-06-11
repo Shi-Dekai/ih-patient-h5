@@ -1,11 +1,11 @@
 import type {
     ComponentOption,
-    DiseaseRiskAssessmentItem,
 } from '@src/views/User/DiseaseRiskAssessment/server.ts'
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmDataList } from '@gupo-mobile/ui'
 import { GpmButton, GpmDatePicker, GpmIcon } from '@src/components/UI'
 import { usePopup } from '@src/hooks/usePopup'
+import { useStoreUser } from '@src/store/modules/user.ts'
 import { createNamespace } from '@src/utils/create.ts'
 import { dayjs } from '@src/utils/time.ts'
 import { evaluationListDisease, getListByDiseaseNo } from '@src/views/User/DiseaseRiskAssessment/server.ts'
@@ -17,38 +17,30 @@ const [name, bem] = createNamespace('UserDiseaseRiskAssessment')
 const componentProps = {} as const
 
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
+type RiskLevelType = 'low' | 'medium' | 'high'
 
-const getDiseaseRiskAssessmentList = async (params: Record<string, any> = {}) => {
-    const { component_id, start_date, end_date, ...rest } = params
+const riskLevelMap: Record<RiskLevelType, { label: string, keywords: string[] }> = {
+    low: { label: '低危', keywords: ['低危', '低风险', 'low'] },
+    medium: { label: '中危', keywords: ['中危', '中风险', 'medium', 'middle'] },
+    high: { label: '高危', keywords: ['高危', '高风险', 'high'] },
+}
 
-    const requestData: Record<string, any> = {
-        status: 1,
-        ...rest,
-    }
+const getRiskLevel = (evalResult: string) => {
+    const riskText = evalResult.toLowerCase()
 
-    if (component_id) {
-        requestData.component_id = component_id
-    }
-
-    if (start_date) {
-        requestData.start_date = start_date
-    }
-
-    if (end_date) {
-        requestData.end_date = end_date
-    }
-
-    const response = await evaluationListDisease(requestData)
-    return response.data
+    return (Object.entries(riskLevelMap) as [RiskLevelType, { label: string, keywords: string[] }][]).find(([, config]) =>
+        config.keywords.some(keyword => riskText.includes(keyword)),
+    )
 }
 
 export const UserDiseaseRiskAssessment = defineComponent(
     (props: ComponentProps) => {
+        const storeUser = useStoreUser()
         const { Popup: TypePopup, showPopup: showTypePopup, closePopup: closeTypePopup } = usePopup()
         const { Popup: StartDatePopup, showPopup: showStartDatePopup, closePopup: closeStartDatePopup } = usePopup()
         const { Popup: EndDatePopup, showPopup: showEndDatePopup, closePopup: closeEndDatePopup } = usePopup()
 
-        const selectedType = ref<number | null>(null)
+        const selectedType = ref<string | number | null>(null)
         const startDate = ref('')
         const endDate = ref('')
 
@@ -60,8 +52,10 @@ export const UserDiseaseRiskAssessment = defineComponent(
 
         onMounted(async () => {
             const { data } = await getListByDiseaseNo({ com_kind: 1, com_status: 1, com_type: 202 })
-            if (data?.data) {
-                const options = data.data.map((v: any) => ({
+            const componentList = Array.isArray(data) ? data : data?.data
+
+            if (Array.isArray(componentList)) {
+                const options = componentList.map(v => ({
                     label: v.com_name,
                     value: v.component_id,
                 }))
@@ -76,9 +70,13 @@ export const UserDiseaseRiskAssessment = defineComponent(
         const startDateText = computed(() => startDate.value || '开始时间')
         const endDateText = computed(() => endDate.value || '结束时间')
 
-        const listKey = computed(() => `${selectedType.value}-${startDate.value}-${endDate.value}`)
+        const projectId = computed(() => storeUser.manageInfo.project_id)
+        const userProjectId = computed(() => storeUser.manageInfo.user_project_id)
+        const listKey = computed(() =>
+            `${selectedType.value}-${startDate.value}-${endDate.value}-${projectId.value}-${userProjectId.value}`,
+        )
 
-        const handleSelectType = (type: number) => {
+        const handleSelectType = (type: string | number) => {
             selectedType.value = type === 0 ? null : type
             closeTypePopup()
         }
@@ -127,23 +125,35 @@ export const UserDiseaseRiskAssessment = defineComponent(
                     <GpmDataList
                         key={listKey.value}
                         definiteHeight
-                        request={getDiseaseRiskAssessmentList}
+                        request={evaluationListDisease}
                         requestParams={{
                             component_id: selectedType.value,
                             start_date: startDate.value,
                             end_date: endDate.value,
+                            project_id: projectId.value,
+                            user_project_id: userProjectId.value,
+                            status: 1,
                         }}
-                        listItem={({ item }) => (
-                            <div class={bem('card')}>
-                                <div class={bem('card-header')}>
-                                    <h3 class={bem('card-title')}>{item.eval_name}</h3>
+                        listItem={({ item }) => {
+                            const riskLevel = getRiskLevel(item.eval_result)
+
+                            return (
+                                <div class={bem('card')}>
+                                    <div class={bem('card-header')}>
+                                        <h3 class={bem('card-title')}>{item.eval_name}</h3>
+                                        {riskLevel && (
+                                            <span class={bem('card-tag', { [riskLevel[0]]: true })}>
+                                                {riskLevel[1].label}
+                                            </span>
+                                        )}
+                                    </div>
+                                    <div class={bem('card-body')}>
+                                        <span class={bem('card-label')}>评估时间：</span>
+                                        <span class={bem('card-time')}>{item.finish_time || '--'}</span>
+                                    </div>
                                 </div>
-                                <div class={bem('card-body')}>
-                                    <span class={bem('card-label')}>评估时间：</span>
-                                    <span class={bem('card-time')}>{item.finish_time || '--'}</span>
-                                </div>
-                            </div>
-                        )}
+                            )
+                        }}
                     />
                 </div>
 

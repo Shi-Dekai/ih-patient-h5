@@ -1,5 +1,5 @@
 import type { TASK_STATUS } from '@src/views/Home/dict.ts'
-import { contentApi, residentApi, taskCenterApi, taskComponentApi } from '@src/api/modules/auth.ts'
+import { contentApi, crowdKitApi, medicalApi, residentApi, resourceApi, taskCenterApi, taskComponentApi } from '@src/api/modules/auth.ts'
 
 interface TaskListListBizParams {
     biz_com_id: string
@@ -155,6 +155,41 @@ export const nextMealSuggestionsGet = (data: any) =>
 export const exerciseModePageGet = (data: any) =>
     contentApi<any>({
         url: '/exercise-type/page',
+        method: 'post',
+        data,
+    })
+
+export const healthSiteListGet = (params: any) =>
+    medicalApi<any>({
+        url: '/custom/health-site/list',
+        method: 'get',
+        params,
+    })
+
+export const manageApplyRecordGet = (data: any) =>
+    crowdKitApi<any>({
+        url: '/patient-manage-apply/my-page',
+        method: 'post',
+        data,
+    })
+
+export const areaTreeNodeGet = (data: any) =>
+    taskCenterApi<any>({
+        url: '/platform/getAreaTreeNode',
+        method: 'post',
+        data,
+    })
+
+export const areaTreeGet = (data: any) =>
+    resourceApi<any>({
+        url: '/areaInfo/queryTree',
+        method: 'post',
+        data,
+    })
+
+export const manageApplySubmit = (data: any) =>
+    crowdKitApi<any>({
+        url: '/patient-manage-apply/submit',
         method: 'post',
         data,
     })

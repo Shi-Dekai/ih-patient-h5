@@ -1,4 +1,7 @@
 .userPersonalizedAssessment {
+    &__tabPane {
+        min-height: 100%;
+    }
     &__card {
         position: relative;
         overflow: hidden;

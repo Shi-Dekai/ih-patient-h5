@@ -8,7 +8,7 @@ import { dayjs } from '@src/utils/time.ts'
 import { showToast } from '@src/utils/toast.ts'
 import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
 import { SingleValueEditPopup } from '@src/views/Home/Detail/shared/components/SingleValueEditPopup.tsx'
-import { hasValueObject } from '@src/views/Home/Detail/shared/utils/form.ts'
+import { getReviewGuideText, hasReviewFeedbackContent } from '@src/views/Home/Detail/shared/utils/review.ts'
 import { EditContent } from '@src/views/Home/Detail/Waistline/components/EditContent.tsx'
 import { RecordedContent } from '@src/views/Home/Detail/Waistline/components/RecordedContent.tsx'
 import { TimePickerPopup } from '@src/views/Home/Detail/Waistline/components/TimePickerPopup.tsx'
@@ -57,7 +57,8 @@ export const TaskDetailWaistline = defineComponent(
 
         const reviewData = computed(() => detail.value?.review?.data || null)
         const isRecordedView = computed(() => detail.value?.task?.status === TASK_STATUS.COMPLETED && !state.isRetaking)
-        const showGuide = computed(() => hasValueObject(reviewData.value))
+        const reviewGuideText = computed(() => getReviewGuideText(detail.value?.review))
+        const showGuide = computed(() => reviewGuideText.value.length > 0 && !hasReviewFeedbackContent(detail.value?.review))
         const currentImage = computed(() => state.imageList[0]?.url || state.imageList[0]?.content || '')
         const displayMeasureTime = computed(() => state.formData.measure_time.slice(0, 5))
         const selectedRangeOption = computed(() => RANGE_PRESET_OPTIONS.find(item => item.value === state.selectedRangePreset) || RANGE_PRESET_OPTIONS[0])
@@ -91,15 +92,11 @@ export const TaskDetailWaistline = defineComponent(
 
         const detailGet = async () => {
             loading.value = true
-            try {
-                const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
-                detail.value = data
-                state.isRetaking = false
-                syncFormData(isRecordedView.value ? normalizeResultData(data?.task?.result_data) : undefined)
-            }
-            finally {
-                loading.value = false
-            }
+            const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
+            detail.value = data
+            state.isRetaking = false
+            syncFormData(isRecordedView.value ? normalizeResultData(data?.task?.result_data) : undefined)
+            loading.value = false
         }
 
         const openEditPopup = () => {
@@ -139,7 +136,7 @@ export const TaskDetailWaistline = defineComponent(
                 instance_id: `${routeQuery.instance_id || ''}`,
                 result_data: {
                     punch_time: dayjs().format(`YYYY-MM-DD ${state.formData.measure_time}`),
-                    real_value: 'value',
+                    real_value: Number(waistline),
                     value: Number(waistline),
                 },
             })
@@ -190,7 +187,7 @@ export const TaskDetailWaistline = defineComponent(
                                                             showGuide={showGuide.value}
                                                             guideTimeText={guideTimeText.value}
                                                             guideAuthor={reviewData.value?.operator_name}
-                                                            guideText={reviewData.value?.review_content}
+                                                            guideText={reviewGuideText.value}
                                                             requestParams={chartRequestParams.value}
                                                             onOpenRangePicker={() => (state.rangePickerVisible = true)}
                                                         />

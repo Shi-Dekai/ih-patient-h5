@@ -22,7 +22,7 @@ import {
 } from '@src/views/Home/Detail/BloodPressure/utils.ts'
 import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
 import { BloodPressureEditPopup } from '@src/views/Home/Detail/shared/components/BloodPressureEditPopup.tsx'
-import { hasValueObject } from '@src/views/Home/Detail/shared/utils/form.ts'
+import { getReviewGuideText, hasReviewFeedbackContent } from '@src/views/Home/Detail/shared/utils/review.ts'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
 import { IconCustom } from 'gupo-icons-vue3'
 import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
@@ -77,7 +77,8 @@ export const TaskDetailBloodPressure = defineComponent(
 
         const reviewData = computed(() => detail.value?.review?.data || null)
         const isRecordedView = computed(() => detail.value?.task?.status === TASK_STATUS.COMPLETED && !state.isRetaking)
-        const showGuide = computed(() => hasValueObject(reviewData.value))
+        const reviewGuideText = computed(() => getReviewGuideText(detail.value?.review))
+        const showGuide = computed(() => reviewGuideText.value.length > 0 && !hasReviewFeedbackContent(detail.value?.review))
         const pressureAlertState = computed(() => getBloodPressureAlertState(state.formData.systolic_pressure, state.formData.diastolic_pressure))
         const currentImage = computed(() => state.imageList[0]?.url || state.imageList[0]?.content || '')
         const displayMeasureTime = computed(() => state.formData.measure_time.slice(0, 5))
@@ -170,7 +171,7 @@ export const TaskDetailBloodPressure = defineComponent(
                 result_data: {
                     bp_value: `${systolicPressure}/${diastolicPressure}`,
                     diastolic_value: Number(systolicPressure),
-                    real_value: 'bp_value',
+                    real_value: `${systolicPressure}/${diastolicPressure}`,
                     systolic_value: Number(diastolicPressure),
                     punch_time: dayjs().format(`YYYY-MM-DD ${state.formData.measure_time}`),
                 },
@@ -230,7 +231,7 @@ export const TaskDetailBloodPressure = defineComponent(
                                                             showGuide={showGuide.value}
                                                             guideTimeText={guideTimeText.value}
                                                             guideAuthor={reviewData.value?.operator_name}
-                                                            guideText={reviewData.value?.review_content}
+                                                            guideText={reviewGuideText.value}
                                                             requestParams={chartRequestParams.value}
                                                             onOpenRangePicker={() => (state.rangePickerVisible = true)}
                                                         />

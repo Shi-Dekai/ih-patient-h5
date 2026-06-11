@@ -2,12 +2,14 @@ import type { TaskList } from '@src/views/Home/server.ts'
 import type { ConfigType } from 'dayjs'
 import type { ExtractPublicPropTypes, PropType } from 'vue'
 import { GpmTitle } from '@gupo-mobile/ui'
+import taskEmpty from '@src/assets/task/task-empty.png'
 import { GlobalCard } from '@src/components/GlobalCard'
-import { GpmCheckbox, GpmEmpty, GpmLoading } from '@src/components/UI'
+import { GpmCheckbox, GpmLoading } from '@src/components/UI'
 import { router } from '@src/router'
 import { createNamespace } from '@src/utils/create.ts'
 import { formatTime } from '@src/utils/time.ts'
 import { showToast } from '@src/utils/toast.ts'
+import { extractMealLabel } from '@src/views/Home/Detail/Diet/title.ts'
 import { COMPONENT_TYPE, TASK_STATUS } from '@src/views/Home/dict.ts'
 import { getTaskList } from '@src/views/Home/server.ts'
 import { IconCustom, IconLockOutlined } from 'gupo-icons-vue3'
@@ -30,17 +32,35 @@ type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
 export const TasksList = defineComponent(
     (props: ComponentProps) => {
+        const createDietQuery = (item: TaskList['list'][number]) => ({
+            instance_id: item.com_resource_id,
+            status: item.status,
+            ...(extractMealLabel(item.remark) ? { meal_label: extractMealLabel(item.remark) } : {}),
+        })
+
         const filters = [{ label: '全部', value: '' }].concat(Object.keys(COMPONENT_TYPE.label).map(key => ({ label: COMPONENT_TYPE.label[key], value: key }))).filter(v => ![COMPONENT_TYPE.FLOW_CONTRACT, COMPONENT_TYPE.FLOW_ARCHIVE, COMPONENT_TYPE.MONITOR_ARCHIVE].includes(v.value))
         const activeFilter = ref(filters[0].value)
 
         const tasks = ref<TaskList['list']>([])
         const tasksGroup = computed(() => {
-            const _list = props.isPlanTime ? tasks.value.reverse() : tasks.value
+            const _list = props.isPlanTime ? [...tasks.value].reverse() : tasks.value
             return groupBy(activeFilter.value ? _list.filter(v => v.biz_com_id === activeFilter.value) : _list, item => formatTime({ time: item.plan_time, format: props.isPlanTime ? 'YYYY-MM-DD' : 'HH:mm' }))
         })
         const loading = ref(false)
         const tasksGet = async () => {
-            const { data } = await getTaskList({ status: props.status, start_plan_time: `${formatTime({ time: props.timeStart })} 00:00:00`, end_plan_time: `${formatTime({ time: props.timeEnd })} 23:59:59`, page_size: 999999999, page_num: 1 })
+            const statusListMap = {
+                [TASK_STATUS.COMPLETED]: ['8'],
+                [TASK_STATUS.PENDING]: ['0', '1', '7'],
+            } as const
+            const statusList = props.status === undefined ? undefined : statusListMap[props.status]
+            const { data } = await getTaskList({
+                status: props.status,
+                start_plan_time: `${formatTime({ time: props.timeStart })} 00:00:00`,
+                end_plan_time: `${formatTime({ time: props.timeEnd })} 23:59:59`,
+                page_size: 999999999,
+                page_num: 1,
+                ...(statusList ? { status_list: statusList } : {}),
+            })
             tasks.value = data.list || []
         }
         useMountedOrActivated(async (isMounted) => {
@@ -59,7 +79,13 @@ export const TasksList = defineComponent(
                                     <GpmLoading size="24px" vertical>加载中...</GpmLoading>
                                 </div>
                             )
-                        : tasks.value.length === 0 ? <GpmEmpty description="暂无数据" /> : (
+                        : tasks.value.length === 0 ? (
+                            <div class={bem('empty')}>
+                                <img class={bem('empty-image')} src={taskEmpty} alt="" />
+                                <p class={bem('empty-title')}>今天没有任务哦</p>
+                                <p class={bem('empty-description')}>可以好好休息一下啦～</p>
+                            </div>
+                        ) : (
                             <div>
                                 {
                                     props.showFilter && (
@@ -81,63 +107,67 @@ export const TasksList = defineComponent(
                                         </ul>
                                     )
                                 }
-                                {
-                                    Object.keys(tasksGroup.value).length === 0 ? <GpmEmpty description="暂无任务" />
-                                        : Object.keys(tasksGroup.value).map(key => (
-                                                <div key={key}>
-                                                    <div class={bem('title')}>{ props.isPlanTime ? `T+${formatTime({ time: key, format: false }).diff(props.timeStart, 'day')}（${key}）` : key }</div>
-                                                    <GlobalCard>
-                                                        {
-                                                            tasksGroup.value[key].map(item => (
-                                                                <div
-                                                                    key={item.id}
-                                                                    class={bem('card')}
-                                                                    onClick={() => {
-                                                                        if (isFeatureDate(item.plan_time)) return showToast({ message: '未到开始时间' })
-                                                                        if (item.status === TASK_STATUS.EXPIRED) return showToast({ message: '任务已逾期' })
-                                                                        const query = { instance_id: item.com_resource_id, status: item.status }
-                                                                        if (item.biz_com_id === COMPONENT_TYPE.MISSION) {
-                                                                            router.push({ name: 'TaskDetailMission', query })
-                                                                        } else if (item.biz_com_id === COMPONENT_TYPE.BP) {
-                                                                            router.push({ name: 'TaskDetailBloodPressure', query })
-                                                                        } else if (item.biz_com_id === COMPONENT_TYPE.BG) {
-                                                                            router.push({ name: 'TaskDetailBloodGlucose', query: { ...query, task_name: item.task_name } })
-                                                                        } else if (item.biz_com_id === COMPONENT_TYPE.INGREDIENTS) {
-                                                                            if ([TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.DOING].includes(item.status)) {
-                                                                                router.push({ name: 'TaskDetailDiet', query })
-                                                                            } else {
-                                                                                router.push({ name: 'TaskDetailDietDetail', query })
-                                                                            }
-                                                                        } else if (item.biz_com_id === COMPONENT_TYPE.EXERCISE) {
-                                                                            router.push({ name: 'TaskDetailExercise', query })
-                                                                        } else if (item.biz_com_id === COMPONENT_TYPE.WAISTLINE) {
-                                                                            router.push({ name: 'TaskDetailWaistline', query })
-                                                                        } else if (item.biz_com_id === COMPONENT_TYPE.WEIGHT) {
-                                                                            router.push({ name: 'TaskDetailWeight', query })
-                                                                        } else if (item.biz_com_id?.includes('task:questionnaire')) {
-                                                                            router.push({ name: 'TaskDetailQuestionnaire', query })
+                                {Object.keys(tasksGroup.value).length === 0
+                                    ? (
+                                            <div class={bem('empty')}>
+                                                <img class={bem('empty-image')} src={taskEmpty} alt="" />
+                                                <p class={bem('empty-title')}>今天没有任务哦</p>
+                                                <p class={bem('empty-description')}>可以好好休息一下啦～</p>
+                                            </div>
+                                        )
+                                    : Object.keys(tasksGroup.value).map(key => (
+                                            <div key={key}>
+                                                <div class={bem('title')}>{ props.isPlanTime ? `T+${formatTime({ time: key, format: false }).diff(props.timeStart, 'day')}（${key}）` : key }</div>
+                                                {
+                                                    tasksGroup.value[key].map(item => (
+                                                        <GlobalCard key={item.id}>
+                                                            <div
+                                                                class={bem('card')}
+                                                                onClick={() => {
+                                                                    if (isFeatureDate(item.plan_time)) return showToast({ message: '未到开始时间' })
+                                                                    if (item.status === TASK_STATUS.EXPIRED) return showToast({ message: '任务已逾期' })
+                                                                    const query = { instance_id: item.com_resource_id, status: item.status }
+                                                                    if (item.biz_com_id === COMPONENT_TYPE.MISSION) {
+                                                                        router.push({ name: 'TaskDetailMission', query })
+                                                                    } else if (item.biz_com_id === COMPONENT_TYPE.BP) {
+                                                                        router.push({ name: 'TaskDetailBloodPressure', query })
+                                                                    } else if (item.biz_com_id === COMPONENT_TYPE.BG) {
+                                                                        router.push({ name: 'TaskDetailBloodGlucose', query: { ...query, task_name: item.task_name } })
+                                                                    } else if (item.biz_com_id === COMPONENT_TYPE.INGREDIENTS) {
+                                                                        if ([TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.DOING].includes(item.status)) {
+                                                                            router.push({ name: 'TaskDetailDiet', query: createDietQuery(item) })
                                                                         } else {
-                                                                            router.push({ name: 'TaskDetailPlan', query })
+                                                                            router.push({ name: 'TaskDetailDietDetail', query: createDietQuery(item) })
                                                                         }
-                                                                    }}
-                                                                >
-                                                                    <IconCustom icon={`task/${item.biz_com_id?.replace(':', '-') || 'task-questionnaire-v1'}`} />
-                                                                    <GpmTitle size="content">
-                                                                        {item.task_name}
-                                                                        { item.remark ? `：${item.remark}` : ''}
-                                                                    </GpmTitle>
-                                                                    {
-                                                                        isFeatureDate(item.plan_time)
-                                                                            ? <IconLockOutlined />
-                                                                            : <GpmCheckbox modelValue={item.status === TASK_STATUS.COMPLETED} />
+                                                                    } else if (item.biz_com_id === COMPONENT_TYPE.EXERCISE) {
+                                                                        router.push({ name: 'TaskDetailExercise', query })
+                                                                    } else if (item.biz_com_id === COMPONENT_TYPE.WAISTLINE) {
+                                                                        router.push({ name: 'TaskDetailWaistline', query })
+                                                                    } else if (item.biz_com_id === COMPONENT_TYPE.WEIGHT) {
+                                                                        router.push({ name: 'TaskDetailWeight', query })
+                                                                    } else if (item.biz_com_id?.includes('task:questionnaire')) {
+                                                                        router.push({ name: 'TaskDetailQuestionnaire', query })
+                                                                    } else {
+                                                                        router.push({ name: 'TaskDetailPlan', query })
                                                                     }
-                                                                </div>
-                                                            ))
-                                                        }
-                                                    </GlobalCard>
-                                                </div>
-                                            ))
-                                }
+                                                                }}
+                                                            >
+                                                                <IconCustom icon={`task/${item.biz_com_id?.replace(':', '-') || 'task-questionnaire-v1'}`} />
+                                                                <GpmTitle size="content">
+                                                                    {item.task_name}
+                                                                    { item.remark ? `：${item.remark}` : ''}
+                                                                </GpmTitle>
+                                                                {
+                                                                    isFeatureDate(item.plan_time)
+                                                                        ? <IconLockOutlined />
+                                                                        : <GpmCheckbox modelValue={item.status === TASK_STATUS.COMPLETED} />
+                                                                }
+                                                            </div>
+                                                        </GlobalCard>
+                                                    ))
+                                                }
+                                            </div>
+                                        ))}
                             </div>
                         )
 

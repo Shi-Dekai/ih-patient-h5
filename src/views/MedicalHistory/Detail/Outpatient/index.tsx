@@ -21,18 +21,15 @@ export const MedicalHistoryOutpatient = defineComponent(
 
         const getIllnessInfo = async () => {
             loading.value = true
-            try {
-                const { data } = await getMedicalHistoryData({
-                    type: 'prescription',
-                    method: 'get',
-                    hid: router.currentRoute.value.query.hid,
-                    related_id: router.currentRoute.value.query.id,
-                    related_type: 'mzh',
-                })
-                illnessInfo.value = data || []
-            } finally {
-                loading.value = false
-            }
+            const { data } = await getMedicalHistoryData({
+                type: 'prescription',
+                method: 'get',
+                hid: router.currentRoute.value.query.hid,
+                related_id: router.currentRoute.value.query.id,
+                related_type: 'mzh',
+            })
+            illnessInfo.value = data || []
+            loading.value = false
         }
 
         onMounted(() => {

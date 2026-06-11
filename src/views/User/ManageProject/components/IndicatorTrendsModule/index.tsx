@@ -20,12 +20,11 @@ const componentProps = {
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 type TabItem = WeeklyReviewConfigItem | WeeklyReviewConfigItem[]
 
+const getDisplayName = (item?: WeeklyReviewConfigItem) => item?.group_name || item?.field_name || item?.group || item?.field_code || ''
 const getTabKey = (item: TabItem) => Array.isArray(item) ? item[0]?.group || item[0]?.field_code || '' : item.group || item.field_code
-const getTabLabel = (item: TabItem) => Array.isArray(item) ? item[0]?.group || item[0]?.field_name || '' : item.group || item.field_name
+const getTabLabel = (item: TabItem) => Array.isArray(item) ? getDisplayName(item[0]) : getDisplayName(item)
 const getTabNames = (item: TabItem) => Array.isArray(item) ? item.map(v => v.field_name) : item.field_name
 const getTabTypes = (item: TabItem) => Array.isArray(item) ? item.map(v => v.field_code) : item.field_code
-const getUnit = (item?: WeeklyReviewConfigItem) => item?.unit || item?.target_unit_cn || ''
-
 export const IndicatorTrendsModule = defineComponent(
     (props: ComponentProps) => {
         const tabs = computed<TabItem[]>(() => {
@@ -95,26 +94,18 @@ export const IndicatorTrendsModule = defineComponent(
                                         )
                                     }
                                     <div class={bem('chartCard')}>
-                                        <div class={bem('chartHeader')}>
-                                            <div>
-                                                <div class={bem('chartName')}>
-                                                    {getTabLabel(currentItem.value!)}
+                                        {
+                                            currentSeries.value.length > 1 && (
+                                                <div class={bem('legend')}>
+                                                    {currentSeries.value.map((item, index) => (
+                                                        <div class={bem('legendItem')} key={item.field_code}>
+                                                            <span class={bem('legendDot')} style={{ backgroundColor: weekReviewLineColors[index] || weekReviewLineColors[0] }} />
+                                                            <span>{item.field_name}</span>
+                                                        </div>
+                                                    ))}
                                                 </div>
-                                                {getUnit(currentSeries.value[0]) && <div class={bem('chartUnit')}>{getUnit(currentSeries.value[0])}</div>}
-                                            </div>
-                                            {
-                                                currentSeries.value.length > 1 && (
-                                                    <div class={bem('legend')}>
-                                                        {currentSeries.value.map((item, index) => (
-                                                            <div class={bem('legendItem')} key={item.field_code}>
-                                                                <span class={bem('legendDot')} style={{ backgroundColor: weekReviewLineColors[index] || weekReviewLineColors[0] }} />
-                                                                <span>{item.field_name}</span>
-                                                            </div>
-                                                        ))}
-                                                    </div>
-                                                )
-                                            }
-                                        </div>
+                                            )
+                                        }
                                         <div class={bem('chart')}>
                                             <IndicatorTrendsChart
                                                 group={getTabLabel(currentItem.value!)}

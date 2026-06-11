@@ -8,7 +8,7 @@ import { dayjs } from '@src/utils/time.ts'
 import { showToast } from '@src/utils/toast.ts'
 import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
 import { SingleValueEditPopup } from '@src/views/Home/Detail/shared/components/SingleValueEditPopup.tsx'
-import { hasValueObject } from '@src/views/Home/Detail/shared/utils/form.ts'
+import { getReviewGuideText, hasReviewFeedbackContent } from '@src/views/Home/Detail/shared/utils/review.ts'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
 import { IconCustom } from 'gupo-icons-vue3'
 import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
@@ -30,7 +30,7 @@ import './styles.scss'
 interface WeightResultData {
     punch_time?: string
     weight_value?: number | string
-    body_fat_value?: number | string
+    fat_rate_value?: number | string
 }
 
 type EditField = 'weight' | 'bodyFat'
@@ -41,7 +41,7 @@ const componentProps = {} as const
 
 const normalizeResultData = (resultData?: WeightResultData | null) => ({
     weight_value: `${resultData?.weight_value ?? ''}`.trim(),
-    body_fat_value: `${resultData?.body_fat_value ?? ''}`.trim(),
+    fat_rate_value: `${resultData?.fat_rate_value ?? ''}`.trim(),
     measure_time: resultData?.punch_time ? dayjs(resultData.punch_time).format('HH:mm:ss') : '',
 })
 
@@ -61,18 +61,19 @@ export const TaskDetailWeight = defineComponent(
             selectedRangePreset: '7',
             formData: {
                 weight_value: '',
-                body_fat_value: '',
+                fat_rate_value: '',
                 measure_time: formatTimeValues(getCurrentTimeValues()),
             },
             popupFormData: {
                 weight_value: '',
-                body_fat_value: '',
+                fat_rate_value: '',
             },
         })
 
         const reviewData = computed(() => detail.value?.review?.data || null)
         const isRecordedView = computed(() => detail.value?.task?.status === TASK_STATUS.COMPLETED && !state.isRetaking)
-        const showGuide = computed(() => hasValueObject(reviewData.value))
+        const reviewGuideText = computed(() => getReviewGuideText(detail.value?.review))
+        const showGuide = computed(() => reviewGuideText.value.length > 0 && !hasReviewFeedbackContent(detail.value?.review))
         const currentImage = computed(() => state.imageList[0]?.url || state.imageList[0]?.content || '')
         const displayMeasureTime = computed(() => state.formData.measure_time.slice(0, 5))
         const selectedRangeOption = computed(() => RANGE_PRESET_OPTIONS.find(item => item.value === state.selectedRangePreset) || RANGE_PRESET_OPTIONS[0])
@@ -91,11 +92,11 @@ export const TaskDetailWeight = defineComponent(
         )
         const popupTitle = computed(() => state.activeEditField === 'weight' ? WEIGHT_RECORD_TITLE : BODY_FAT_RECORD_TITLE)
         const popupUnit = computed(() => state.activeEditField === 'weight' ? 'kg' : '%')
-        const popupValue = computed(() => state.activeEditField === 'weight' ? state.popupFormData.weight_value : state.popupFormData.body_fat_value)
+        const popupValue = computed(() => state.activeEditField === 'weight' ? state.popupFormData.weight_value : state.popupFormData.fat_rate_value)
 
         const syncFormData = (data?: Partial<typeof state.formData>) => {
             state.formData.weight_value = data?.weight_value || ''
-            state.formData.body_fat_value = data?.body_fat_value || ''
+            state.formData.fat_rate_value = data?.fat_rate_value || ''
             state.formData.measure_time = data?.measure_time || formatTimeValues(state.timeValues)
             state.timeValues = parseTimeValues(state.formData.measure_time)
         }
@@ -103,36 +104,32 @@ export const TaskDetailWeight = defineComponent(
         const resetFormData = () => {
             state.timeValues = getCurrentTimeValues()
             state.formData.weight_value = ''
-            state.formData.body_fat_value = ''
+            state.formData.fat_rate_value = ''
             state.formData.measure_time = formatTimeValues(state.timeValues)
             state.popupFormData.weight_value = ''
-            state.popupFormData.body_fat_value = ''
+            state.popupFormData.fat_rate_value = ''
             state.imageList = []
         }
 
         const detailGet = async () => {
             loading.value = true
-            try {
-                const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
-                detail.value = data
-                state.isRetaking = false
-                syncFormData(isRecordedView.value ? normalizeResultData(data?.task?.result_data) : undefined)
-            }
-            finally {
-                loading.value = false
-            }
+            const { data } = await getPlanDetail({ instance_id: `${routeQuery.instance_id || ''}` })
+            detail.value = data
+            state.isRetaking = false
+            syncFormData(isRecordedView.value ? normalizeResultData(data?.task?.result_data) : undefined)
+            loading.value = false
         }
 
         const openEditPopup = (field: EditField) => {
             state.activeEditField = field
             state.popupFormData.weight_value = state.formData.weight_value
-            state.popupFormData.body_fat_value = state.formData.body_fat_value
+            state.popupFormData.fat_rate_value = state.formData.fat_rate_value
             state.editVisible = true
         }
 
         const handleSaveEdit = () => {
             state.formData.weight_value = state.popupFormData.weight_value.trim()
-            state.formData.body_fat_value = state.popupFormData.body_fat_value.trim()
+            state.formData.fat_rate_value = state.popupFormData.fat_rate_value.trim()
             state.editVisible = false
         }
 
@@ -140,7 +137,7 @@ export const TaskDetailWeight = defineComponent(
             if (state.activeEditField === 'weight')
                 state.popupFormData.weight_value = value
             else
-                state.popupFormData.body_fat_value = value
+                state.popupFormData.fat_rate_value = value
         }
 
         const handleImageChange = (files: GpmUploaderFileListItem[]) => {
@@ -150,19 +147,19 @@ export const TaskDetailWeight = defineComponent(
         const handleImageRecognize = () => {
             const result = createMockRecognizeResult()
             state.formData.weight_value = result.weight_value
-            state.formData.body_fat_value = result.body_fat_value
+            state.formData.fat_rate_value = result.fat_rate_value
             showToast({ message: '已模拟识别体重体脂结果' })
         }
 
         const handleDeleteImage = () => {
             state.imageList = []
             state.formData.weight_value = ''
-            state.formData.body_fat_value = ''
+            state.formData.fat_rate_value = ''
         }
 
         const handleSubmit = async () => {
             const weightValue = state.formData.weight_value.trim()
-            const bodyFatValue = state.formData.body_fat_value.trim()
+            const bodyFatValue = state.formData.fat_rate_value.trim()
             const weightBodyFatValue = `${weightValue}/${bodyFatValue}`
 
             if (!weightValue || !bodyFatValue) {
@@ -175,9 +172,9 @@ export const TaskDetailWeight = defineComponent(
                 result_data: {
                     punch_time: dayjs().format(`YYYY-MM-DD ${state.formData.measure_time}`),
                     weight_value: Number(weightValue),
-                    body_fat_value: Number(bodyFatValue),
-                    weight_body_fat_value: weightBodyFatValue,
-                    real_value: 'weight_body_fat_value',
+                    fat_rate_value: Number(bodyFatValue),
+                    weight_fat_rate_value: weightBodyFatValue,
+                    real_value: weightBodyFatValue,
                 },
             })
 
@@ -220,7 +217,7 @@ export const TaskDetailWeight = defineComponent(
                                                 ? (
                                                         <RecordedContent
                                                             weight={state.formData.weight_value}
-                                                            bodyFat={state.formData.body_fat_value}
+                                                            bodyFat={state.formData.fat_rate_value}
                                                             weightRecordTitle={WEIGHT_RECORD_TITLE}
                                                             bodyFatRecordTitle={BODY_FAT_RECORD_TITLE}
                                                             weightDescriptionText={WEIGHT_DESCRIPTION_TEXT}
@@ -231,7 +228,7 @@ export const TaskDetailWeight = defineComponent(
                                                             showGuide={showGuide.value}
                                                             guideTimeText={guideTimeText.value}
                                                             guideAuthor={reviewData.value?.operator_name}
-                                                            guideText={reviewData.value?.review_content}
+                                                            guideText={reviewGuideText.value}
                                                             requestParams={chartRequestParams.value}
                                                             onOpenRangePicker={() => (state.rangePickerVisible = true)}
                                                         />
@@ -241,7 +238,7 @@ export const TaskDetailWeight = defineComponent(
                                                             imageList={state.imageList}
                                                             currentImage={currentImage.value}
                                                             weight={state.formData.weight_value}
-                                                            bodyFat={state.formData.body_fat_value}
+                                                            bodyFat={state.formData.fat_rate_value}
                                                             weightRecordTitle={WEIGHT_RECORD_TITLE}
                                                             bodyFatRecordTitle={BODY_FAT_RECORD_TITLE}
                                                             weightDescriptionText={WEIGHT_DESCRIPTION_TEXT}

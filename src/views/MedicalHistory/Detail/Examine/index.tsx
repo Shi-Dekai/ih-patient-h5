@@ -29,43 +29,36 @@ export const MedicalHistoryExamine = defineComponent(
 
         const getIllnessInfo = async () => {
             loading.value = true
-            try {
-                const { data } = await getMedicalHistoryData({
-                    type: 'examine/get/detail',
-                    method: 'get',
-                    hid: router.currentRoute.value.query.hid,
-                    related_id: router.currentRoute.value.query.id,
-                })
-                illnessInfo.value = data || []
-            } finally {
-                loading.value = false
-            }
+            const { data } = await getMedicalHistoryData({
+                type: 'examine/get/detail',
+                method: 'get',
+                hid: router.currentRoute.value.query.hid,
+                related_id: router.currentRoute.value.query.id,
+            })
+            illnessInfo.value = data || []
+            loading.value = false
         }
 
         const case_history = async (name) => {
             showLoadingToast()
-            try {
-                const { data } = await getMedicalHistoryData({
-                    type: 'examine/get/detail',
-                    method: 'get',
-                    hid: router.currentRoute.value.query.hid,
-                    filter_name: name,
-                    related_id: router.currentRoute.value.query.id,
-                })
-                closeToast()
-                if (!data?.length) {
-                    showDialog({ title: '提示', message: '暂无历史数据' })
-                    return
-                }
-                historyList.value = data
-                chartVisible.value = historyList.value.every(v => !Number.isNaN(Number(v.value)))
-                historyDialogVisible.value = true
-                await nextTick()
-                if (chartVisible.value) {
-                    initChart(data)
-                }
-            } finally {
-                closeToast()
+            const { data } = await getMedicalHistoryData({
+                type: 'examine/get/detail',
+                method: 'get',
+                hid: router.currentRoute.value.query.hid,
+                filter_name: name,
+                related_id: router.currentRoute.value.query.id,
+            })
+            closeToast()
+            if (!data?.length) {
+                showDialog({ title: '提示', message: '暂无历史数据' })
+                return
+            }
+            historyList.value = data
+            chartVisible.value = historyList.value.every(v => !Number.isNaN(Number(v.value)))
+            historyDialogVisible.value = true
+            await nextTick()
+            if (chartVisible.value) {
+                initChart(data)
             }
         }
 

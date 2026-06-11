@@ -1,0 +1,271 @@
+.homeManageApplication {
+    min-height: 100vh;
+    background: #f7f7f9;
+    font-size: 14px;
+    box-sizing: border-box;
+
+    &__inner {
+        max-width: 375px;
+        margin: 0 auto;
+        padding: 0 0 20px;
+        box-sizing: border-box;
+    }
+
+    &__tabs {
+        .van-tabs__wrap,
+        .van-tabs__nav,
+        .van-tab__panel,
+        .van-tabs__content {
+            background: transparent;
+        }
+
+        .van-tabs__wrap {
+            padding: 0 16px;
+        }
+
+        .van-tab__panel {
+            padding: 12px 16px 0;
+            box-sizing: border-box;
+        }
+
+        .van-tab {
+            font-size: 14px;
+        }
+    }
+
+    &__panel {
+        font-size: 14px;
+    }
+
+    &__notice {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 12px;
+        padding: 6px 8px 6px 4px;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 2px 10px rgb(43 62 109 / 8%);
+    }
+
+    &__noticeBadge {
+        width: 42px;
+        height: 35px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    &__noticeText {
+        margin: 0;
+        color: #1f2533;
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    &__formCard {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__field {
+        min-height: 44px;
+        border-radius: 12px;
+        overflow: hidden;
+
+        .van-cell {
+            min-height: 44px;
+            padding: 10px 14px;
+            align-items: center;
+            background: #fff;
+        }
+
+        .van-cell::after {
+            display: none;
+        }
+
+        .van-field__label {
+            color: #232833;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .van-field__control,
+        .van-field__control::placeholder {
+            font-size: 14px;
+        }
+
+        .van-field__control {
+            color: #232833;
+        }
+
+        .van-field__control[readonly] {
+            color: #979baa;
+        }
+    }
+
+    &__remark {
+        margin-top: 12px;
+    }
+
+    &__remarkTitle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+
+    &__remarkTip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: none;
+        color: #8e95a6;
+        background: transparent;
+    }
+
+    &__textarea {
+        width: 100%;
+        min-height: 96px;
+        padding: 12px 14px;
+        border: 1px dashed #b8c0cf;
+        border-radius: 12px;
+        color: #232833;
+        font-size: 14px;
+        line-height: 20px;
+        resize: none;
+        background: #fff;
+        box-sizing: border-box;
+        outline: none;
+
+        &::placeholder {
+            color: #c0c4d0;
+        }
+    }
+
+    &__filters {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    &__filter {
+        height: 24px;
+        border: 1px solid #d8dce6;
+        border-radius: 999px;
+        color: #232833;
+        font-size: 14px;
+        background: #fff;
+
+        &--active {
+            border-color: #4e4efe;
+            color: #4e4efe;
+            background: #f6f7ff;
+        }
+    }
+
+    &__recordList {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    &__empty {
+        padding: 36px 16px;
+        border-radius: 12px;
+        color: #979baa;
+        font-size: 14px;
+        line-height: 20px;
+        text-align: center;
+        background: #fff;
+        box-shadow: 0 2px 10px rgb(43 62 109 / 8%);
+    }
+
+    &__recordCard {
+        overflow: hidden;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 2px 10px rgb(43 62 109 / 8%);
+    }
+
+    &__recordHead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        border-bottom: 1px solid #eceef4;
+
+        strong {
+            color: #1f2533;
+            font-size: 14px;
+            line-height: 1;
+        }
+    }
+
+    &__recordStatus {
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 1;
+
+        &--pending {
+            color: #ff9b1a;
+        }
+
+        &--approved {
+            color: #10c7c7;
+        }
+
+        &--rejected {
+            color: #ff4d68;
+        }
+    }
+
+    &__recordBody {
+        padding: 12px 16px 14px;
+    }
+
+    &__recordRow {
+        display: flex;
+        align-items: flex-start;
+        margin: 0;
+        color: #1f2533;
+        font-size: 14px;
+        line-height: 20px;
+
+        &:not(:last-child) {
+            margin-bottom: 6px;
+        }
+
+        label {
+            min-width: 70px;
+            color: #979baa;
+        }
+
+        i {
+            margin: 0 8px;
+            color: #979baa;
+            font-style: normal;
+        }
+    }
+
+    &__rejectReason {
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        color: #ff4d68;
+        font-size: 14px;
+        line-height: 20px;
+        background: #fff1f4;
+    }
+
+    &__footer {
+        .gpm-bottom-button {
+            background: linear-gradient(180deg, rgb(247 247 249 / 0%) 0%, #f7f7f9 28px);
+        }
+    }
+}

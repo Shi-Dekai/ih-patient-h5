@@ -27,16 +27,13 @@ export default defineComponent(
         const onSubmit = async () => {
             if (!checked.value) return showFailToast({ message: '请同意授权信息', forbidClick: false })
             loading.value = true
-            try {
-                await storeUser.tokenGet('cdkCode', {
-                    ...route.query,
-                    cdk: cdk.value || md5(form.value.code),
-                    code: form.value.code.slice(-4),
-                })
-                await router.replace(route.query.redirect as string || '/')
-            } finally {
-                loading.value = false
-            }
+            await storeUser.tokenGet('cdkCode', {
+                ...route.query,
+                cdk: cdk.value || md5(form.value.code),
+                code: form.value.code.slice(-4),
+            })
+            loading.value = false
+            await router.replace(route.query.redirect as string || '/')
         }
 
         return () => (

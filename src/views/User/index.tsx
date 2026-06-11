@@ -5,6 +5,8 @@ import { router } from '@src/router'
 import { useStoreApp } from '@src/store/modules/app.ts'
 import { useStoreUser } from '@src/store/modules/user.ts'
 import { createNamespace } from '@src/utils/create'
+import { closeToast, showOverlayLoadingToast } from '@src/utils/toast.ts'
+import { getTaskInfo } from '@src/views/Home/server.ts'
 import { diseaseOptions, DiseaseSwitchPopup } from '@src/views/User/components/DiseaseSwitchPopup'
 import { UserMenuCards } from '@src/views/User/components/MenuCards'
 import { UserMenuList } from '@src/views/User/components/MenuList'
@@ -24,16 +26,23 @@ export default defineComponent(
         const storeUser = useStoreUser()
         const popupVisible = ref(false)
 
-        const handleDiseaseSwitch = (item: typeof diseaseOptions[number]) => {
+        const handleDiseaseSwitch = async (item: typeof diseaseOptions[number]) => {
             if (item.code === storeApp.diseaseParams.disease_code && item.sceneCode === storeApp.diseaseParams.scene_code) {
                 popupVisible.value = false
                 return
             }
 
+            popupVisible.value = false
             storeApp.setDiseaseParams({
                 disease_code: item.code,
                 scene_code: item.sceneCode,
             })
+
+            showOverlayLoadingToast()
+
+            const { data } = await getTaskInfo()
+            storeUser.manageInfoGet(data)
+            closeToast()
             window.location.reload()
         }
 

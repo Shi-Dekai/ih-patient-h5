@@ -4,6 +4,7 @@ import { GpmBottomButton } from '@gupo-mobile/ui'
 import { GpmTab, GpmTabs } from '@src/components/UI'
 import { useStoreUser } from '@src/store/modules/user.ts'
 import { createNamespace } from '@src/utils/create.ts'
+import { getTaskInfo } from '@src/views/Home/server.ts'
 import { ManageProjectManageObjective } from '@src/views/User/ManageProject/components/ManageObjective'
 import { ManageProjectTaskCalendar } from '@src/views/User/ManageProject/components/TaskCalendar'
 import { ManageProjectWeekReview } from '@src/views/User/ManageProject/components/WeekReview'
@@ -23,7 +24,15 @@ export const UserManageProject = defineComponent(
 
         const project = ref<Partial<ManageProject>>({})
         const projectGet = async () => {
-            const { data } = await getManageProject(storeUser.manageInfo)
+            const { data: manageInfo } = await getTaskInfo()
+            storeUser.manageInfoGet(manageInfo)
+
+            if (!manageInfo?.project_id && !manageInfo?.user_project_id) {
+                project.value = {}
+                return
+            }
+
+            const { data } = await getManageProject(manageInfo)
             project.value = data
         }
 

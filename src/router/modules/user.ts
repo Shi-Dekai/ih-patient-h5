@@ -7,6 +7,7 @@ export default [
     { path: '/user/privacyAgreement', name: 'UserPrivacyAgreement', meta: { title: '用户隐私协议' }, component: () => import('@src/views/User/PrivacyAgreement') },
     { path: '/user/feedback', name: 'UserFeedback', meta: { title: '留言反馈' }, component: () => import('@src/views/User/Feedback') },
     { path: '/user/personalizedAssessment', name: 'UserPersonalizedAssessment', meta: { title: '个性化评估' }, component: () => import('@src/views/User/PersonalizedAssessment') },
+    { path: '/user/personalizedAssessment/report', name: 'UserPersonalizedAssessmentReport', meta: { title: '评估报告' }, component: () => import('@src/views/User/PersonalizedAssessment/Report') },
     { path: '/user/manageProject', name: 'UserManageProject', meta: { title: '管理方案' }, component: () => import('@src/views/User/ManageProject') },
     { path: '/user/manageProject/weekReview/detail', name: 'UserManageProjectWeekReviewDetail', meta: { title: '周点评详情' }, component: () => import('@src/views/User/ManageProject/components/WeekReview/WeekReviewDetail') },
     { path: '/user/indicatorDetail', name: 'IndicatorDetail', meta: { title: '指标趋势' }, component: () => import('@src/views/User/IndicatorTrends/index.vue') },

@@ -1,18 +1,18 @@
 .manageProjectIndicatorTrendsModule {
     &__title {
-        margin-bottom: 18px;
+        margin-bottom: 16px;
         color: #1f2430;
-        font-size: 20px;
+        font-size: 16px;
         font-weight: 700;
-        line-height: 28px;
+        line-height: 1;
     }
 
     &__tabs {
         display: flex;
-        gap: 12px;
+        gap: 8px;
         overflow-x: auto;
-        padding-bottom: 8px;
-        margin-bottom: 18px;
+        padding-bottom: 6px;
+        margin-bottom: 16px;
 
         &::-webkit-scrollbar {
             display: none;
@@ -21,51 +21,37 @@
 
     &__tab {
         flex-shrink: 0;
-        min-width: 100px;
-        height: 40px;
-        padding: 0 18px;
+        min-width: 88px;
+        height: 32px;
+        padding: 0 16px;
         border: 0;
         border-radius: 999px;
-        background: #eef0ff;
-        color: #5a5bff;
-        font-size: 16px;
-        font-weight: 500;
+        background: #f2f3ff;
+        color: #6466ff;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
         transition: all 0.2s ease;
+        appearance: none;
+        -webkit-tap-highlight-color: transparent;
 
         &.active {
             background: linear-gradient(135deg, #4e4efe 0%, #6566ff 100%);
             color: #fff;
-            box-shadow: 0 10px 20px rgba(78, 78, 254, 0.22);
+            box-shadow: none;
+        }
+
+        &:focus,
+        &:focus-visible {
+            outline: none;
         }
     }
 
     &__chartCard {
-        padding: 22px 20px 10px;
-        border-radius: 24px;
-        background: linear-gradient(180deg, #fff 0%, #fcfcff 100%);
-        box-shadow: 0 10px 30px rgba(72, 79, 118, 0.08);
-    }
-
-    &__chartHeader {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 12px;
-    }
-
-    &__chartName {
-        color: #1f2430;
-        font-size: 17px;
-        font-weight: 600;
-        line-height: 24px;
-    }
-
-    &__chartUnit {
-        margin-top: 6px;
-        color: #9499aa;
-        font-size: 13px;
-        line-height: 18px;
+        padding: 0 0 2px;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
     }
 
     &__legend {
@@ -73,22 +59,22 @@
         flex-wrap: wrap;
         justify-content: flex-end;
         gap: 12px;
-        padding-top: 2px;
+        margin-bottom: 8px;
     }
 
     &__legendItem {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        color: #7c8193;
-        font-size: 13px;
-        line-height: 18px;
+        color: #8c90a3;
+        font-size: 12px;
+        line-height: 1;
         white-space: nowrap;
     }
 
     &__legendDot {
-        width: 8px;
-        height: 8px;
+        width: 10px;
+        height: 3px;
         border-radius: 50%;
         flex-shrink: 0;
     }
@@ -98,6 +84,6 @@
     }
 
     &__empty {
-        padding: 20px 0;
+        padding: 0;
     }
 }

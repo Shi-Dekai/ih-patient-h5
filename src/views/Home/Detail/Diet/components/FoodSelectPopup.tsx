@@ -9,7 +9,7 @@ interface FoodSelectPopupProps {
     keyword: string
     ingredientLoading: boolean
     options: FoodSelectOption[]
-    pendingFoodValue: string
+    pendingFoodValues: string[]
     canConfirm: boolean
     onClose: () => void
     onKeywordChange: (value: string) => void
@@ -53,7 +53,7 @@ export const FoodSelectPopup = (props: FoodSelectPopupProps) => (
                 }
                 {
                     !props.ingredientLoading && props.options.map((item) => {
-                        const active = props.pendingFoodValue === item.value
+                        const active = props.pendingFoodValues.includes(item.value)
                         return (
                             <button class={props.bem('foodOption', { active })} type="button" key={item.value} onClick={() => props.onSelect(item.value)}>
                                 <div class={props.bem('foodOptionThumb', { placeholder: !item.image })}>

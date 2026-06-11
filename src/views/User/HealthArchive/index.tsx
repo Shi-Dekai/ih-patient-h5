@@ -187,14 +187,11 @@ export const UserHealthArchive = defineComponent(
         const archiveInfoGet = async () => {
             loading.value = true
             showLoadingToast()
-            try {
-                const { data } = await residentArchiveInfoGet(requestParams.value)
-                sections.value = Array.isArray(data) ? data.filter(item => item?.name) : []
-                activeTab.value = sections.value[0]?.id || '0'
-            } finally {
-                closeToast()
-                loading.value = false
-            }
+            const { data } = await residentArchiveInfoGet(requestParams.value)
+            sections.value = Array.isArray(data) ? data.filter(item => item?.name) : []
+            activeTab.value = sections.value[0]?.id || '0'
+            closeToast()
+            loading.value = false
         }
 
         onMounted(() => {

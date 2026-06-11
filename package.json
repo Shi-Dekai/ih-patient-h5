@@ -19,6 +19,7 @@
         "build:aliyun3": "vite build --mode production-ys",
         "build:6196": "vite build --mode production",
         "build:6148": "vite build --mode production",
+        "build:5498": "vite build --mode production",
         "report": "rimraf dist && vite build",
         "imagemin": "npx --yes gupo-imagemin",
         "preview": "npm run build && vite preview",

@@ -1,29 +1,39 @@
 import type { ExtractPublicPropTypes } from 'vue'
 import { GpmTitle } from '@gupo-mobile/ui'
-import { GpmCalendar, GpmTab, GpmTabs } from '@src/components/UI'
+import notFormulated from '@src/assets/task/not-formulated.png'
+import { GpmButton, GpmCalendar, GpmTab, GpmTabs } from '@src/components/UI'
 import { showPopupCustom } from '@src/hooks/usePopup/functionCall.tsx'
+import { router } from '@src/router'
+import { useStoreUser } from '@src/store/modules/user.ts'
 import { createNamespace } from '@src/utils/create.ts'
 import { formatTime, getCurrentWeekDates } from '@src/utils/time.ts'
 import { TasksList } from '@src/views/Home/components/Tasks/TasksList.tsx'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
-import { getTaskCount, getTaskStatus } from '@src/views/Home/server.ts'
+import { getTaskCount, getTaskStatus, manageApplyRecordGet } from '@src/views/Home/server.ts'
 import { IconRightOutlined } from 'gupo-icons-vue3'
 import { groupBy } from 'gupo-utils'
 import { useMountedOrActivated } from 'gupo-utils/hooks'
-import { defineComponent, ref } from 'vue'
+import { computed, defineComponent, ref, watch } from 'vue'
 import './styles.scss'
 
 const [name, bem] = createNamespace('Tasks')
 
-const componentProps = {} as const
+const componentProps = {
+    hideTitle: Boolean,
+} as const
 
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
+const specialServicesVisible = import.meta.env.VITE_HOME_SPECIAL_SERVICES_VISIBLE === 'true'
+
 export const Tasks = defineComponent(
     (props: ComponentProps) => {
+        const storeUser = useStoreUser()
         const currentDay = ref(formatTime({}))
         const weekDays = ref(getCurrentWeekDates())
         const pageKey = ref(0)
+        const showManageApplicationEmpty = computed(() => specialServicesVisible && storeUser.manageInfo.plan_status === 0)
+        const hasPendingManageApplication = ref(false)
 
         const taskCount = ref<Partial<Record<keyof typeof TASK_STATUS.label, string>>>({})
         const taskCountGet = async () => {
@@ -39,72 +49,125 @@ export const Tasks = defineComponent(
                 return result
             }, {})
         }
+        const getTaskCountValue = (status: keyof typeof TASK_STATUS.label) => Number(taskCount.value[status] || 0)
+        const getUnclockedTaskCount = () => [TASK_STATUS.PENDING, TASK_STATUS.TIMEOUT, TASK_STATUS.EXPIRED]
+            .reduce((total, status) => total + getTaskCountValue(status), 0)
         const initTask = () => {
             pageKey.value += 1
             taskCountGet()
         }
+        const pendingManageApplicationGet = async () => {
+            if (!showManageApplicationEmpty.value || !storeUser.token) {
+                hasPendingManageApplication.value = false
+                return
+            }
+
+            const res = await manageApplyRecordGet({
+                apply_status: 0,
+                page_number: 1,
+                page_size: 1,
+                c_user_id: storeUser.user.account_id,
+                name: storeUser.user.real_name,
+            })
+            hasPendingManageApplication.value = !!res?.data?.results?.length
+        }
+        const showDatePicker = () => {
+            const _close = showPopupCustom({
+                component: GpmCalendar,
+                componentProps: {
+                    defaultDate: new Date(currentDay.value),
+                    title: '选择日期',
+                    switchMode: 'month',
+                    minDate: formatTime({ format: false }).add(-12, 'month').toDate(),
+                    maxDate: formatTime({ format: false }).add(12, 'month').toDate(),
+                    onConfirm: (date) => {
+                        currentDay.value = formatTime({ time: date })
+                        weekDays.value = getCurrentWeekDates(date)
+                        _close()
+                        initTask()
+                    },
+                },
+                componentSlots: {
+                    text: day => <em class={bem('calendarDay', { [taskStatus.value[formatTime({ time: day.date })] === undefined ? 'empty' : (taskStatus.value[formatTime({ time: day.date })] ? 'finish' : 'unfinish')]: true })}>{ day.text }</em>,
+                },
+                poppable: false,
+            })
+        }
         useMountedOrActivated(() => {
             taskCountGet()
             taskStatusGet()
+            pendingManageApplicationGet()
         })
+        watch(showManageApplicationEmpty, pendingManageApplicationGet)
 
         return () => (
             <div class={bem()}>
-                <GpmTitle>
-                    任务管理
-                    <em onClick={() => {
-                        const _close = showPopupCustom({
-                            component: GpmCalendar,
-                            componentProps: {
-                                defaultDate: new Date(currentDay.value),
-                                title: '选择日期',
-                                switchMode: 'month',
-                                minDate: formatTime({ format: false }).add(-12, 'month').toDate(),
-                                maxDate: formatTime({ format: false }).add(12, 'month').toDate(),
-                                onConfirm: (date) => {
-                                    currentDay.value = formatTime({ time: date })
-                                    weekDays.value = getCurrentWeekDates(date)
-                                    _close()
-                                    initTask()
-                                },
-                            },
-                            componentSlots: {
-                                text: day => <em class={bem('calendarDay', { [taskStatus.value[formatTime({ time: day.date })] === undefined ? 'empty' : (taskStatus.value[formatTime({ time: day.date })] ? 'finish' : 'unfinish')]: true })}>{ day.text }</em>,
-                            },
-                            poppable: false,
-                        })
-                    }}
-                    >
-                        全部日期
-                        <IconRightOutlined />
-                    </em>
-                </GpmTitle>
-                <ul class={bem('shortcut')}>
-                    {
-                        weekDays.value.map(v => (
-                            <li
-                                class={{ active: currentDay.value === v.format, [taskStatus.value[v.format] === undefined ? 'empty' : (taskStatus.value[v.format] ? 'finish' : 'unfinish')]: true }}
-                                onClick={() => {
-                                    currentDay.value = v.format
-                                    initTask()
-                                }}
-                            >
-                                <p>{ v.dayText }</p>
-                                <em>{ v.date }</em>
-                            </li>
-                        ))
-                    }
-                </ul>
-                <GpmTabs class={bem('tabs')} shrink key={pageKey.value}>
-                    {
-                        [{ title: '全部', status: undefined }, { title: `已打卡(${taskCount.value[TASK_STATUS.COMPLETED] || 0})`, status: TASK_STATUS.COMPLETED }, { title: `未打卡(${taskCount.value[TASK_STATUS.PENDING] || 0})`, status: TASK_STATUS.PENDING }].map(v => (
-                            <GpmTab title={v.title}>
-                                <TasksList status={v.status} timeStart={currentDay.value} timeEnd={currentDay.value} />
-                            </GpmTab>
-                        ),
-                        )
-                    }
-                </GpmTabs>
+                {
+                    !props.hideTitle && (
+                        <GpmTitle>
+                            任务管理
+                            <em onClick={showDatePicker}>
+                                全部日期
+                                <IconRightOutlined />
+                            </em>
+                        </GpmTitle>
+                    )
+                }
+                {
+                    props.hideTitle && !showManageApplicationEmpty.value && (
+                        <div class={bem('calendarAction')} onClick={showDatePicker}>
+                            全部日期
+                            <IconRightOutlined />
+                        </div>
+                    )
+                }
+                {
+                    showManageApplicationEmpty.value
+                        ? (
+                                <div class={bem('manageEmpty')}>
+                                    <img class={bem('manageEmpty-image')} src={notFormulated} alt="" />
+                                    <p class={bem('manageEmpty-title')}>您当前没有正在进行中的方案哦～</p>
+                                    <GpmButton
+                                        class={bem('manageEmpty-button')}
+                                        type="primary"
+                                        round
+                                        onClick={() => router.push(hasPendingManageApplication.value ? { name: 'HomeManageApplication', query: { tab: 'records' } } : { name: 'HomeManageApplication' })}
+                                    >
+                                        {hasPendingManageApplication.value ? '申请待审核' : '我要申请管理'}
+                                    </GpmButton>
+                                </div>
+                            )
+                        : (
+                                <>
+                                    <ul class={bem('shortcut')}>
+                                        {
+                                            weekDays.value.map(v => (
+                                                <li
+                                                    class={{ active: currentDay.value === v.format, [taskStatus.value[v.format] === undefined ? 'empty' : (taskStatus.value[v.format] ? 'finish' : 'unfinish')]: true }}
+                                                    onClick={() => {
+                                                        currentDay.value = v.format
+                                                        initTask()
+                                                    }}
+                                                >
+                                                    <p>{ v.dayText }</p>
+                                                    <em>{ v.date }</em>
+                                                </li>
+                                            ))
+                                        }
+                                    </ul>
+                                    <GpmTabs class={bem('tabs')} shrink key={pageKey.value}>
+                                        {
+                                            [{ title: '全部', status: undefined }, { title: `已打卡(${getTaskCountValue(TASK_STATUS.COMPLETED)})`, status: TASK_STATUS.COMPLETED }, { title: `未打卡(${getUnclockedTaskCount()})`, status: TASK_STATUS.PENDING }].map(v => (
+                                                <GpmTab title={v.title}>
+                                                    <TasksList status={v.status} timeStart={currentDay.value} timeEnd={currentDay.value} />
+                                                </GpmTab>
+                                            ),
+                                            )
+                                        }
+                                    </GpmTabs>
+                                </>
+                            )
+                }
             </div>
         )
     },
