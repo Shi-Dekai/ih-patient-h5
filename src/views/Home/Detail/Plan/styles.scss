@@ -62,4 +62,40 @@
             margin-right: $space1;
         }
     }
+    &__recordCard {
+        &--disabled {
+            .van-uploader__upload {
+                display: none;
+            }
+            .van-cell {
+                pointer-events: none;
+            }
+        }
+        .van-tabs__nav {
+            background-color: $colorMasterLight1;
+            border-radius: 10px 10px 0 0;
+        }
+        .van-tab {
+            font-size: calc($fontSizeContent + 1px);
+        }
+        .van-tab--active {
+            color: $colorMaster;
+        }
+        &-tab {
+            padding: $space4;
+        }
+        .van-cell {
+            border-radius: 10px;
+            background-color: $colorPage;
+            &__title {
+                color: $colorText3;
+            }
+            &:not(:last-child) {
+                margin-bottom: 10px;
+            }
+            &::after {
+                display: none;
+            }
+        }
+    }
 }

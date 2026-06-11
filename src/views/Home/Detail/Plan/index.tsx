@@ -3,6 +3,7 @@ import { GpmBottomButton, GpmTitle } from '@gupo-mobile/ui'
 import { GlobalCard } from '@src/components/GlobalCard'
 import {
     GpmButton,
+    GpmCellGroup,
     GpmCheckbox,
     GpmCheckboxGroup,
     GpmDatePicker,
@@ -11,7 +12,10 @@ import {
     GpmPickerGroup,
     GpmRadio,
     GpmRadioGroup,
+    GpmTab,
+    GpmTabs,
     GpmTimePicker,
+    GpmUploader,
 } from '@src/components/UI'
 import { showPopupCustom } from '@src/hooks/usePopup/functionCall.tsx'
 import { router } from '@src/router'
@@ -20,7 +24,7 @@ import { showDialog } from '@src/utils/dialog.ts'
 import { ErrorToast } from '@src/utils/error.ts'
 import { formatTime } from '@src/utils/time.ts'
 import { closeToast, showLoadingToast, showOverlayLoadingToast, showToast } from '@src/utils/toast.ts'
-import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
+import { confirmPlanDetail, getPlanDetail, uploadFile } from '@src/views/Home/Detail/Plan/server.ts'
 import { CLOSE_REASON, COMPONENT_TYPE, TASK_STATUS } from '@src/views/Home/dict.ts'
 import { IconCaretUpFilled, IconCustom } from 'gupo-icons-vue3'
 import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
@@ -101,9 +105,18 @@ export const TaskDetailPlan = defineComponent(
                 }
             }
         }
+        const uploadImages = async () => {
+            return Promise.all(formData.FILES.map(async (file) => {
+                const _formData = new FormData()
+                _formData.append('img', file.file as File)
+                const { data } = await uploadFile(_formData)
+                formData.IMAGES = (formData.IMAGES || []).concat(Array.isArray(data) ? data[0] : data)
+            }))
+        }
         const handleSubmit = async () => {
             validate()
             showLoadingToast()
+            await uploadImages()
             await confirmPlanDetail({
                 ...routeQuery,
                 result_data: {
@@ -207,6 +220,75 @@ export const TaskDetailPlan = defineComponent(
             })
         }
 
+        const RecordCard = defineComponent((props) => {
+            return () => (
+                <GlobalCard pure class={bem('recordCard', { disabled: props.disabled })}>
+                    <GpmTabs shrink>
+                        <GpmTab title="图片上传">
+                            <div class={bem('recordCard-tab')}>
+                                <GpmUploader v-model={formData.FILES} multiple />
+                            </div>
+                        </GpmTab>
+                        <GpmTab title="体征记录">
+                            <div class={bem('recordCard-tab')}>
+                                <GpmCellGroup>
+                                    <GpmField
+                                        label="体温"
+                                        placeholder="请输入"
+                                        v-model={formData.ARCHIVE.temperature}
+                                        colon
+                                    >
+                                        {{
+                                            'right-icon': () => '℃',
+                                        }}
+                                    </GpmField>
+                                    <GpmField
+                                        label="脉搏"
+                                        placeholder="请输入"
+                                        v-model={formData.ARCHIVE.pulse}
+                                        colon
+                                    >
+                                        {{
+                                            'right-icon': () => '次/分',
+                                        }}
+                                    </GpmField>
+                                    <GpmField
+                                        label="呼吸"
+                                        placeholder="请输入"
+                                        v-model={formData.ARCHIVE.respiratory_rate}
+                                        colon
+                                    >
+                                        {{
+                                            'right-icon': () => '次/分',
+                                        }}
+                                    </GpmField>
+                                    <GpmField
+                                        label="收缩压"
+                                        placeholder="请输入"
+                                        v-model={formData.ARCHIVE.systolic_pressure}
+                                        colon
+                                    >
+                                        {{
+                                            'right-icon': () => 'mmHg',
+                                        }}
+                                    </GpmField>
+                                    <GpmField
+                                        label="舒张压"
+                                        placeholder="请输入"
+                                        v-model={formData.ARCHIVE.diastolic_pressure}
+                                        colon
+                                    >
+                                        {{
+                                            'right-icon': () => 'mmHg',
+                                        }}
+                                    </GpmField>
+                                </GpmCellGroup>
+                            </div>
+                        </GpmTab>
+                    </GpmTabs>
+                </GlobalCard>
+            )
+        }, { props: { disabled: Boolean } })
         const PageForm = defineComponent(() => {
             return () => (
                 <>
@@ -344,6 +426,7 @@ export const TaskDetailPlan = defineComponent(
                                             />
                                             <GpmTitle icon="task/plan" size="content" text="备注说明" />
                                             <GpmField labelWidth="7em" v-model={formData.treatment_record} type="textarea" placeholder="用文字记录您的治疗计划" />
+
                                         </div>
                                     </GlobalCard>
                                 ) : COMPONENT_TYPE.MEDICATION === detail.value?.instance?.component_uuid ? (
@@ -380,6 +463,11 @@ export const TaskDetailPlan = defineComponent(
                                     </GlobalCard>
                                 ) : <GpmEmpty description="暂无数据" />
                     }
+                    {
+                        [COMPONENT_TYPE.NURSING, COMPONENT_TYPE.TREATMENT].includes(detail.value?.instance?.component_uuid)
+                        && <RecordCard />
+                    }
+                    <RecordCard />
                     <GpmBottomButton
                         // various
                         gap
@@ -523,6 +611,7 @@ export const TaskDetailPlan = defineComponent(
                             }
                         </div>
                     </GlobalCard>
+                    <RecordCard disabled />
                 </>
             )
         })

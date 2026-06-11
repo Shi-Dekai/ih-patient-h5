@@ -1,6 +1,7 @@
 import type { User } from '@src/store/types/user.ts'
 import type { AxiosRequestConfig } from 'axios'
 import { request } from '@src/utils/request'
+import { getPrimitiveType } from 'gupo-utils'
 
 export interface LoginResult { token: string }
 
@@ -69,13 +70,18 @@ export const uploadFile = (data: FormData) =>
         data,
     })
 
+const extraFormData = (formData: FormData, data: Record<PropertyKey, any>) => {
+    Object.keys(data).map(key => formData.append(key, data[key]))
+    return formData
+}
+
 export const taskApi = <T>(url: string, { url: request_url, data, ...config }: AxiosRequestConfig) =>
     request<T>({
         // url,
         url: `${url}${window.location.search.includes('debug') ? `?${request_url}` : ''}`,
         method: 'post',
         multiple: true,
-        data: {
+        data: getPrimitiveType(data) === 'formdata' ? extraFormData(data, { request_url, ...config }) : {
             request_url,
             ...config,
             ...data,
