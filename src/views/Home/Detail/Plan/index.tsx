@@ -611,7 +611,10 @@ export const TaskDetailPlan = defineComponent(
                             }
                         </div>
                     </GlobalCard>
-                    <RecordCard disabled />
+                    {
+                        [COMPONENT_TYPE.NURSING, COMPONENT_TYPE.TREATMENT].includes(detail.value?.instance?.component_uuid)
+                        && <RecordCard disabled />
+                    }
                 </>
             )
         })
