@@ -68,6 +68,7 @@ const getColumnValueText = (column: ResidentArchiveColumn) => {
 }
 
 const getColumnTags = (column: ResidentArchiveColumn) => {
+    return []
     const metadataTags = (column.metadata || [])
         .map((item) => {
             const variant = item['value.variant']
