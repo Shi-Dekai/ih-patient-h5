@@ -63,13 +63,11 @@
         }
     }
     &__recordCard {
-        &--disabled {
-            .van-uploader__upload {
-                display: none;
-            }
-            .van-cell {
-                pointer-events: none;
-            }
+        &--disabled &-tab {
+            pointer-events: none;
+        }
+        &-tab {
+            padding: $space4;
         }
         .van-tabs__nav {
             background-color: $colorMasterLight1;
@@ -80,9 +78,6 @@
         }
         .van-tab--active {
             color: $colorMaster;
-        }
-        &-tab {
-            padding: $space4;
         }
         .van-cell {
             border-radius: 10px;
