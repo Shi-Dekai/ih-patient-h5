@@ -467,7 +467,6 @@ export const TaskDetailPlan = defineComponent(
                         [COMPONENT_TYPE.NURSING, COMPONENT_TYPE.TREATMENT].includes(detail.value?.instance?.component_uuid)
                         && <RecordCard />
                     }
-                    <RecordCard />
                     <GpmBottomButton
                         // various
                         gap
