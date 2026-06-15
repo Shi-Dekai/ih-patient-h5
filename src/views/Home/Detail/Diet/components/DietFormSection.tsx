@@ -10,6 +10,7 @@ import ingredientReplace from '@src/assets/task/ingredient-replace.png'
 
 interface DietFormSectionProps {
     bem: BemFn
+    title: string
     cameraInput: Ref<HTMLInputElement | undefined>
     selectedFoods: SelectedFoodItem[]
     description: string
@@ -28,7 +29,7 @@ interface DietFormSectionProps {
 export const DietFormSection = (props: DietFormSectionProps) => (
     <section class={props.bem('dietCard')}>
         <div class={props.bem('dietHeader')}>
-            <span class={props.bem('dietTitle')}>饮食打卡</span>
+            <span class={props.bem('dietTitle')}>{props.title}</span>
             <span class={props.bem('dietSubtitle')}>建议从菜品库中选择哦，营养分析更全面</span>
         </div>
         <div class={props.bem('dietBody')}>

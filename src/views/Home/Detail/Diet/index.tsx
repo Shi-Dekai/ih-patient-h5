@@ -195,6 +195,7 @@ export const TaskDetailDiet = defineComponent(
         const runtimeFoodOptions = computed(() => normalizeFoodOptions(detail.value?.instance?.runtime_params || {}))
         const foodOptions = computed(() => state.ingredientOptions.length ? state.ingredientOptions : runtimeFoodOptions.value)
         const displayMeasureTime = computed(() => state.formData.measureTime.slice(0, 5))
+        const dietTitle = computed(() => `${routeQuery.meal_label || '饮食'}打卡`)
         const previewImages = computed(() => state.imageList.map(item => `${item.url || item.content || ''}`).filter(Boolean))
         const canAddImage = computed(() => state.imageList.length < 4)
         const filteredFoodOptions = computed(() => {
@@ -535,6 +536,7 @@ export const TaskDetailDiet = defineComponent(
                                         <RecommendSection bem={bem} foods={recommendFoods.value} onViewDetail={handleOpenRecommendDetail} />
                                         <DietFormSection
                                             bem={bem}
+                                            title={dietTitle.value}
                                             cameraInput={cameraInput}
                                             selectedFoods={state.formData.selectedFoods}
                                             description={state.formData.description}
