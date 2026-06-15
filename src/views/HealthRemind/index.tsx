@@ -43,8 +43,8 @@ export default defineComponent(
                                     <GpmDataList
                                         request={getHealthyRemindList}
                                         requestParams={{
-                                            passthrough: storeApp.diseaseParams,
-                                            template_id: v === '待办任务'
+                                            'passthrough[msg_tag]': JSON.stringify(storeApp.diseaseParams),
+                                            'template_id': v === '待办任务'
                                                 ? [
                                                         '44c1e72c6e094639b946a3c3aceaf777',
                                                         '942335cec51b452b817c362da0f1f532',
