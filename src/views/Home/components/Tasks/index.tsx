@@ -33,7 +33,7 @@ export const Tasks = defineComponent(
         const weekDays = ref(getCurrentWeekDates())
         const pageKey = ref(0)
         const showManageApplicationEmpty = computed(() => specialServicesVisible && storeUser.manageInfo.plan_status === 0)
-        const hasPendingManageApplication = ref(false)
+        const hasManageApplicationRecord = ref<boolean>()
 
         const taskCount = ref<Partial<Record<keyof typeof TASK_STATUS.label, string>>>({})
         const taskCountGet = async () => {
@@ -56,20 +56,19 @@ export const Tasks = defineComponent(
             pageKey.value += 1
             taskCountGet()
         }
-        const pendingManageApplicationGet = async () => {
+        const manageApplicationRecordGet = async () => {
             if (!showManageApplicationEmpty.value || !storeUser.token) {
-                hasPendingManageApplication.value = false
+                hasManageApplicationRecord.value = undefined
                 return
             }
 
             const res = await manageApplyRecordGet({
-                apply_status: 0,
                 page_number: 1,
                 page_size: 1,
                 c_user_id: storeUser.user.account_id,
                 name: storeUser.user.real_name,
             })
-            hasPendingManageApplication.value = !!res?.data?.results?.length
+            hasManageApplicationRecord.value = !!res?.data?.results?.length
         }
         const showDatePicker = () => {
             const _close = showPopupCustom({
@@ -96,9 +95,9 @@ export const Tasks = defineComponent(
         useMountedOrActivated(() => {
             taskCountGet()
             taskStatusGet()
-            pendingManageApplicationGet()
+            manageApplicationRecordGet()
         })
-        watch(showManageApplicationEmpty, pendingManageApplicationGet)
+        watch(showManageApplicationEmpty, manageApplicationRecordGet)
 
         return () => (
             <div class={bem()}>
@@ -127,14 +126,16 @@ export const Tasks = defineComponent(
                                 <div class={bem('manageEmpty')}>
                                     <img class={bem('manageEmpty-image')} src={notFormulated} alt="" />
                                     <p class={bem('manageEmpty-title')}>您当前没有正在进行中的方案哦～</p>
-                                    <GpmButton
-                                        class={bem('manageEmpty-button')}
-                                        type="primary"
-                                        round
-                                        onClick={() => router.push(hasPendingManageApplication.value ? { name: 'HomeManageApplication', query: { tab: 'records' } } : { name: 'HomeManageApplication' })}
-                                    >
-                                        {hasPendingManageApplication.value ? '申请待审核' : '我要申请管理'}
-                                    </GpmButton>
+                                    {hasManageApplicationRecord.value === false && (
+                                        <GpmButton
+                                            class={bem('manageEmpty-button')}
+                                            type="primary"
+                                            round
+                                            onClick={() => router.push({ name: 'HomeManageApplication' })}
+                                        >
+                                            我要申请管理
+                                        </GpmButton>
+                                    )}
                                 </div>
                             )
                         : (
