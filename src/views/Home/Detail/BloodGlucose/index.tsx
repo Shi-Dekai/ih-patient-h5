@@ -1,4 +1,5 @@
 import type { GpmUploaderFileListItem } from '@src/components/UI'
+import type { RecognizeUploadItem } from '@src/views/Home/Detail/shared/utils/aiRecognize.ts'
 import { GpmListSelect } from '@gupo-mobile/ui'
 import { GpmLoading, GpmPicker, GpmPopup } from '@src/components/UI'
 import { router } from '@src/router'
@@ -6,14 +7,15 @@ import { showImagePreview } from '@src/utils'
 import { createNamespace } from '@src/utils/create.ts'
 import { showDialog } from '@src/utils/dialog.ts'
 import { dayjs } from '@src/utils/time.ts'
-import { showToast } from '@src/utils/toast.ts'
+import { showFailToast, showToast } from '@src/utils/toast.ts'
 import { EditContent } from '@src/views/Home/Detail/BloodGlucose/components/EditContent.tsx'
 import { RecordedContent } from '@src/views/Home/Detail/BloodGlucose/components/RecordedContent.tsx'
 import { TimePickerPopup } from '@src/views/Home/Detail/BloodGlucose/components/TimePickerPopup.tsx'
 import { BLOOD_GLUCOSE_TYPE_OPTIONS, DESCRIPTION_TEXT, RANGE_PRESET_OPTIONS } from '@src/views/Home/Detail/BloodGlucose/constants.ts'
-import { createMockRecognizeResult, formatTimeValues, getBloodGlucoseAlertState, getCurrentTimeValues, parseTimeValues } from '@src/views/Home/Detail/BloodGlucose/utils.ts'
+import { formatTimeValues, getBloodGlucoseAlertState, getCurrentTimeValues, parseTimeValues } from '@src/views/Home/Detail/BloodGlucose/utils.ts'
 import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
 import { SingleValueEditPopup } from '@src/views/Home/Detail/shared/components/SingleValueEditPopup.tsx'
+import { getRecognizeUploadFile, pickRecognizeValue, recognizePunchImage } from '@src/views/Home/Detail/shared/utils/aiRecognize.ts'
 import { getReviewGuideText, hasReviewFeedbackContent } from '@src/views/Home/Detail/shared/utils/review.ts'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
 import { IconCustom } from 'gupo-icons-vue3'
@@ -29,6 +31,8 @@ const [name, bem] = createNamespace('TaskDetailBloodGlucose')
 
 const componentProps = {} as const
 const DEFAULT_TYPE_VALUE = 'all'
+const RECOGNIZE_FUNC = '血糖拍照打卡识别'
+const RECOGNIZE_TEXT = '请识别图片中的血糖仪或血糖记录结果，只返回JSON字符串，不要返回解释、Markdown或单位。JSON字段固定为：{"blood_glucose":"血糖数值","bg_value":"血糖数值"}。无法识别返回空字符串，数值只保留数字和小数点，单位为mmol/L。'
 
 const normalizeTypeValues = (values?: Array<string | number>) => {
     const current = Array.isArray(values) ? values.map(value => `${value}`) : []
@@ -145,10 +149,23 @@ export const TaskDetailBloodGlucose = defineComponent(
             state.imageList = files.slice(-1)
         }
 
-        const handleImageRecognize = () => {
-            const result = createMockRecognizeResult()
-            state.formData.blood_glucose = result.blood_glucose
-            showToast({ message: '已模拟识别血糖结果' })
+        const handleImageRecognize = async (uploadItem?: RecognizeUploadItem) => {
+            const result = await recognizePunchImage({
+                file: getRecognizeUploadFile(uploadItem, state.imageList),
+                func: RECOGNIZE_FUNC,
+                text: RECOGNIZE_TEXT,
+            })
+            if (!result)
+                return
+
+            const bloodGlucose = pickRecognizeValue(result, ['blood_glucose', 'bg_value', 'glucose'])
+            if (!bloodGlucose) {
+                showFailToast({ message: '未识别到血糖结果，请手动填写' })
+                return
+            }
+
+            state.formData.blood_glucose = bloodGlucose
+            showToast({ message: '已识别血糖结果' })
         }
 
         const handleDeleteImage = () => {

@@ -1,4 +1,5 @@
 import type { GpmUploaderFileListItem } from '@src/components/UI'
+import type { RecognizeUploadItem } from '@src/views/Home/Detail/shared/utils/aiRecognize.ts'
 import { createNamespace } from '@src/utils/create.ts'
 import { DoubleMetricSummaryCard } from '@src/views/Home/Detail/shared/components/DoubleMetricSummaryCard.tsx'
 import { ImagePunchSection } from '@src/views/Home/Detail/shared/components/ImagePunchSection.tsx'
@@ -12,7 +13,7 @@ interface EditContentProps {
     diastolicPressure: string
     descriptionText: string
     onImageChange: (files: GpmUploaderFileListItem[]) => void
-    onImageRecognize: () => void
+    onImageRecognize: (file?: RecognizeUploadItem) => void
     onPreviewImage: () => void
     onDeleteImage: () => void
     onOpenEditPopup: () => void

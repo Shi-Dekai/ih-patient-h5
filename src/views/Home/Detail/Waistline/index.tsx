@@ -1,19 +1,21 @@
 import type { GpmUploaderFileListItem } from '@src/components/UI'
+import type { RecognizeUploadItem } from '@src/views/Home/Detail/shared/utils/aiRecognize.ts'
 import { GpmLoading, GpmPicker, GpmPopup } from '@src/components/UI'
 import { router } from '@src/router'
 import { showImagePreview } from '@src/utils'
 import { createNamespace } from '@src/utils/create.ts'
 import { showDialog } from '@src/utils/dialog.ts'
 import { dayjs } from '@src/utils/time.ts'
-import { showToast } from '@src/utils/toast.ts'
+import { showFailToast, showToast } from '@src/utils/toast.ts'
 import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
 import { SingleValueEditPopup } from '@src/views/Home/Detail/shared/components/SingleValueEditPopup.tsx'
+import { getRecognizeUploadFile, pickRecognizeValue, recognizePunchImage } from '@src/views/Home/Detail/shared/utils/aiRecognize.ts'
 import { getReviewGuideText, hasReviewFeedbackContent } from '@src/views/Home/Detail/shared/utils/review.ts'
 import { EditContent } from '@src/views/Home/Detail/Waistline/components/EditContent.tsx'
 import { RecordedContent } from '@src/views/Home/Detail/Waistline/components/RecordedContent.tsx'
 import { TimePickerPopup } from '@src/views/Home/Detail/Waistline/components/TimePickerPopup.tsx'
 import { DESCRIPTION_TEXT, RANGE_PRESET_OPTIONS, RECORD_TITLE, TREND_TITLE } from '@src/views/Home/Detail/Waistline/constants.ts'
-import { createMockRecognizeResult, formatTimeValues, getCurrentTimeValues, parseTimeValues } from '@src/views/Home/Detail/Waistline/utils.ts'
+import { formatTimeValues, getCurrentTimeValues, parseTimeValues } from '@src/views/Home/Detail/Waistline/utils.ts'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
 import { IconCustom } from 'gupo-icons-vue3'
 import { computed, defineComponent, onMounted, reactive, ref } from 'vue'
@@ -27,6 +29,8 @@ interface WaistlineResultData {
 const [name, bem] = createNamespace('TaskDetailWaistline')
 
 const componentProps = {} as const
+const RECOGNIZE_FUNC = '腰围拍照打卡识别'
+const RECOGNIZE_TEXT = '请识别图片中的腰围测量结果，只返回JSON字符串，不要返回解释、Markdown或单位。JSON字段固定为：{"waistline_value":"腰围数值","value":"腰围数值"}。无法识别返回空字符串，数值只保留数字和小数点，单位为cm。'
 
 const normalizeResultData = (resultData?: WaistlineResultData | null) => ({
     waistline_value: `${resultData?.value ?? ''}`.trim(),
@@ -113,10 +117,23 @@ export const TaskDetailWaistline = defineComponent(
             state.imageList = files.slice(-1)
         }
 
-        const handleImageRecognize = () => {
-            const result = createMockRecognizeResult()
-            state.formData.waistline_value = result.waistline_value
-            showToast({ message: '已模拟识别腰围结果' })
+        const handleImageRecognize = async (uploadItem?: RecognizeUploadItem) => {
+            const result = await recognizePunchImage({
+                file: getRecognizeUploadFile(uploadItem, state.imageList),
+                func: RECOGNIZE_FUNC,
+                text: RECOGNIZE_TEXT,
+            })
+            if (!result)
+                return
+
+            const waistline = pickRecognizeValue(result, ['waistline_value', 'value', 'waistline'])
+            if (!waistline) {
+                showFailToast({ message: '未识别到腰围结果，请手动填写' })
+                return
+            }
+
+            state.formData.waistline_value = waistline
+            showToast({ message: '已识别腰围结果' })
         }
 
         const handleDeleteImage = () => {

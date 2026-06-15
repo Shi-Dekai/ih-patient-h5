@@ -1,18 +1,18 @@
 import type { GpmUploaderFileListItem } from '@src/components/UI'
 import type { PickerDateValue } from '@src/views/Home/Detail/BloodPressure/utils.ts'
+import type { RecognizeUploadItem } from '@src/views/Home/Detail/shared/utils/aiRecognize.ts'
 import { GpmDatePicker, GpmLoading, GpmPickerGroup, GpmPopup } from '@src/components/UI'
 import { router } from '@src/router'
 import { showImagePreview } from '@src/utils'
 import { createNamespace } from '@src/utils/create.ts'
 import { showDialog } from '@src/utils/dialog.ts'
 import { dayjs } from '@src/utils/time.ts'
-import { showToast } from '@src/utils/toast.ts'
+import { showFailToast, showToast } from '@src/utils/toast.ts'
 import { EditContent } from '@src/views/Home/Detail/BloodPressure/components/EditContent.tsx'
 import { RecordedContent } from '@src/views/Home/Detail/BloodPressure/components/RecordedContent.tsx'
 import { TimePickerPopup } from '@src/views/Home/Detail/BloodPressure/components/TimePickerPopup.tsx'
 import { DESCRIPTION_TEXT } from '@src/views/Home/Detail/BloodPressure/constants.ts'
 import {
-    createMockRecognizeResult,
     createPickerValue,
     formatPickerValue,
     formatTimeValues,
@@ -22,6 +22,7 @@ import {
 } from '@src/views/Home/Detail/BloodPressure/utils.ts'
 import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
 import { BloodPressureEditPopup } from '@src/views/Home/Detail/shared/components/BloodPressureEditPopup.tsx'
+import { getRecognizeUploadFile, normalizeRecognizeValue, pickRecognizeValue, recognizePunchImage } from '@src/views/Home/Detail/shared/utils/aiRecognize.ts'
 import { getReviewGuideText, hasReviewFeedbackContent } from '@src/views/Home/Detail/shared/utils/review.ts'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
 import { IconCustom } from 'gupo-icons-vue3'
@@ -38,6 +39,8 @@ interface BloodPressureResultData {
 const [name, bem] = createNamespace('TaskDetailBloodPressure')
 
 const componentProps = {} as const
+const RECOGNIZE_FUNC = '血压拍照打卡识别'
+const RECOGNIZE_TEXT = '请识别图片中的电子血压计或血压记录结果，只返回JSON字符串，不要返回解释、Markdown或单位。JSON字段固定为：{"systolic_pressure":"收缩压数值","diastolic_pressure":"舒张压数值","bp_value":"收缩压/舒张压"}。无法识别的字段返回空字符串，数值只保留数字和小数点，单位为mmHg。'
 
 const normalizeResultData = (resultData?: BloodPressureResultData | null) => {
     const [systolicFromValue = '', diastolicFromValue = ''] = `${resultData?.bp_value || ''}`.split('/')
@@ -144,11 +147,26 @@ export const TaskDetailBloodPressure = defineComponent(
             state.imageList = files.slice(-1)
         }
 
-        const handleImageRecognize = () => {
-            const result = createMockRecognizeResult()
-            state.formData.systolic_pressure = result.systolic_pressure
-            state.formData.diastolic_pressure = result.diastolic_pressure
-            showToast({ message: '已模拟识别血压结果' })
+        const handleImageRecognize = async (uploadItem?: RecognizeUploadItem) => {
+            const result = await recognizePunchImage({
+                file: getRecognizeUploadFile(uploadItem, state.imageList),
+                func: RECOGNIZE_FUNC,
+                text: RECOGNIZE_TEXT,
+            })
+            if (!result)
+                return
+
+            const [bpSystolic = '', bpDiastolic = ''] = `${result.bp_value || ''}`.split('/')
+            const systolicPressure = pickRecognizeValue(result, ['systolic_pressure', 'systolic_value', 'systolic', 'high_pressure']) || normalizeRecognizeValue(bpSystolic)
+            const diastolicPressure = pickRecognizeValue(result, ['diastolic_pressure', 'diastolic_value', 'diastolic', 'low_pressure']) || normalizeRecognizeValue(bpDiastolic)
+            if (!systolicPressure && !diastolicPressure) {
+                showFailToast({ message: '未识别到血压结果，请手动填写' })
+                return
+            }
+
+            state.formData.systolic_pressure = systolicPressure
+            state.formData.diastolic_pressure = diastolicPressure
+            showToast({ message: '已识别血压结果' })
         }
 
         const handleDeleteImage = () => {

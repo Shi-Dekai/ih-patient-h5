@@ -194,3 +194,10 @@ export const manageApplySubmit = (data: any) =>
         method: 'post',
         data,
     })
+
+export const taskManagerChatSend = (data: any) =>
+    taskCenterApi<any>({
+        url: '/taskManager/chat/send',
+        method: 'post',
+        data,
+    })

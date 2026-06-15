@@ -1,4 +1,5 @@
 import type { GpmUploaderFileListItem } from '@src/components/UI'
+import type { RecognizeUploadItem } from '@src/views/Home/Detail/shared/utils/aiRecognize.ts'
 import imageCamera from '@src/assets/home/blood-camera.png'
 import imagePhotograph from '@src/assets/home/blood-photograph.png'
 import { GpmUploader } from '@src/components/UI'
@@ -9,7 +10,7 @@ interface ImagePunchSectionProps {
     currentImage: string
     imageAlt: string
     onImageChange: (files: GpmUploaderFileListItem[]) => void
-    onImageRecognize: () => void
+    onImageRecognize: (file?: RecognizeUploadItem) => void
     onPreviewImage: () => void
     onDeleteImage: () => void
 }

@@ -1,13 +1,15 @@
 import type { GpmUploaderFileListItem } from '@src/components/UI'
+import type { RecognizeUploadItem } from '@src/views/Home/Detail/shared/utils/aiRecognize.ts'
 import { GpmLoading, GpmPicker, GpmPopup } from '@src/components/UI'
 import { router } from '@src/router'
 import { showImagePreview } from '@src/utils'
 import { createNamespace } from '@src/utils/create.ts'
 import { showDialog } from '@src/utils/dialog.ts'
 import { dayjs } from '@src/utils/time.ts'
-import { showToast } from '@src/utils/toast.ts'
+import { showFailToast, showToast } from '@src/utils/toast.ts'
 import { confirmPlanDetail, getPlanDetail } from '@src/views/Home/Detail/Plan/server.ts'
 import { SingleValueEditPopup } from '@src/views/Home/Detail/shared/components/SingleValueEditPopup.tsx'
+import { getRecognizeUploadFile, normalizeRecognizeValue, pickRecognizeValue, recognizePunchImage } from '@src/views/Home/Detail/shared/utils/aiRecognize.ts'
 import { getReviewGuideText, hasReviewFeedbackContent } from '@src/views/Home/Detail/shared/utils/review.ts'
 import { TASK_STATUS } from '@src/views/Home/dict.ts'
 import { IconCustom } from 'gupo-icons-vue3'
@@ -24,7 +26,7 @@ import {
     WEIGHT_RECORD_TITLE,
     WEIGHT_TREND_TITLE,
 } from './constants.ts'
-import { createMockRecognizeResult, formatTimeValues, getCurrentTimeValues, parseTimeValues } from './utils.ts'
+import { formatTimeValues, getCurrentTimeValues, parseTimeValues } from './utils.ts'
 import './styles.scss'
 
 interface WeightResultData {
@@ -38,6 +40,8 @@ type EditField = 'weight' | 'bodyFat'
 const [name, bem] = createNamespace('TaskDetailWeight')
 
 const componentProps = {} as const
+const RECOGNIZE_FUNC = '体重体脂拍照打卡识别'
+const RECOGNIZE_TEXT = '请识别图片中的体重体脂测量结果，只返回JSON字符串，不要返回解释、Markdown或单位。JSON字段固定为：{"weight_value":"体重数值","fat_rate_value":"体脂率数值","weight_fat_rate_value":"体重/体脂率"}。无法识别的字段返回空字符串，数值只保留数字和小数点，体重单位为kg，体脂率单位为%。'
 
 const normalizeResultData = (resultData?: WeightResultData | null) => ({
     weight_value: `${resultData?.weight_value ?? ''}`.trim(),
@@ -144,11 +148,26 @@ export const TaskDetailWeight = defineComponent(
             state.imageList = files.slice(-1)
         }
 
-        const handleImageRecognize = () => {
-            const result = createMockRecognizeResult()
-            state.formData.weight_value = result.weight_value
-            state.formData.fat_rate_value = result.fat_rate_value
-            showToast({ message: '已模拟识别体重体脂结果' })
+        const handleImageRecognize = async (uploadItem?: RecognizeUploadItem) => {
+            const result = await recognizePunchImage({
+                file: getRecognizeUploadFile(uploadItem, state.imageList),
+                func: RECOGNIZE_FUNC,
+                text: RECOGNIZE_TEXT,
+            })
+            if (!result)
+                return
+
+            const [combinedWeight = '', combinedBodyFat = ''] = `${result.weight_fat_rate_value || ''}`.split('/')
+            const weightValue = pickRecognizeValue(result, ['weight_value', 'weight']) || normalizeRecognizeValue(combinedWeight)
+            const bodyFatValue = pickRecognizeValue(result, ['fat_rate_value', 'bfp', 'body_fat', 'bodyFat']) || normalizeRecognizeValue(combinedBodyFat)
+            if (!weightValue && !bodyFatValue) {
+                showFailToast({ message: '未识别到体重体脂结果，请手动填写' })
+                return
+            }
+
+            state.formData.weight_value = weightValue
+            state.formData.fat_rate_value = bodyFatValue
+            showToast({ message: '已识别体重体脂结果' })
         }
 
         const handleDeleteImage = () => {
