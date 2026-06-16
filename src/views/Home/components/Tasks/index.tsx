@@ -25,6 +25,13 @@ const componentProps = {
 type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
 
 const specialServicesVisible = import.meta.env.VITE_HOME_SPECIAL_SERVICES_VISIBLE === 'true'
+const MANAGE_APPLICATION_STATUS = {
+    PENDING: 0,
+} as const
+
+interface ManageApplicationRecord {
+    apply_status?: number | string
+}
 
 export const Tasks = defineComponent(
     (props: ComponentProps) => {
@@ -33,7 +40,16 @@ export const Tasks = defineComponent(
         const weekDays = ref(getCurrentWeekDates())
         const pageKey = ref(0)
         const showManageApplicationEmpty = computed(() => specialServicesVisible && storeUser.manageInfo.plan_status === 0)
-        const hasManageApplicationRecord = ref<boolean>()
+        const latestManageApplicationStatus = ref<number | null>()
+        const manageApplicationButtonText = computed(() => {
+            if (latestManageApplicationStatus.value === undefined)
+                return ''
+            if (latestManageApplicationStatus.value === null)
+                return '我要申请管理'
+            if (latestManageApplicationStatus.value === MANAGE_APPLICATION_STATUS.PENDING)
+                return '申请待审核'
+            return ''
+        })
 
         const taskCount = ref<Partial<Record<keyof typeof TASK_STATUS.label, string>>>({})
         const taskCountGet = async () => {
@@ -58,7 +74,7 @@ export const Tasks = defineComponent(
         }
         const manageApplicationRecordGet = async () => {
             if (!showManageApplicationEmpty.value || !storeUser.token) {
-                hasManageApplicationRecord.value = undefined
+                latestManageApplicationStatus.value = undefined
                 return
             }
 
@@ -68,7 +84,8 @@ export const Tasks = defineComponent(
                 c_user_id: storeUser.user.account_id,
                 name: storeUser.user.real_name,
             })
-            hasManageApplicationRecord.value = !!res?.data?.results?.length
+            const latestRecord = res?.data?.results?.[0] as ManageApplicationRecord | undefined
+            latestManageApplicationStatus.value = latestRecord ? Number(latestRecord.apply_status) : null
         }
         const showDatePicker = () => {
             const _close = showPopupCustom({
@@ -126,14 +143,14 @@ export const Tasks = defineComponent(
                                 <div class={bem('manageEmpty')}>
                                     <img class={bem('manageEmpty-image')} src={notFormulated} alt="" />
                                     <p class={bem('manageEmpty-title')}>您当前没有正在进行中的方案哦～</p>
-                                    {hasManageApplicationRecord.value === false && (
+                                    {!!manageApplicationButtonText.value && (
                                         <GpmButton
                                             class={bem('manageEmpty-button')}
                                             type="primary"
                                             round
                                             onClick={() => router.push({ name: 'HomeManageApplication' })}
                                         >
-                                            我要申请管理
+                                            {manageApplicationButtonText.value}
                                         </GpmButton>
                                     )}
                                 </div>
