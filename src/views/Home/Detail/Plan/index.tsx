@@ -224,7 +224,7 @@ export const TaskDetailPlan = defineComponent(
             return () => (
                 <GlobalCard pure class={bem('recordCard', { disabled: props.disabled })}>
                     <GpmTabs shrink>
-                        <GpmTab title="图片上传">
+                        <GpmTab title="治疗说明">
                             <div class={bem('recordCard-tab')}>
                                 <GpmUploader v-model={formData.FILES} multiple />
                             </div>
