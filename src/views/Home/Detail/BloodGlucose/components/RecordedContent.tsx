@@ -58,7 +58,6 @@ export const RecordedContent = (props: RecordedContentProps) => (
             names={props.chartNames}
             types={props.chartTypes}
             requestParams={props.requestParams}
-            stackedActions
             actions={[
                 { text: props.dateRangeText, onClick: props.onOpenRangePicker },
                 { text: props.typeFilterText, onClick: props.onOpenTypePicker },

@@ -36,7 +36,6 @@ export const RecordedContent = (props: RecordedContentProps) => (
             names={['腰围']}
             types={['waist_arr_waist']}
             requestParams={props.requestParams}
-            stackedActions
             actions={[{ text: props.dateRangeText, onClick: props.onOpenRangePicker }]}
         />
         {

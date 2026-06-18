@@ -15,20 +15,19 @@ interface TrendChartCardProps {
     types: string[]
     requestParams: Record<string, any>
     actions: TrendAction[]
-    stackedActions?: boolean
 }
 
 export const TrendChartCard = (props: TrendChartCardProps) => (
     <div class={props.bem('chartCard')}>
-        <div class={props.bem('chartHeader', props.stackedActions ? { stack: true } : undefined)}>
+        <div class={props.bem('chartHeader')}>
             <div class={props.bem('chartTitle')}>
                 <span>{props.title}</span>
                 <small>{props.unit}</small>
             </div>
-            <div class={props.stackedActions ? props.bem('chartActions') : undefined}>
+            <div class={props.bem('chartActions')}>
                 {
                     props.actions.map(action => (
-                        <button class={props.bem(props.stackedActions ? 'filterButton' : 'rangeButton')} type="button" onClick={action.onClick}>
+                        <button class={props.bem('rangeButton')} type="button" onClick={action.onClick}>
                             <span>{action.text}</span>
                             <span class={props.bem('rangeButtonArrow')} />
                         </button>

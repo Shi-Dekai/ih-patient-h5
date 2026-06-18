@@ -27,8 +27,8 @@ export const RecordedContent = (props: RecordedContentProps) => (
     <>
         <SingleMetricSummaryCard bem={bem} title={props.weightRecordTitle} descriptionText={props.weightDescriptionText} value={props.weight} unit="kg" />
         <SingleMetricSummaryCard bem={bem} title={props.bodyFatRecordTitle} descriptionText={props.bodyFatDescriptionText} value={props.bodyFat} unit="%" />
-        <TrendChartCard bem={bem} title={props.weightTrendTitle} unit="kg" group="体重" names={['体重']} types={['weight_arr_weight']} requestParams={props.requestParams} stackedActions actions={[{ text: props.dateRangeText, onClick: props.onOpenRangePicker }]} />
-        <TrendChartCard bem={bem} title={props.bodyFatTrendTitle} unit="%" group="体重" names={['体脂率']} types={['bfr_sgn_rcd_bfr']} requestParams={props.requestParams} stackedActions actions={[{ text: props.dateRangeText, onClick: props.onOpenRangePicker }]} />
+        <TrendChartCard bem={bem} title={props.weightTrendTitle} unit="kg" group="体重" names={['体重']} types={['weight_arr_weight']} requestParams={props.requestParams} actions={[{ text: props.dateRangeText, onClick: props.onOpenRangePicker }]} />
+        <TrendChartCard bem={bem} title={props.bodyFatTrendTitle} unit="%" group="体重" names={['体脂率']} types={['bfr_sgn_rcd_bfr']} requestParams={props.requestParams} actions={[{ text: props.dateRangeText, onClick: props.onOpenRangePicker }]} />
         {props.showGuide ? <GuideCard bem={bem} guideTimeText={props.guideTimeText} guideAuthor={props.guideAuthor} guideText={props.guideText} /> : null}
     </>
 )
