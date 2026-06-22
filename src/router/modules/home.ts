@@ -14,6 +14,7 @@ export default [
     { path: '/taskDetail/exercise', name: 'TaskDetailExercise', meta: { title: '运动打卡' }, component: () => import('@src/views/Home/Detail/Exercise') },
     { path: '/taskDetail/waistline', name: 'TaskDetailWaistline', meta: { title: '腰围打卡' }, component: () => import('@src/views/Home/Detail/Waistline') },
     { path: '/taskDetail/weight', name: 'TaskDetailWeight', meta: { title: '体重体脂打卡' }, component: () => import('@src/views/Home/Detail/Weight') },
+    { path: '/taskDetail/pulseOximetry', name: 'TaskDetailPulseOximetry', meta: { title: '脉搏血氧饱和度监测' }, component: () => import('@src/views/Home/Detail/PulseOximetry') },
     { path: '/taskDetail/plan', name: 'TaskDetailPlan', meta: { title: '复查计划' }, component: () => import('@src/views/Home/Detail/Plan') },
     { path: '/healthProfile', name: 'HealthProfile', meta: { title: '健康画像' }, component: () => import('@src/views/HealthProfile') },
     { path: '/questionnaire', name: 'Questionnaire', meta: { title: '问卷' }, component: () => import('@src/views/Home/Detail/Questionnaire/utils') },

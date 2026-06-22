@@ -20,6 +20,7 @@ const componentProps = {
     data: Array as PropType<IndicatorTrendItem[][]>,
     requestParams: Object as PropType<Record<string, any>>,
     request: Function as PropType<(params: Record<string, any>) => Promise<any>>,
+    onDataChange: Function as PropType<(data: IndicatorTrendItem[][]) => void>,
     hideLegend: Boolean,
     dateFormat: {
         type: String,
@@ -160,6 +161,14 @@ export const IndicatorTrendsChart = defineComponent(
             () => [props.data, props.request, props.requestParams, types.value],
             () => {
                 fetchChartData()
+            },
+            { deep: true, immediate: true },
+        )
+
+        watch(
+            chartData,
+            (data) => {
+                props.onDataChange?.(data)
             },
             { deep: true, immediate: true },
         )
