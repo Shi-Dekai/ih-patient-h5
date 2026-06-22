@@ -12,6 +12,7 @@ export const diseaseOptions = [
     { name: '转诊-延安', code: 'YANAN', sceneCode: 'REFERRAL' },
     { name: '肾病-淳安', code: 'CKD', sceneCode: 'SLOW_CKD' },
     { name: '慢病-演示', code: 'CHRONIC', sceneCode: 'CHRONIC_ALL' },
+    { name: '慢阻肺-演示', code: 'COPD', sceneCode: 'SLOW_COPD' },
 ] as const
 
 export type DiseaseOption = (typeof diseaseOptions)[number]
