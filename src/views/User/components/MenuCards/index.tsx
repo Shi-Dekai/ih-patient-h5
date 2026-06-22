@@ -41,6 +41,7 @@ export const UserMenuCards = defineComponent(
                         key: 'server',
                         list: [
                             { icon: '1', title: '疾病风险评估', to: { name: 'DiseaseRiskAssessment', query: { cancerCenter: 1 } } },
+                            { icon: '2', title: '转诊记录', to: { name: 'TransferRecord' } },
                         ],
                     },
                     // {
