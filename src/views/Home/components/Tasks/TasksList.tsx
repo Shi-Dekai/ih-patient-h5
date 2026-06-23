@@ -37,12 +37,6 @@ export const TasksList = defineComponent(
             status: item.status,
             ...(extractMealLabel(item.remark) ? { meal_label: extractMealLabel(item.remark) } : {}),
         })
-        const isPulseOximetryTask = (bizComId?: string) => bizComId === COMPONENT_TYPE.SPO || bizComId?.includes('spo') || bizComId?.includes('blood-oxygen')
-        const isImtTask = (bizComId?: string, taskName?: string) =>
-            bizComId === COMPONENT_TYPE.IMT
-            || /(?:^|[-:])imt(?:$|[-:])|(?:inspiratory|respiratory)-muscle/i.test(bizComId || '')
-            || /IMT呼吸肌训练/i.test(taskName || '')
-
         const filters = [{ label: '全部', value: '' }].concat(Object.keys(COMPONENT_TYPE.label).map(key => ({ label: COMPONENT_TYPE.label[key], value: key }))).filter(v => ![COMPONENT_TYPE.FLOW_CONTRACT, COMPONENT_TYPE.FLOW_ARCHIVE, COMPONENT_TYPE.MONITOR_ARCHIVE].includes(v.value))
         const activeFilter = ref(filters[0].value)
 
@@ -145,13 +139,15 @@ export const TasksList = defineComponent(
                                                                         }
                                                                     } else if (item.biz_com_id === COMPONENT_TYPE.EXERCISE) {
                                                                         router.push({ name: 'TaskDetailExercise', query })
-                                                                    } else if (isImtTask(item.biz_com_id, item.task_name)) {
+                                                                    } else if (item.biz_com_id === COMPONENT_TYPE.IMT) {
                                                                         router.push({ name: 'TaskDetailImt', query })
+                                                                    } else if (item.biz_com_id === COMPONENT_TYPE.OPEP) {
+                                                                        router.push({ name: 'TaskDetailOpep', query })
                                                                     } else if (item.biz_com_id === COMPONENT_TYPE.WAISTLINE) {
                                                                         router.push({ name: 'TaskDetailWaistline', query })
                                                                     } else if (item.biz_com_id === COMPONENT_TYPE.WEIGHT) {
                                                                         router.push({ name: 'TaskDetailWeight', query })
-                                                                    } else if (isPulseOximetryTask(item.biz_com_id)) {
+                                                                    } else if (item.biz_com_id === COMPONENT_TYPE.SPO) {
                                                                         router.push({ name: 'TaskDetailPulseOximetry', query: { ...query, task_name: item.task_name, remark: item.remark } })
                                                                     } else if (item.biz_com_id?.includes('task:questionnaire')) {
                                                                         router.push({ name: 'TaskDetailQuestionnaire', query })
