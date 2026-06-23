@@ -1,4 +1,3 @@
-import type { ExtractPublicPropTypes } from 'vue'
 import { GlobalCard } from '@src/components/GlobalCard'
 import { router } from '@src/router'
 import { getPartsParams } from '@src/utils'
@@ -9,12 +8,8 @@ import './styles.scss'
 
 const [name, bem] = createNamespace('UserMenuCards')
 
-const componentProps = {} as const
-
-type ComponentProps = ExtractPublicPropTypes<typeof componentProps>
-
 export const UserMenuCards = defineComponent(
-    (props: ComponentProps) => {
+    () => {
         return () => (
             <div class={bem()}>
                 {[
@@ -42,6 +37,7 @@ export const UserMenuCards = defineComponent(
                         list: [
                             { icon: '1', title: '疾病风险评估', to: { name: 'DiseaseRiskAssessment', query: { cancerCenter: 1 } } },
                             { icon: '2', title: '转诊记录', to: { name: 'TransferRecord' } },
+                            { icon: '3', title: '急性加重史', to: { name: 'AcuteExacerbation' } },
                         ],
                     },
                     // {
@@ -67,5 +63,5 @@ export const UserMenuCards = defineComponent(
             </div>
         )
     },
-    { name, props: componentProps },
+    { name },
 )
