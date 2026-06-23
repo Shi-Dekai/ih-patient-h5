@@ -58,6 +58,13 @@ export const IndicatorTrendsChart = defineComponent(
             return props.name ? [props.name] : []
         })
 
+        // TSX callers may recreate equivalent arrays and objects on each render.
+        // Compare request inputs by content so unrelated renders do not refetch.
+        const requestSignature = computed(() => JSON.stringify({
+            requestParams: props.requestParams || {},
+            types: types.value,
+        }))
+
         const chartData = computed(() => props.data || list.value || [])
         const isEmpty = computed(() => chartData.value.every(item => !item?.length))
 
@@ -158,11 +165,11 @@ export const IndicatorTrendsChart = defineComponent(
         }
 
         watch(
-            () => [props.data, props.request, props.requestParams, types.value],
+            [() => props.data, () => props.request, requestSignature],
             () => {
                 fetchChartData()
             },
-            { deep: true, immediate: true },
+            { immediate: true },
         )
 
         watch(
