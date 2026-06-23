@@ -12,6 +12,7 @@ export default [
     { path: '/taskDetail/diet/detail', name: 'TaskDetailDietDetail', meta: { title: '饮食打卡详情' }, component: () => import('@src/views/Home/Detail/DietDetail') },
     { path: '/taskDetail/diet/recommend', name: 'TaskDetailDietRecommend', meta: { title: '推荐食材' }, component: () => import('@src/views/Home/Detail/DietRecommend') },
     { path: '/taskDetail/exercise', name: 'TaskDetailExercise', meta: { title: '运动打卡' }, component: () => import('@src/views/Home/Detail/Exercise') },
+    { path: '/taskDetail/imt', name: 'TaskDetailImt', meta: { title: 'IMT呼吸肌训练' }, component: () => import('@src/views/Home/Detail/Imt') },
     { path: '/taskDetail/waistline', name: 'TaskDetailWaistline', meta: { title: '腰围打卡' }, component: () => import('@src/views/Home/Detail/Waistline') },
     { path: '/taskDetail/weight', name: 'TaskDetailWeight', meta: { title: '体重体脂打卡' }, component: () => import('@src/views/Home/Detail/Weight') },
     { path: '/taskDetail/pulseOximetry', name: 'TaskDetailPulseOximetry', meta: { title: '脉搏血氧饱和度监测' }, component: () => import('@src/views/Home/Detail/PulseOximetry') },
