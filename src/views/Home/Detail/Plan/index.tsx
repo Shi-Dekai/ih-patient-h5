@@ -72,6 +72,9 @@ export const TaskDetailPlan = defineComponent(
                 formData.revisit_result = detail.value.instance?.runtime_params?.revisit_items || ''
                 formData.actual_recommend_dept = detail.value.instance?.runtime_params?.recommend_dept || ''
             }
+            if ([COMPONENT_TYPE.NURSING, COMPONENT_TYPE.TREATMENT].includes(detail.value?.instance?.component_uuid)) {
+                formData.FILES = (detail.value?.task?.result_data?.nursing_images_url || detail.value?.task?.result_data?.treatment_images_url || []).map(url => ({ url }))
+            }
             closeToast()
         }
         const validate = () => {

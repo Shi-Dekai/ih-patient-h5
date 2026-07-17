@@ -152,7 +152,7 @@ export const TasksList = defineComponent(
                                                                     }
                                                                 }}
                                                             >
-                                                                <IconCustom icon={`task/${item.biz_com_id?.replace(':', '-') || 'task-questionnaire-v1'}`} />
+                                                                <IconCustom icon={`task/${item.biz_com_id?.replace(/:/g, '-') || 'task-questionnaire-v1'}`} />
                                                                 <GpmTitle size="content">
                                                                     {item.task_name}
                                                                     { item.remark ? `：${item.remark}` : ''}
