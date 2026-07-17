@@ -21,16 +21,16 @@ interface EditContentProps {
 
 export const EditContent = (props: EditContentProps) => (
     <>
-        <ImagePunchSection
-            bem={bem}
-            imageList={props.imageList}
-            currentImage={props.currentImage}
-            imageAlt="腰围打卡图片"
-            onImageChange={props.onImageChange}
-            onImageRecognize={props.onImageRecognize}
-            onPreviewImage={props.onPreviewImage}
-            onDeleteImage={props.onDeleteImage}
-        />
+        {/* <ImagePunchSection */}
+        {/*    bem={bem} */}
+        {/*    imageList={props.imageList} */}
+        {/*    currentImage={props.currentImage} */}
+        {/*    imageAlt="腰围打卡图片" */}
+        {/*    onImageChange={props.onImageChange} */}
+        {/*    onImageRecognize={props.onImageRecognize} */}
+        {/*    onPreviewImage={props.onPreviewImage} */}
+        {/*    onDeleteImage={props.onDeleteImage} */}
+        {/* /> */}
         <SingleMetricSummaryCard
             bem={bem}
             title={props.recordTitle}

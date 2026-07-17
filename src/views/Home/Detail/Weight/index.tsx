@@ -40,7 +40,7 @@ type EditField = 'weight' | 'bodyFat'
 const [name, bem] = createNamespace('TaskDetailWeight')
 
 const componentProps = {} as const
-const RECOGNIZE_FUNC = '体重体脂拍照打卡识别'
+const RECOGNIZE_FUNC = '体重体脂识别'
 const RECOGNIZE_TEXT = '请识别图片中的体重体脂测量结果，只返回JSON字符串，不要返回解释、Markdown或单位。JSON字段固定为：{"weight_value":"体重数值","fat_rate_value":"体脂率数值","weight_fat_rate_value":"体重/体脂率"}。无法识别的字段返回空字符串，数值只保留数字和小数点，体重单位为kg，体脂率单位为%。'
 
 const normalizeResultData = (resultData?: WeightResultData | null) => ({

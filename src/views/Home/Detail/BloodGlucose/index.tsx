@@ -31,7 +31,7 @@ const [name, bem] = createNamespace('TaskDetailBloodGlucose')
 
 const componentProps = {} as const
 const DEFAULT_TYPE_VALUE = 'all'
-const RECOGNIZE_FUNC = '血糖拍照打卡识别'
+const RECOGNIZE_FUNC = '血糖识别'
 const RECOGNIZE_TEXT = '请识别图片中的血糖仪或血糖记录结果，只返回JSON字符串，不要返回解释、Markdown或单位。JSON字段固定为：{"blood_glucose":"血糖数值","bg_value":"血糖数值"}。无法识别返回空字符串，数值只保留数字和小数点，单位为mmol/L。'
 
 const normalizeTypeValues = (values?: Array<string | number>) => {

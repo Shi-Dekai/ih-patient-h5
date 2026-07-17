@@ -39,7 +39,7 @@ interface BloodPressureResultData {
 const [name, bem] = createNamespace('TaskDetailBloodPressure')
 
 const componentProps = {} as const
-const RECOGNIZE_FUNC = '血压拍照打卡识别'
+const RECOGNIZE_FUNC = '血压识别'
 const RECOGNIZE_TEXT = '请识别图片中的电子血压计或血压记录结果，只返回JSON字符串，不要返回解释、Markdown或单位。JSON字段固定为：{"systolic_pressure":"收缩压数值","diastolic_pressure":"舒张压数值","bp_value":"收缩压/舒张压"}。无法识别的字段返回空字符串，数值只保留数字和小数点，单位为mmHg。'
 
 const normalizeResultData = (resultData?: BloodPressureResultData | null) => {
