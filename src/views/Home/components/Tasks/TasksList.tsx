@@ -37,7 +37,6 @@ export const TasksList = defineComponent(
             status: item.status,
             ...(extractMealLabel(item.remark) ? { meal_label: extractMealLabel(item.remark) } : {}),
         })
-
         const filters = [{ label: '全部', value: '' }].concat(Object.keys(COMPONENT_TYPE.label).map(key => ({ label: COMPONENT_TYPE.label[key], value: key }))).filter(v => ![COMPONENT_TYPE.FLOW_CONTRACT, COMPONENT_TYPE.FLOW_ARCHIVE, COMPONENT_TYPE.MONITOR_ARCHIVE].includes(v.value))
         const activeFilter = ref(filters[0].value)
 
@@ -97,7 +96,6 @@ export const TasksList = defineComponent(
                                                         key={v.value}
                                                         onClick={() => {
                                                             activeFilter.value = v.value
-                                                            console.log(tasksGroup.value)
                                                         }}
                                                     >
                                                         { v.label }
@@ -141,10 +139,16 @@ export const TasksList = defineComponent(
                                                                         }
                                                                     } else if (item.biz_com_id === COMPONENT_TYPE.EXERCISE) {
                                                                         router.push({ name: 'TaskDetailExercise', query })
+                                                                    } else if (item.biz_com_id === COMPONENT_TYPE.IMT) {
+                                                                        router.push({ name: 'TaskDetailImt', query })
+                                                                    } else if (item.biz_com_id === COMPONENT_TYPE.OPEP) {
+                                                                        router.push({ name: 'TaskDetailOpep', query })
                                                                     } else if (item.biz_com_id === COMPONENT_TYPE.WAISTLINE) {
                                                                         router.push({ name: 'TaskDetailWaistline', query })
                                                                     } else if (item.biz_com_id === COMPONENT_TYPE.WEIGHT) {
                                                                         router.push({ name: 'TaskDetailWeight', query })
+                                                                    } else if (item.biz_com_id === COMPONENT_TYPE.SPO) {
+                                                                        router.push({ name: 'TaskDetailPulseOximetry', query: { ...query, task_name: item.task_name, remark: item.remark } })
                                                                     } else if (item.biz_com_id?.includes('task:questionnaire')) {
                                                                         router.push({ name: 'TaskDetailQuestionnaire', query })
                                                                     } else {

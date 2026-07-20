@@ -20,6 +20,7 @@ const componentProps = {
     data: Array as PropType<IndicatorTrendItem[][]>,
     requestParams: Object as PropType<Record<string, any>>,
     request: Function as PropType<(params: Record<string, any>) => Promise<any>>,
+    onDataChange: Function as PropType<(data: IndicatorTrendItem[][]) => void>,
     hideLegend: Boolean,
     dateFormat: {
         type: String,
@@ -56,6 +57,13 @@ export const IndicatorTrendsChart = defineComponent(
                 return props.name
             return props.name ? [props.name] : []
         })
+
+        // TSX callers may recreate equivalent arrays and objects on each render.
+        // Compare request inputs by content so unrelated renders do not refetch.
+        const requestSignature = computed(() => JSON.stringify({
+            requestParams: props.requestParams || {},
+            types: types.value,
+        }))
 
         const chartData = computed(() => props.data || list.value || [])
         const isEmpty = computed(() => chartData.value.every(item => !item?.length))
@@ -157,9 +165,17 @@ export const IndicatorTrendsChart = defineComponent(
         }
 
         watch(
-            () => [props.data, props.request, props.requestParams, types.value],
+            [() => props.data, () => props.request, requestSignature],
             () => {
                 fetchChartData()
+            },
+            { immediate: true },
+        )
+
+        watch(
+            chartData,
+            (data) => {
+                props.onDataChange?.(data)
             },
             { deep: true, immediate: true },
         )

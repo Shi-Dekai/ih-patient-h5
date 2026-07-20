@@ -1,0 +1,568 @@
+.taskDetailPulseOximetry {
+    min-height: 100vh;
+    padding: 14px 14px 104px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, #f5f8ff 0%, #fff 180px);
+    font-size: 14px;
+    line-height: 1.4;
+
+    &__loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 120px;
+    }
+
+    &__recordCard,
+    &__noticeCard,
+    &__summaryCard,
+    &__chartCard,
+    &__guideCard,
+    &__alertCard {
+        width: 100%;
+        overflow: hidden;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 6px 20px rgb(54 86 140 / 8%);
+        box-sizing: border-box;
+    }
+
+    &__recordCard {
+        display: flex;
+        align-items: center;
+        padding: 12px 10px 12px 14px;
+    }
+
+    &__recordIcon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-right: 12px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        background: #f5f6f8;
+    }
+
+    &__recordBody {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__recordTitle {
+        overflow: hidden;
+        color: #252525;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 22px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__recordDesc,
+    &__recordValue {
+        margin-top: 4px;
+        color: #8f93a2;
+        line-height: 18px;
+    }
+
+    &__recordValue {
+        color: #4e4efe;
+        font-weight: 700;
+    }
+
+    &__recordButton {
+        width: 62px;
+        height: 40px;
+        flex-shrink: 0;
+        border: none;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        background: #4e4efe;
+    }
+
+    &__noticeCard {
+        margin-top: 12px;
+        padding: 16px 14px;
+    }
+
+    &__noticeTitle {
+        margin: 0 0 14px;
+        color: #252525;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 22px;
+    }
+
+    &__noticeItem {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+    }
+
+    &__noticeItem + &__noticeItem {
+        margin-top: 14px;
+    }
+
+    &__noticeIndex {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        margin-top: 2px;
+        flex-shrink: 0;
+        border-radius: 5px;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1;
+        background: #5454ff;
+    }
+
+    &__noticeContent {
+        min-width: 0;
+        color: #8c909f;
+        font-size: 14px;
+        line-height: 24px;
+
+        p {
+            margin: 6px 0 0;
+        }
+    }
+
+    &__noticeItemTitle {
+        color: #252525;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 22px;
+    }
+
+    &__alertCard {
+        margin-bottom: 12px;
+        padding: 14px 16px;
+        background: #fff0f3;
+    }
+
+    &__alertTitle {
+        display: flex;
+        align-items: center;
+        color: #ff4466;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 20px;
+
+        img {
+            margin-right: 6px;
+        }
+    }
+
+    &__alertText {
+        margin-top: 8px;
+        color: #252525;
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    &__summaryCard,
+    &__chartCard,
+    &__guideCard {
+        margin-top: 12px;
+    }
+
+    &__summaryCard {
+        padding: 14px 16px;
+    }
+
+    &__summaryCardHeader {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    &__summaryCardTitle {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        color: #1f2d3d;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 22px;
+    }
+
+    &__summaryCardTitle > span {
+        min-width: 0;
+    }
+
+    &__summaryRequired {
+        margin-right: 4px;
+        color: #ff9a2a;
+        font-size: 16px;
+        line-height: 1;
+    }
+
+    &__recordInfo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 14px;
+        height: 14px;
+        margin-left: 4px;
+        flex-shrink: 0;
+        border: 1px solid #cdd7e5;
+        border-radius: 50%;
+        color: #b4b5c0;
+        font-size: 10px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1;
+        box-sizing: border-box;
+    }
+
+    &__summaryCardValue {
+        display: flex;
+        align-items: center;
+        margin-left: auto;
+        flex-shrink: 0;
+        color: #252525;
+        font-weight: 700;
+        line-height: 22px;
+        white-space: nowrap;
+
+        small {
+            margin-left: 2px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+    }
+
+    &__metricValue--abnormal {
+        color: #ff4466;
+    }
+
+    &__summaryCardText {
+        display: block;
+        margin-top: 6px;
+        overflow: hidden;
+        max-width: 100%;
+        color: #8f93a2;
+        line-height: 20px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__chartCard {
+        padding: 14px 0 12px;
+    }
+
+    &__chartHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 16px 6px;
+    }
+
+    &__chartTitle {
+        display: flex;
+        align-items: flex-end;
+        flex: 1;
+        min-width: 0;
+        color: #252525;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 22px;
+
+        > span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        small {
+            flex-shrink: 0;
+            margin-left: 4px;
+            color: #252525;
+            font-size: 16px;
+            font-weight: 700;
+        }
+    }
+
+    &__chartActions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-shrink: 1;
+        gap: 12px;
+        max-width: 58%;
+        min-width: 0;
+    }
+
+    &__rangeButton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        max-width: 132px;
+        min-width: 0;
+        padding: 6px 10px;
+        border: none;
+        border-radius: 999px;
+        color: #303642;
+        font-size: 12px;
+        line-height: 1;
+        background: #f6f7fb;
+    }
+
+    &__rangeButton > span:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__rangeButtonArrow {
+        width: 0;
+        height: 0;
+        margin-top: 2px;
+        flex-shrink: 0;
+        border-top: 5px solid #303642;
+        border-right: 4px solid transparent;
+        border-left: 4px solid transparent;
+    }
+
+    &__stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin: 0 14px;
+        padding: 14px 8px;
+        border-radius: 10px;
+        background: #f7f8fc;
+    }
+
+    &__statsItem {
+        min-width: 0;
+        text-align: center;
+
+        strong {
+            display: block;
+            color: #252525;
+            font-size: 20px;
+            line-height: 28px;
+        }
+
+        small {
+            margin-left: 1px;
+            font-size: 12px;
+        }
+
+        span {
+            display: block;
+            margin-top: 4px;
+            color: #9aa0bd;
+            font-size: 12px;
+            line-height: 18px;
+        }
+    }
+
+    &__guideCard {
+        padding: 0;
+    }
+
+    &__guideHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px;
+        background: linear-gradient(180deg, rgb(78 78 254 / 8%) 0%, rgb(78 78 254 / 4%) 100%);
+    }
+
+    &__guideTitle {
+        color: #4e4efe;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 22px;
+    }
+
+    &__guideTime {
+        color: #8f93a2;
+        font-size: 12px;
+        line-height: 18px;
+    }
+
+    &__guideBody {
+        display: flex;
+        align-items: center;
+        padding: 14px 16px 12px;
+    }
+
+    &__guideAvatar {
+        width: 38px;
+        height: 38px;
+        margin-right: 10px;
+        padding: 4px;
+        border-radius: 50%;
+        background: rgb(78 78 254 / 14%);
+        box-sizing: border-box;
+    }
+
+    &__guideInfo {
+        min-width: 0;
+    }
+
+    &__guideAuthor {
+        color: #252525;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 22px;
+    }
+
+    &__guideText {
+        margin: 0 16px 16px;
+        padding: 12px 0 0;
+        border-top: 1px dashed #e4e6ee;
+        color: #252525;
+        line-height: 22px;
+    }
+
+    &__footer {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        gap: 10px;
+        padding: 12px 14px 18px;
+        background: linear-gradient(180deg, rgb(255 255 255 / 0%) 0%, #fff 26px);
+        box-sizing: border-box;
+    }
+
+    &__timeButton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 132px;
+        height: 46px;
+        padding: 0 12px 0 10px;
+        border: 1px solid rgb(78 78 254 / 40%);
+        border-radius: 12px;
+        color: #252525;
+        background: #fff;
+    }
+
+    &__timeButton > div {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    &__timeButtonArrow {
+        width: 0;
+        height: 0;
+        margin-left: 8px;
+        border-right: 4px solid transparent;
+        border-bottom: 6px solid #2d2d2d;
+        border-left: 4px solid transparent;
+    }
+
+    &__submitButton {
+        flex: 1;
+        height: 46px;
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        background: #4e4efe;
+    }
+
+    &__popup,
+    &__timePopup {
+        padding: 14px 16px 24px;
+    }
+
+    &__popupHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        color: #252525;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 22px;
+    }
+
+    &__popupClose {
+        border: none;
+        color: #b8b9c4;
+        font-size: 24px;
+        line-height: 1;
+        background: transparent;
+    }
+
+    &__popupSingleField {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 24px 24px;
+    }
+
+    &__popupSingleInputWrap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 220px;
+        padding: 14px 18px;
+        border: 1px solid #edf0f5;
+        border-radius: 16px;
+        background: #f8fbff;
+    }
+
+    &__popupSingleInput {
+        width: 96px;
+        padding: 0;
+        border: none;
+        color: #4e4efe;
+        font-size: 28px;
+        font-weight: 700;
+        text-align: center;
+        background: transparent;
+        outline: none;
+    }
+
+    &__popupSingleUnit {
+        margin-left: 8px;
+        color: #5d6b82;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    &__popupSubmit {
+        width: 100%;
+        height: 44px;
+        margin-top: 18px;
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        background: #4e4efe;
+    }
+
+    &__pickerPopup {
+        min-height: 320px;
+        background: #fff;
+    }
+
+    &__timePopupPicker {
+        overflow: hidden;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 4px 14px rgb(101 82 255 / 8%);
+    }
+}

@@ -1,3 +1,4 @@
+import type { IndicatorTrendItem } from '@src/components/IndicatorTrendsChart/server.ts'
 import { IndicatorTrendsChart } from '@src/components/IndicatorTrendsChart/index.tsx'
 import { getMetricTrendItems } from '@src/components/IndicatorTrendsChart/server.ts'
 
@@ -15,6 +16,8 @@ interface TrendChartCardProps {
     types: string[]
     requestParams: Record<string, any>
     actions: TrendAction[]
+    footer?: any
+    onDataChange?: (data: IndicatorTrendItem[][]) => void
 }
 
 export const TrendChartCard = (props: TrendChartCardProps) => (
@@ -41,7 +44,9 @@ export const TrendChartCard = (props: TrendChartCardProps) => (
             type={props.types}
             request={getMetricTrendItems}
             requestParams={props.requestParams}
+            onDataChange={props.onDataChange}
         />
+        {props.footer || null}
     </div>
 )
 
