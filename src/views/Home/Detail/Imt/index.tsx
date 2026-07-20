@@ -121,7 +121,7 @@ export const TaskDetailImt = defineComponent(() => {
     const isRecordedView = computed(() => detail.value?.task?.status === TASK_STATUS.COMPLETED && !state.isRetaking)
     const runtimeParams = computed<Record<string, any>>(() => detail.value?.instance?.runtime_params || {})
     const trainingLoad = computed(() => {
-        const raw = firstValue(runtimeParams.value, ['training_load', 'imt_load', 'exercise_load', 'training_load_percent', 'muscle_strength_index', 'load', 'resistance', 'training_intensity', 'intensity'])
+        const raw = firstValue(runtimeParams.value, ['training_load', 'imt_load', 'exercise_load', 'training_load_percent', 'muscle_strength_index', 'load', 'resistance', 'training_intensity', 'intensity', 'training_load_name'])
         if (raw === undefined) return '-'
         const text = `${raw}`.trim()
         return /%|肌力指数/.test(text) ? text : `${text}%肌力指数`
