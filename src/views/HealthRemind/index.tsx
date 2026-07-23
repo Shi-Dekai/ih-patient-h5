@@ -69,6 +69,10 @@ export default defineComponent(
                                                                 'xqjfzmnrpybwktdulvahgecosiubvsap',
                                                                 'vrnxqjzmypbctuehsfgdakiowclthbpw',
                                                                 'gtlwhefioyqavbpnzscmujrkdxcprdab',
+                                                                'templateCode3uHVuixl4',
+                                                                'templateCode4uwjntyL9',
+                                                                'templateCodeaO5HjGXAi',
+                                                                'templateCodeCE9okjBkN',
                                                             ].join(',') : undefined,
                                         }}
                                         listItem={({ item }) => {
