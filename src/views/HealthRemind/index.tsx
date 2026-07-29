@@ -43,8 +43,7 @@ export default defineComponent(
                                     <GpmDataList
                                         request={getHealthyRemindList}
                                         requestParams={{
-                                            'passthrough[msg_tag]': JSON.stringify(storeApp.diseaseParams),
-                                            'msg_group': v.type,
+                                            'passthrough[msg_tag]': JSON.stringify({ ...storeApp.diseaseParams, msg_group: v.type }),
                                         }}
                                         listItem={({ item }) => {
                                             const cardData = getRealData(item)
