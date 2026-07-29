@@ -37,7 +37,7 @@ export default defineComponent(
             <section class="healthRemind">
                 <GpmTabs>
                     {
-                        [{ title: '全部' }, { title: '待办任务', type: 'task' }, { title: '健康提醒', type: 'schedule' }].map(v => (
+                        [{ title: '全部' }, { title: '待办任务', type: 'task' }, { title: '预警消息', type: 'warning' }, { title: '健康提醒', type: 'schedule' }].map(v => (
                             <GpmTab title={v.title}>
                                 <div class="healthRemind-list">
                                     <GpmDataList
